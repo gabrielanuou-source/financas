@@ -2083,6 +2083,23 @@ html:not(.light) .pag-tag.pag-pix{background:rgba(20,184,166,.15);color:#5eead4;
 [hidden].fr,.fr[hidden]{display:none!important;}
 .n-foto-wrap{position:relative;display:inline-block;}
 .nota-foto-box img{max-height:320px!important;}
+
+/* Cartões compactos lado a lado + janela de detalhes */
+.cc-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+#pj .cc-card{border:0;text-align:left;font:inherit;cursor:pointer;min-height:140px!important;padding:14px 16px!important;transition:transform .15s,box-shadow .15s;}
+#pj .cc-card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -12px var(--cc);}
+#pj .cc-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+#pj .cc-card .cc-top{font-size:14px;} #pj .cc-card .cc-chip{width:28px;height:20px;}
+#pj .cc-card .cc-disp b{font-size:20px;}
+#pj .cc-card .cc-rod{font-size:11.5px;}
+.cc-det-topo{border-radius:12px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 55%,#000));display:flex;flex-direction:column;gap:2px;margin-bottom:14px;}
+.cc-det-topo b{font-family:'Poppins','Inter',sans-serif;font-size:17px;} .cc-det-topo span{font-size:12px;opacity:.9;}
+.cc-det-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.cc-det-nums small{display:block;font-size:12px;color:var(--muted);} .cc-det-nums b{font-size:15px;}
+.cc-det-bar{height:6px;border-radius:9px;background:var(--surface2);overflow:hidden;margin:10px 0 16px;} .cc-det-bar i{display:block;height:100%;border-radius:9px;}
+.cc-det-sec b{display:block;font-size:14px;} .cc-det-sec small{color:var(--muted);font-size:12px;}
+@media(max-width:480px){.cc-grade{grid-template-columns:1fr 1fr;gap:10px;} #pj .cc-card{min-height:118px!important;padding:12px!important;} #pj .cc-card .cc-disp b{font-size:16px;} #pj .cc-card .cc-rod{flex-direction:column;gap:0;}}
+@media(max-width:768px){#pj .cc-resumo{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;}#pj .cc-resumo .sum-card{padding:10px!important;}#pj .cc-resumo .lbl{font-size:11px!important;}#pj .cc-resumo .val{font-size:14px!important;}}
 </style>
 </head>
 <body id="pj">
@@ -7704,6 +7721,12 @@ document.addEventListener('keydown', e => {
 setTimeout(() => { atualizaIdiomaBtn(); atualizaBreadcrumb(); }, 0);
 </script>
 
+<div class="modal-bg" id="modal-cc-det" onclick="if(event.target===this)closeModal('cc-det')">
+  <div class="modal nx-modal" style="max-width:440px!important">
+    <div class="nx-head"><h3>Detalhes do cartão</h3><button class="nx-x" onclick="closeModal('cc-det')" aria-label="Fechar">✕</button></div>
+    <div id="cc-det-corpo"></div>
+  </div>
+</div>
 <!-- ═══════════ CARTÃO DE CRÉDITO ═══════════ -->
 <div class="modal-bg" id="modal-cartao" onclick="if(event.target===this)closeModal('cartao')">
   <div class="modal nx-modal" style="max-width:420px!important">
@@ -7796,33 +7819,41 @@ function renderCartoes(){
   const totLim = l.reduce((a, c) => a + (+c.limite || 0), 0), totUso = l.reduce((a, c) => a + usadoCartao(c.id), 0);
   document.getElementById('cartoes-resumo').innerHTML = l.length ? `
     <div class="sum-card"><div class="sum-body"><div class="lbl">Limite total</div><div class="val">${fmt(totLim)}</div></div></div>
-    <div class="sum-card"><div class="sum-body"><div class="lbl">Em uso (faturas em aberto)</div><div class="val" style="color:#dc2626!important">${fmt(totUso)}</div></div></div>
+    <div class="sum-card"><div class="sum-body"><div class="lbl">Em uso</div><div class="val" style="color:#dc2626!important">${fmt(totUso)}</div></div></div>
     <div class="sum-card"><div class="sum-body"><div class="lbl">Disponível</div><div class="val" style="color:#059669!important">${fmt(totLim - totUso)}</div></div></div>` : '';
   if(!l.length){
     box.innerHTML = `<div class="empty-state"><div class="icon"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div><p>Nenhum cartão cadastrado.</p><button type="button" class="btn-add empty-cta" onclick="openCartao()">+ Cadastrar cartão</button></div>`;
     return;
   }
-  const hoje = new Date();
-  box.innerHTML = l.map(c => {
-    const usado = usadoCartao(c.id), lim = +c.limite || 0, disp = lim - usado, pct = lim ? Math.min(100, usado / lim * 100) : 0;
-    const abertas = emAberto(c.id).sort((a, b) => (a.y - b.y) || (a.m - b.m));
-    let venc = new Date(hoje.getFullYear(), hoje.getMonth(), +c.venc || 10); if(venc < hoje) venc = new Date(hoje.getFullYear(), hoje.getMonth() + 1, +c.venc || 10);
-    const dias = Math.round((venc - hoje) / 864e5);
-    return `<div class="cc-bloco">
-      <div class="cc-card" style="--cc:${c.cor || '#7c3aed'}">
+  box.innerHTML = '<div class="cc-grade">' + l.map(c => {
+    const usado = usadoCartao(c.id), lim = +c.limite || 0, pct = lim ? Math.min(100, usado / lim * 100) : 0;
+    return `<button type="button" class="cc-card" style="--cc:${c.cor || '#7c3aed'}" onclick="abrirCartao('${c.id}')" aria-label="Ver detalhes do cartão ${esc(c.nome)}">
         <div class="cc-top"><b>${esc(c.nome)}</b><span class="cc-chip"></span></div>
-        <div class="cc-disp"><small>Disponível</small><b>${fmt(disp)}</b></div>
+        <div class="cc-disp"><small>Disponível</small><b>${fmt(lim - usado)}</b></div>
         <div class="cc-bar"><i style="width:${pct}%"></i></div>
-        <div class="cc-rod"><span>Usado ${fmt(usado)} de ${fmt(lim)}</span><span>Vence dia ${esc(String(c.venc || '—'))}</span></div>
-      </div>
-      <div class="cc-info">
-        <div class="cc-info-h"><div><b>Fatura em aberto: ${fmt(usado)}</b><small>${abertas.length} compra(s) · próximo vencimento em ${dias} dia(s)${c.fech ? ' · fecha dia ' + esc(String(c.fech)) : ''}</small></div>
-          <div class="cc-acoes">${abertas.length ? `<button class="mini-btn pri" onclick="pagarFatura('${c.id}')">Pagar fatura</button>` : ''}<button class="mini-btn" onclick="openCartao('${c.id}')">Editar</button></div></div>
-        ${abertas.length ? `<div class="cc-lista">${abertas.map(x => `<div class="cc-item"><span class="cc-item-d"><b>${esc(x.desc)}</b><small>${MN[x.m]}/${String(x.y).slice(2)} · na fatura</small></span><b>${fmt(x.valor)}</b><button class="link-btn" onclick="baixaCompra('${x.id}')">Dar baixa</button></div>`).join('')}</div>` : '<p class="nx-help" style="margin:8px 0 0">Nenhuma compra em aberto neste cartão.</p>'}
-      </div>
-    </div>`;
-  }).join('');
+        <div class="cc-rod"><span>Fatura ${fmt(usado)}</span><span>Vence dia ${esc(String(c.venc || '—'))}</span></div>
+      </button>`;
+  }).join('') + '</div>';
+  if(window._ccAberto && document.getElementById('modal-cc-det').classList.contains('open')) abrirCartao(window._ccAberto, true);
 }
+// Janela de detalhes do cartão
+window.abrirCartao = function(id, soAtualizar){
+  const c = cartoes().find(x => x.id === id); if(!c){ closeModal('cc-det'); return; }
+  window._ccAberto = id;
+  const usado = usadoCartao(c.id), lim = +c.limite || 0, disp = lim - usado, pct = lim ? Math.min(100, usado / lim * 100) : 0;
+  const abertas = emAberto(c.id).sort((a, b) => (a.y - b.y) || (a.m - b.m));
+  const hoje = new Date();
+  let venc = new Date(hoje.getFullYear(), hoje.getMonth(), +c.venc || 10); if(venc < hoje) venc = new Date(hoje.getFullYear(), hoje.getMonth() + 1, +c.venc || 10);
+  const dias = Math.round((venc - hoje) / 864e5);
+  document.getElementById('cc-det-corpo').innerHTML = `
+    <div class="cc-det-topo" style="--cc:${c.cor || '#7c3aed'}"><b>${esc(c.nome)}</b><span>Vence dia ${esc(String(c.venc || '—'))}${c.fech ? ' · fecha dia ' + esc(String(c.fech)) : ''}</span></div>
+    <div class="cc-det-nums"><div><small>Limite</small><b>${fmt(lim)}</b></div><div><small>Em uso</small><b style="color:#dc2626">${fmt(usado)}</b></div><div><small>Disponível</small><b style="color:#059669">${fmt(disp)}</b></div></div>
+    <div class="cc-det-bar"><i style="width:${pct}%;background:${c.cor || '#7c3aed'}"></i></div>
+    <div class="cc-det-sec"><b>Fatura em aberto</b><small>${abertas.length} compra(s) · vence em ${dias} dia(s)</small></div>
+    ${abertas.length ? `<div class="cc-lista">${abertas.map(x => `<div class="cc-item"><span class="cc-item-d"><b>${esc(x.desc)}</b><small>${MN[x.m]}/${String(x.y).slice(2)} · na fatura</small></span><b>${fmt(x.valor)}</b><button class="link-btn" onclick="baixaCompra('${x.id}')">Dar baixa</button></div>`).join('')}</div>` : '<p class="nx-help" style="margin:8px 0 0">Nenhuma compra em aberto neste cartão.</p>'}
+    <div class="modal-btns"><button class="btn-cancel" onclick="closeModal('cc-det');openCartao('${c.id}')">Editar cartão</button>${abertas.length ? `<button class="btn-add" onclick="pagarFatura('${c.id}')">Pagar fatura · ${fmt(usado)}</button>` : `<button class="btn-add" onclick="closeModal('cc-det')">Fechar</button>`}</div>`;
+  if(!soAtualizar) openModal('cc-det');
+};
 window.baixaCompra = function(id){
   const x = [...DB.fixas, ...DB.variaveis].find(i => i.id === id); if(!x) return;
   x.status = 'Pago'; x.dataPago = new Date().toLocaleDateString('pt-BR');
