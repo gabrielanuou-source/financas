@@ -1923,6 +1923,17 @@ html.a11y-m .panel.fade-in,html.a11y-m .toast-acao{animation:none;}
 html.a11y-d body,html.a11y-d button,html.a11y-d input,html.a11y-d select{font-family:'Atkinson Hyperlegible',Inter,sans-serif!important;letter-spacing:.02em;}
 #pj .set-group .settings-row{border-radius:0!important;margin:0!important;box-shadow:none!important;border-left:0!important;border-right:0!important;border-top:0!important;}
 @media(max-width:768px){#pj .set-group{margin:0 16px!important;}#pj .set-sec-t{margin:18px 16px 8px!important;}#pj .set-head{padding:18px 16px;}#pj .settings-row{padding:12px 14px!important;gap:12px;}}
+/* Painel único "Minha conta" */
+#pj .set-perfil{padding:16px 22px 4px;}
+#pj .set-perfil [hidden]{display:none!important;}
+#pj .set-perfil .set-sec-t{margin:20px 0 6px!important;}
+#pj .set-perfil .nx-help{font-weight:400!important;font-size:13px;color:var(--muted);margin:0 0 10px;}
+#pj .set-perfil .pf-card{background:linear-gradient(135deg,#ecfdf5,var(--surface) 70%);}
+html:not(.light) #pj .set-perfil .pf-card{background:linear-gradient(135deg,rgba(16,185,129,.12),var(--surface) 70%);}
+#pj .set-perfil .pf-cam{border-color:var(--surface);}
+#pj .set-perfil + .set-sec-t{margin-top:22px!important;}
+@media(max-width:768px){#pj .set-perfil{padding:14px 16px 4px;}}
+#pj .pf-av:not(.has-img){color:#fff!important;}
 </style>
 </head>
 <body id="pj">
@@ -2056,21 +2067,12 @@ html.a11y-d body,html.a11y-d button,html.a11y-d input,html.a11y-d select{font-fa
     <button id="theme-toggle-btn" class="tb-btn tb-desk theme-btn" onclick="toggleThemeMode()" aria-label="Mudar para modo escuro" title="Mudar para modo escuro"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <div class="profile">
-      <button class="profile-btn" id="profile-btn" onclick="toggleProfileMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+      <button class="profile-btn" id="profile-btn" onclick="toggleProfileMenu(event)" aria-haspopup="dialog" title="Minha conta">
         <span class="pf-av" id="pf-avatar">GJ</span>
         <span class="pf-txt"><b id="pf-name">Gabi &amp; Jair</b><small id="pf-sub">Plano familiar</small></span>
         <svg class="pf-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
-      <div class="profile-menu" id="profile-menu" role="menu" hidden>
-        <div class="pm-head"><span class="pf-av lg" id="pm-avatar">GJ</span><div><b id="pm-name">Gabi &amp; Jair</b><small id="pm-sub">Usuário: Gabi</small></div></div>
-        <div class="pm-sec">Meus espaços</div>
-        <div id="pm-planilhas"></div>
-        <div class="pm-div"></div>
-        <button role="menuitem" onclick="closeProfileMenu();openPerfil()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Meu perfil e plano</button>
-        <button role="menuitem" onclick="closeProfileMenu();openModal('settings')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Configurações</button>
-        <div class="pm-div"></div>
-        <button role="menuitem" class="pm-danger" onclick="closeProfileMenu();logoutWorkspace()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Sair da conta</button>
-      </div>
+      <div id="profile-menu" hidden></div>
     </div>
   </div>
 </div>
@@ -3533,8 +3535,8 @@ window.updateProfile = function(){
   set('pf-sub', usr ? 'Olá, '+usr : 'Plano financeiro'); set('pm-sub', usr ? 'Usuário: '+usr : '');
   updateThemeToggleBtn();
 };
-window.toggleProfileMenu = function(e){ if(e) e.stopPropagation(); const m=document.getElementById('profile-menu'), b=document.getElementById('profile-btn'); const open=m.hidden; m.hidden=!open; b.setAttribute('aria-expanded', String(open)); if(open){ updateProfile(); const f=m.querySelector('button'); f&&f.focus(); } };
-window.closeProfileMenu = function(){ const m=document.getElementById('profile-menu'); if(m&&!m.hidden){ m.hidden=true; document.getElementById('profile-btn').setAttribute('aria-expanded','false'); } };
+window.toggleProfileMenu = function(e){ if(e) e.stopPropagation(); openConta(); };
+window.closeProfileMenu = function(){};
 document.addEventListener('click', e => { if(!e.target.closest('.profile')) closeProfileMenu(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeProfileMenu(); });
 // Navega da aba Gerais para outra aba (e opcionalmente rola até um elemento)
@@ -3579,7 +3581,7 @@ window.openMais = function(){
     it('🔔','#ef4444','Vencimentos','Contas a vencer',"openVencimentos()") +
     it('♿','#a78bfa','Acessibilidade','Texto e contraste',"openA11y()") +
     it('🌓','#14b8a6','Tema','Claro ou escuro',"toggleThemeMode()") +
-    it('⚙️','#94a3b8','Configurações','Usuário, senha e mais',"openModal('settings')") + `</div>`;
+    it('⚙️','#94a3b8','Minha conta','Perfil, senha e configurações',"openConta()") + `</div>`;
   openModal('mais');
 };
 window.openNovo = function(){
@@ -5581,9 +5583,44 @@ window.showSummary=function(type){
 <div class="modal-bg" id="modal-settings" onclick="if(event.target===this)closeModal('settings')">
   <div class="modal set-modal" role="dialog" aria-labelledby="set-title">
     <div class="set-head">
-      <span class="pf-av set-av" id="set-avatar" aria-hidden="true"></span>
-      <div class="set-head-tt"><b id="set-title" data-noi18n></b><small><span class="set-sync-dot" id="set-sync-dot"></span><span id="set-sync-txt">Configurações</span></small></div>
+      <div class="set-head-tt"><b>Minha conta</b><small><span class="set-sync-dot" id="set-sync-dot"></span><span id="set-sync-txt">Configurações</span></small></div>
+      <span id="set-title" data-noi18n hidden></span>
       <button class="set-x" onclick="closeModal('settings')" aria-label="Fechar" title="Fechar">✕</button>
+    </div>
+    <div class="set-perfil">
+      <div class="pf-card">
+      <div class="pf-photo">
+        <span class="pf-av xl" id="pp-avatar">GJ</span>
+        <label class="pf-cam" title="Trocar foto" aria-label="Trocar foto"><input type="file" accept="image/*" onchange="trocarFoto(this)" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></label>
+      </div>
+      <div class="pf-info">
+        <b id="pp-name">Meu plano</b>
+        <small id="pp-sub"></small>
+        <div class="pf-photo-btns">
+          <label class="nx-btn sec"><input type="file" accept="image/*" onchange="trocarFoto(this)" hidden>Escolher foto</label>
+          <button class="nx-btn ghost" id="pp-rm" onclick="removerFoto()">Remover</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="set-sec-t">Meus espaços</div>
+    <p class="nx-help">Troque de espaço sem sair da conta. Os espaços compartilhados com você aparecem aqui.</p>
+    <div id="pp-planilhas" class="pl-list"></div>
+    <button class="nx-btn ghost" id="pp-criar" onclick="criarMinhaPlanilha()" hidden>+ Criar meu próprio espaço</button>
+
+    <div class="set-sec-t">Compartilhar acesso</div>
+    <p class="nx-help">Gere um link e envie para quem vai acessar <b id="pp-atual"></b>. A pessoa continua com o espaço dela e passa a ver este também, trocando entre os dois por aqui.</p>
+    <button class="nx-btn pri" onclick="gerarLinkConvite()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Gerar link de compartilhamento</button>
+    <div id="pp-link" class="share-box" hidden>
+      <input id="pp-link-input" readonly onclick="this.select()">
+      <div class="share-btns">
+        <button class="nx-btn sec" onclick="copiarLink()">Copiar</button>
+        <button class="nx-btn sec" onclick="enviarWhats()">WhatsApp</button>
+        <button class="nx-btn sec" id="pp-share" onclick="compartilharNativo()" hidden>Enviar…</button>
+      </div>
+      <small class="nx-help">Cada link vale para uma pessoa. Para convidar outra, gere um novo.</small>
+    </div>
+
     </div>
 
     <div class="set-sec-t">Usuário</div>
@@ -6359,44 +6396,6 @@ window.selectHeroSet = function(id) {
 </script>
 
 <!-- ═══════════ PERFIL ═══════════ -->
-<div class="modal-bg" id="modal-perfil" onclick="if(event.target===this)closeModal('perfil')">
-  <div class="modal nx-modal">
-    <div class="nx-head"><h3>Meu perfil e plano</h3><button class="nx-x" onclick="closeModal('perfil')" aria-label="Fechar">✕</button></div>
-    <div class="pf-card">
-      <div class="pf-photo">
-        <span class="pf-av xl" id="pp-avatar">GJ</span>
-        <label class="pf-cam" title="Trocar foto" aria-label="Trocar foto"><input type="file" accept="image/*" onchange="trocarFoto(this)" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></label>
-      </div>
-      <div class="pf-info">
-        <b id="pp-name">Meu plano</b>
-        <small id="pp-sub"></small>
-        <div class="pf-photo-btns">
-          <label class="nx-btn sec"><input type="file" accept="image/*" onchange="trocarFoto(this)" hidden>Escolher foto</label>
-          <button class="nx-btn ghost" id="pp-rm" onclick="removerFoto()">Remover</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="nx-sec">Meus espaços</div>
-    <p class="nx-help">Troque de espaço sem sair da conta. Os espaços compartilhados com você aparecem aqui.</p>
-    <div id="pp-planilhas" class="pl-list"></div>
-    <button class="nx-btn ghost" id="pp-criar" onclick="criarMinhaPlanilha()" hidden>+ Criar meu próprio espaço</button>
-
-    <div class="nx-sec">Compartilhar acesso</div>
-    <p class="nx-help">Gere um link e envie para quem vai acessar <b id="pp-atual"></b>. A pessoa continua com o espaço dela e passa a ver este também, trocando entre os dois por aqui.</p>
-    <button class="nx-btn pri" onclick="gerarLinkConvite()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Gerar link de compartilhamento</button>
-    <div id="pp-link" class="share-box" hidden>
-      <input id="pp-link-input" readonly onclick="this.select()">
-      <div class="share-btns">
-        <button class="nx-btn sec" onclick="copiarLink()">Copiar</button>
-        <button class="nx-btn sec" onclick="enviarWhats()">WhatsApp</button>
-        <button class="nx-btn sec" id="pp-share" onclick="compartilharNativo()" hidden>Enviar…</button>
-      </div>
-      <small class="nx-help">Cada link vale para uma pessoa. Para convidar outra, gere um novo.</small>
-    </div>
-  </div>
-</div>
-
 <!-- ═══════════ LER NOTA / CUPOM ═══════════ -->
 <div class="modal-bg" id="modal-nota" onclick="if(event.target===this)closeModal('nota')">
   <div class="modal nx-modal">
@@ -6544,9 +6543,10 @@ function renderPlanilhas(){
   const pm = document.getElementById('pm-planilhas');
   if(pm) pm.innerHTML = ord.map(a => `<button role="menuitemradio" aria-checked="${a.slug===currentWorkspace}" class="pl-item${a.slug===currentWorkspace?' on':''}" onclick="trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">${ico}<span class="pl-nome">${esc(a.nome)}</span>${tag(a)}${a.slug===currentWorkspace?check:''}</button>`).join('') || '<div class="nx-help" style="padding:4px 10px">Nenhuma planilha</div>';
   const pp = document.getElementById('pp-planilhas');
-  if(pp) pp.innerHTML = ord.map(a => `<div class="pl-row${a.slug===currentWorkspace?' on':''}"><span class="pl-ic">${ico}</span><div class="pl-t"><b>${esc(a.nome)}</b><small>${a.slug===mine?'Seu espaço':'Compartilhado com você'}${a.slug===currentWorkspace?' · aberta agora':''}</small></div>${a.slug===currentWorkspace?'':`<button class="nx-btn sec sm" onclick="closeModal('perfil');trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">Abrir</button>`}${a.slug!==mine&&a.slug!==currentWorkspace?`<button class="nx-btn ghost sm" onclick="removerAcesso('${esc(a.slug).replace(/'/g,"\\'")}')" title="Remover da lista">Remover</button>`:''}</div>`).join('');
+  if(pp) pp.innerHTML = ord.map(a => `<div class="pl-row${a.slug===currentWorkspace?' on':''}"><span class="pl-ic">${ico}</span><div class="pl-t"><b>${esc(a.nome)}</b><small>${a.slug===mine?'Seu espaço':'Compartilhado com você'}${a.slug===currentWorkspace?' · aberto agora':''}</small></div>${a.slug===currentWorkspace?'':`<button class="nx-btn sec sm" onclick="closeModal('settings');trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">Abrir</button>`}${a.slug!==mine&&a.slug!==currentWorkspace?`<button class="nx-btn ghost sm" onclick="removerAcesso('${esc(a.slug).replace(/'/g,"\\'")}')" title="Remover da lista">Remover</button>`:''}</div>`).join('');
 }
-window.openPerfil = function(){ updateProfile(); document.getElementById('pp-link').hidden = true; const sh = document.getElementById('pp-share'); if(sh) sh.hidden = !navigator.share; openModal('perfil'); };
+window.openConta = function(){ updateProfile(); const l = document.getElementById('pp-link'); if(l) l.hidden = true; const sh = document.getElementById('pp-share'); if(sh) sh.hidden = !navigator.share; openModal('settings'); const c = document.querySelector('#modal-settings .set-modal'); if(c) c.scrollTop = 0; };
+window.openPerfil = window.openConta;
 // Troca de planilha sem sair nem fazer login de novo
 window.trocarPlanilha = async function(slug){
   closeProfileMenu();
@@ -7274,7 +7274,7 @@ window.abrirSobre = function(k){ const [t, h] = SOBRE[k]; document.getElementByI
 // Atalhos: "/" busca · "N" novo lançamento · "?" ajuda
 document.addEventListener('keydown', e => {
   const alvo = e.target, digitando = /INPUT|TEXTAREA|SELECT/.test(alvo.tagName) || alvo.isContentEditable;
-  if(e.key === 'Escape'){ document.querySelectorAll('.modal-bg.open').forEach(m => { const id = m.id.replace('modal-', ''); if(['busca', 'ajuda', 'sobre', 'exportar', 'perfil', 'nota', 'importar'].includes(id)) closeModal(id); }); return; }
+  if(e.key === 'Escape'){ document.querySelectorAll('.modal-bg.open').forEach(m => { const id = m.id.replace('modal-', ''); if(['busca', 'ajuda', 'sobre', 'exportar', 'settings', 'nota', 'importar'].includes(id)) closeModal(id); }); return; }
   if(digitando || e.ctrlKey || e.metaKey || e.altKey) { if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openBusca(); } return; }
   if(document.querySelector('.modal-bg.open')) return;
   if(e.key === '/'){ e.preventDefault(); openBusca(); }
