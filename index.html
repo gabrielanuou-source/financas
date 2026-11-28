@@ -1725,7 +1725,7 @@ html:not(.light) #pj .sum-card,html:not(.light) #pj .g-card,html:not(.light) #pj
   #pj #monthLabel{padding:0 4px;font-size:13px;}
   #pj .tb-btn{width:36px!important;height:36px!important;}
 }
-@media(max-width:380px){ .brand-txt{display:none;} }
+@media(max-width:480px){ .brand-txt{display:none;} #pj .topbar{gap:6px;} }
 
 /* ════════════ ÍCONES DO TOPO, MENU, PERFIL, NOTA E IMPORTAÇÃO ════════════ */
 .theme-btn .th-sun{display:none;} html:not(.light) .theme-btn .th-moon{display:none;} html:not(.light) .theme-btn .th-sun{display:block;}
@@ -1822,9 +1822,111 @@ html:not(.light) #pj #saldo-hero{box-shadow:0 8px 24px -10px rgba(0,0,0,.6)!impo
 html:not(.light) .mp-dot.pos{background:#4ade80!important;}
 html:not(.light) .mp-dot.neg{background:#f87171!important;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* ════════════ CONFIGURAÇÕES PROFISSIONAIS ════════════ */
+#pj .set-modal{max-width:560px!important;border-radius:16px!important;padding:0!important;overflow:auto;max-height:calc(100vh - 48px);}
+#pj .set-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:20px 22px;background:var(--surface);border-bottom:1px solid var(--border);}
+#pj .set-av{width:46px!important;height:46px!important;font-size:15px!important;background:linear-gradient(135deg,#065f46,#10b981)!important;}
+#pj .set-av.has-img{background:var(--surface2)!important;}
+#pj .set-head-tt b{font-family:'Poppins','Inter',sans-serif;font-size:17px;}
+#pj .set-head-tt small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;}
+#pj .set-x{width:36px;height:36px;border-radius:10px;border:0;background:var(--surface2);color:var(--muted);}
+#pj .set-sec-t{font-size:12px!important;font-weight:600!important;color:var(--muted)!important;text-transform:none!important;letter-spacing:0!important;margin:18px 22px 8px!important;}
+#pj .set-group{margin:0 22px!important;border:1px solid var(--border)!important;border-radius:14px!important;overflow:hidden;background:var(--surface)!important;box-shadow:none!important;}
+#pj .settings-row{display:flex;align-items:center;gap:14px;padding:14px 16px!important;border-bottom:1px solid var(--border)!important;background:none!important;}
+#pj .set-group>.settings-row:last-child,#pj .set-group>label.settings-row:last-child{border-bottom:none!important;}
+#pj .settings-row.clickable:hover{background:var(--surface2)!important;}
+#pj .settings-ico{width:38px!important;height:38px!important;border-radius:11px!important;display:grid!important;place-items:center;flex:none;font-size:0!important;}
+.st-verde{background:#ecfdf5!important;color:#059669!important;} .st-azul{background:#eff6ff!important;color:#2563eb!important;}
+.st-laranja{background:#fff7ed!important;color:#ea580c!important;} .st-rosa{background:#fdf2f8!important;color:#db2777!important;}
+.st-roxo{background:#f5f3ff!important;color:#7c3aed!important;} .st-vermelho{background:#fef2f2!important;color:#dc2626!important;}
+html:not(.light) .st-verde{background:rgba(16,185,129,.14)!important;color:#34d399!important;} html:not(.light) .st-azul{background:rgba(59,130,246,.15)!important;color:#93c5fd!important;}
+html:not(.light) .st-laranja{background:rgba(234,88,12,.15)!important;color:#fdba74!important;} html:not(.light) .st-rosa{background:rgba(219,39,119,.15)!important;color:#f9a8d4!important;}
+html:not(.light) .st-roxo{background:rgba(124,58,237,.18)!important;color:#c4b5fd!important;} html:not(.light) .st-vermelho{background:rgba(220,38,38,.15)!important;color:#fca5a5!important;}
+#pj .settings-row-title{font-size:14px!important;font-weight:600!important;color:var(--text)!important;}
+#pj .settings-row-sub{font-size:12px!important;color:var(--muted)!important;font-weight:400!important;}
+#pj .settings-chevron{color:var(--muted2)!important;display:grid;place-items:center;}
+#pj .settings-danger .settings-row-title{color:#dc2626!important;}
+#pj .settings-edit-btn{border:1px solid var(--border)!important;background:var(--surface)!important;color:var(--text)!important;border-radius:9px!important;padding:6px 12px!important;font-weight:600!important;font-size:13px!important;}
+#pj .seg{background:var(--surface2)!important;border-radius:10px!important;padding:3px!important;border:0!important;}
+#pj .seg button{display:inline-flex;align-items:center;gap:6px;border-radius:8px!important;font-weight:600!important;font-size:13px!important;color:var(--muted)!important;background:none!important;border:0!important;padding:6px 10px!important;}
+#pj .seg button.on{background:var(--surface)!important;color:var(--text)!important;box-shadow:0 1px 2px rgba(15,23,42,.1)!important;}
+#pj .set-select{border:1px solid var(--border)!important;background:var(--surface)!important;color:var(--text)!important;border-radius:9px!important;padding:7px 10px!important;font-weight:500!important;}
+#pj .set-foot{text-align:center;color:var(--muted2);font-size:12px;padding:18px 22px 22px;}
+#pj .set-foot a{color:var(--muted);}
+#pj .sw span{background:var(--surface3)!important;}
+#pj .sw input:checked+span{background:var(--accent)!important;}
+/* ════════════ CABEÇALHO: BUSCA, IDIOMA, AJUDA ════════════ */
+.hdr-search{display:flex;align-items:center;gap:8px;height:40px;width:260px;padding:0 10px 0 12px;border-radius:10px;border:1px solid transparent;background:var(--surface2);color:var(--muted);cursor:pointer;font:inherit;font-size:13px;margin-right:4px;}
+.hdr-search span{flex:1;text-align:left;} .hdr-search:hover{border-color:var(--border);}
+.hdr-search kbd,.busca-campo kbd,.faq kbd{font:600 11px/1 Inter,sans-serif;padding:3px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--muted);}
+.hdr-search-m{display:none!important;}
+@media(max-width:1180px){.hdr-search{width:40px;padding:0;justify-content:center;}.hdr-search span,.hdr-search kbd{display:none;}}
+@media(max-width:768px){.hdr-search-m{display:grid!important;}}
+.lang-wrap{position:relative;}
+#pj .lang-btn{width:auto!important;padding:0 8px!important;gap:4px;display:flex;align-items:center;font:600 12px Inter,sans-serif;}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);width:190px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16);padding:6px;z-index:1200;}
+.lang-menu[hidden]{display:none;}
+.lang-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--text);font:inherit;font-size:14px;}
+.lang-menu button b{width:26px;font-size:12px;color:var(--muted);}
+.lang-menu button:hover{background:var(--surface2);} .lang-menu button[aria-checked="true"]{background:#ecfdf5;} html:not(.light) .lang-menu button[aria-checked="true"]{background:rgba(16,185,129,.12);}
+/* busca global */
+.busca-modal{padding:0!important;max-width:640px!important;align-self:flex-start;margin-top:10vh!important;overflow:hidden;}
+.busca-campo{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);color:var(--muted);}
+.busca-campo input{flex:1;border:0;outline:none;background:none;color:var(--text);font:inherit;font-size:16px;}
+.busca-res{max-height:60vh;overflow:auto;padding:8px;}
+.busca-dica{padding:18px 12px;color:var(--muted);font-size:14px;text-align:center;}
+.busca-tot{font-size:12px;color:var(--muted);padding:4px 8px 8px;}
+.busca-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--text);font:inherit;text-align:left;}
+.busca-item:hover,.busca-item.sel{background:var(--surface2);}
+.bi-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.bi-tag.g{background:#dcfce7;color:#166534;} .bi-tag.f{background:#fee2e2;color:#991b1b;} .bi-tag.v{background:#ffedd5;color:#9a3412;}
+.bi-desc{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;}
+.bi-mes{color:var(--muted);font-size:12px;} .bi-val{font-size:14px;}
+/* exportar */
+.opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.opt{position:relative;cursor:pointer;}
+.opt input{position:absolute;opacity:0;}
+.opt span{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);}
+.opt b{font-size:13px;} .opt small{font-size:12px;color:var(--muted);}
+.opt input:checked+span{border-color:var(--accent);background:#f0fdf4;box-shadow:0 0 0 3px rgba(5,150,105,.12);}
+html:not(.light) .opt input:checked+span{background:rgba(16,185,129,.08);}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px;}
+/* ajuda */
+.faq details{border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--surface);}
+.faq summary{cursor:pointer;padding:13px 14px;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;}
+.faq summary::after{content:'+';color:var(--muted);font-weight:400;font-size:18px;line-height:1;}
+.faq details[open] summary::after{content:'−';}
+.faq details p{padding:0 14px 14px;margin:0;color:var(--muted);font-size:13px;line-height:1.6;}
+.sobre-txt p{font-size:14px;line-height:1.6;color:var(--text);margin:0 0 12px;}
+/* desfazer */
+.toast-acao{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:16px;background:#0f172a;color:#fff;padding:12px 14px 12px 18px;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.3);font-size:14px;animation:fadeUp .2s ease;}
+.toast-acao[hidden]{display:none;}
+.toast-acao button{border:0;background:none;color:#6ee7b7;font:700 14px Inter,sans-serif;cursor:pointer;padding:4px 6px;border-radius:6px;}
+@media(max-width:768px){.toast-acao{bottom:calc(var(--nav-h,64px) + 20px);width:calc(100% - 32px);justify-content:space-between;}}
+/* breadcrumb, transição, pular conteúdo, rodapé */
+.bc{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0 0 14px;flex-wrap:wrap;}
+.bc a{color:var(--accent);text-decoration:none;font-weight:500;} .bc a:hover{text-decoration:underline;}
+.bc b{color:var(--text);font-weight:600;} .bc-mes{margin-left:4px;padding:2px 8px;border-radius:999px;background:var(--surface2);font-size:12px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.panel.fade-in{animation:fadeIn .22s ease;}
+html.a11y-m .panel.fade-in,html.a11y-m .toast-acao{animation:none;}
+@media(prefers-reduced-motion:reduce){.panel.fade-in,.toast-acao{animation:none;}}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:5000;background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;}
+.skip-link:focus{left:12px;}
+.app-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:24px auto 0;padding:18px 24px 28px;border-top:1px solid var(--border);color:var(--muted);font-size:12px;}
+.app-foot nav{display:flex;gap:16px;flex-wrap:wrap;} .app-foot a{color:var(--muted);text-decoration:none;} .app-foot a:hover{color:var(--accent);}
+@media(max-width:768px){.app-foot{padding-bottom:calc(var(--nav-h,64px) + 24px);justify-content:center;text-align:center;}}
+#setup-screen ~ .app-foot{display:none;}
+/* fonte para dislexia */
+html.a11y-d body,html.a11y-d button,html.a11y-d input,html.a11y-d select{font-family:'Atkinson Hyperlegible',Inter,sans-serif!important;letter-spacing:.02em;}
+#pj .set-group .settings-row{border-radius:0!important;margin:0!important;box-shadow:none!important;border-left:0!important;border-right:0!important;border-top:0!important;}
+@media(max-width:768px){#pj .set-group{margin:0 16px!important;}#pj .set-sec-t{margin:18px 16px 8px!important;}#pj .set-head{padding:18px 16px;}#pj .settings-row{padding:12px 14px!important;gap:12px;}}
 </style>
 </head>
 <body id="pj">
+<a class="skip-link" href="#conteudo" onclick="setTimeout(()=>{const p=document.querySelector('.panel.active');p&&p.focus()},0)">Pular para o conteúdo</a>
 
 <!-- LOADING OVERLAY -->
 <div class="loading-overlay" id="loading-overlay">
@@ -1939,6 +2041,7 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
   </div>
   <div class="topbar-right">
     <div class="user-pills" id="user-pills" style="display:none"></div>
+    <button class="hdr-search tb-desk" onclick="openBusca()" aria-label="Buscar lançamentos"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar lançamentos…</span><kbd>/</kbd></button>
     <div class="month-sel">
       <button onclick="changeMonth(-1)" aria-label="Mês anterior" title="Mês anterior">‹</button>
       <button id="monthLabel" class="month-btn" onclick="openMonthPicker(event)" aria-haspopup="dialog" aria-expanded="false" title="Escolha o mês"></button>
@@ -1946,6 +2049,9 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
     </div>
     <span class="tb-sep tb-desk" aria-hidden="true"></span>
     <button class="tb-btn" id="bell-btn" onclick="openVencimentos()" title="Vencimentos" aria-label="Vencimentos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-count" id="bell-count" hidden></span></button>
+    <button class="tb-btn hdr-search-m" onclick="openBusca()" title="Buscar" aria-label="Buscar lançamentos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <div class="lang-wrap tb-desk"><button class="tb-btn lang-btn" id="lang-btn" onclick="toggleIdioma(event)" aria-haspopup="menu" aria-expanded="false" title="Idioma" aria-label="Idioma"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg><span id="lang-cod">PT</span></button><div class="lang-menu" id="lang-menu" role="menu" hidden><button role="menuitemradio" data-l="pt" onclick="escolherIdioma('pt')"><b>PT</b>Português</button><button role="menuitemradio" data-l="en" onclick="escolherIdioma('en')"><b>EN</b>English</button><button role="menuitemradio" data-l="es" onclick="escolherIdioma('es')"><b>ES</b>Español</button><button role="menuitemradio" data-l="de" onclick="escolherIdioma('de')"><b>DE</b>Deutsch</button></div></div>
+    <button class="tb-btn tb-desk" onclick="openModal('ajuda')" title="Ajuda" aria-label="Central de ajuda"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
     <button class="tb-btn tb-desk" id="a11y-btn" onclick="openA11y()" title="Acessibilidade" aria-label="Acessibilidade"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg></button>
     <button id="theme-toggle-btn" class="tb-btn tb-desk theme-btn" onclick="toggleThemeMode()" aria-label="Mudar para modo escuro" title="Mudar para modo escuro"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
@@ -1957,11 +2063,13 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
       </button>
       <div class="profile-menu" id="profile-menu" role="menu" hidden>
         <div class="pm-head"><span class="pf-av lg" id="pm-avatar">GJ</span><div><b id="pm-name">Gabi &amp; Jair</b><small id="pm-sub">Usuário: Gabi</small></div></div>
-        <div class="pm-sec">Planilhas</div>
+        <div class="pm-sec">Meus espaços</div>
         <div id="pm-planilhas"></div>
         <div class="pm-div"></div>
         <button role="menuitem" onclick="closeProfileMenu();openPerfil()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Meu perfil e plano</button>
         <button role="menuitem" onclick="closeProfileMenu();openModal('settings')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Configurações</button>
+        <div class="pm-div"></div>
+        <button role="menuitem" class="pm-danger" onclick="closeProfileMenu();logoutWorkspace()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Sair da conta</button>
       </div>
     </div>
   </div>
@@ -1981,6 +2089,7 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
 <div class="main">
 
 <!-- GERAIS -->
+<div id="conteudo" tabindex="-1"></div>
 <div class="panel active" id="panel-gerais">
   <div class="sum-row" id="s-gerais"></div>
   <!-- HERO SALDO CARD -->
@@ -1996,7 +2105,7 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
     <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px">
       <div style="flex:1">
         <div id="saldo-hero-greeting" style="font-size:17px;font-weight:800;color:#fff;margin-bottom:2px">Olá!</div>
-        <div id="saldo-hero-sub" style="font-size:12px;color:rgba(255,255,255,.8);margin-bottom:14px">Carregando sua planilha…</div>
+        <div id="saldo-hero-sub" style="font-size:12px;color:rgba(255,255,255,.8);margin-bottom:14px">Carregando seu espaço…</div>
         <div class="hero-lbl"><svg class="ui-ico-inline" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Em caixa agora</div>
         <div class="saldo-val" id="saldo-num" style="font-size:28px;font-weight:800;margin:0">R$ 0,00</div>
         <div class="hero-mini" id="saldo-caixa-sub"></div>
@@ -2187,7 +2296,7 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
 <div class="modal-bg" id="modal-users">
   <div class="modal">
     <h3>Participantes</h3>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Adicione as pessoas que usam esta planilha.</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Adicione as pessoas que usam este espaço.</p>
     <div id="users-list"></div>
     <div class="fr" style="margin-top:12px"><label>Nome do participante</label><input id="new-user-name" placeholder="Ex: Gabi, Jair…"></div>
     <div class="fr"><label>Cor</label>
@@ -2220,7 +2329,7 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
     <h3 id="a11y-title">♿ Acessibilidade</h3>
     <div class="set-group">
       <div class="settings-row" style="flex-wrap:wrap">
-        <div class="settings-ico" style="background:rgba(5,150,105,.16)">🔠</div>
+        <div class="settings-ico st-verde"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 9 4l5 16M6 14h6M15 20l3-8 3 8M16 18h4"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Tamanho do texto</div></div>
         <div class="seg" role="group" aria-label="Tamanho do texto">
           <button data-a11y-z="0" onclick="setA11yZoom(0)" aria-label="A−" style="font-size:12px">A−</button>
@@ -2230,22 +2339,27 @@ html:not(.light) .mp-dot.neg{background:#f87171!important;}
         </div>
       </div>
       <label class="settings-row clickable">
-        <div class="settings-ico" style="background:rgba(91,156,246,.14)">◐</div>
+        <div class="settings-ico st-azul"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20Z" fill="currentColor"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Alto contraste</div><div class="settings-row-sub">Cores mais fortes e bordas mais visíveis</div></div>
         <span class="sw"><input type="checkbox" id="a11y-c" onchange="setA11y('c',this.checked)"><span></span></span>
       </label>
       <label class="settings-row clickable">
-        <div class="settings-ico" style="background:rgba(167,139,250,.14)">🌀</div>
+        <div class="settings-ico st-azul"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div>
+        <div class="settings-row-body"><div class="settings-row-title">Fonte para dislexia</div><div class="settings-row-sub">Letras mais fáceis de diferenciar (Atkinson Hyperlegible)</div></div>
+        <span class="sw"><input type="checkbox" id="a11y-d" onchange="setA11y('d',this.checked)"><span></span></span>
+      </label>
+      <label class="settings-row clickable">
+        <div class="settings-ico st-roxo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"/><path d="M21 3v6h-6"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Reduzir animações</div><div class="settings-row-sub">Remove efeitos de movimento</div></div>
         <span class="sw"><input type="checkbox" id="a11y-m" onchange="setA11y('m',this.checked)"><span></span></span>
       </label>
       <label class="settings-row clickable">
-        <div class="settings-ico" style="background:rgba(234,179,8,.14)">⌨️</div>
+        <div class="settings-ico st-laranja"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Destacar foco e links</div><div class="settings-row-sub">Contorno visível ao navegar pelo teclado</div></div>
         <span class="sw"><input type="checkbox" id="a11y-f" onchange="setA11y('f',this.checked)"><span></span></span>
       </label>
       <label class="settings-row clickable" style="border-bottom:none">
-        <div class="settings-ico" style="background:rgba(34,197,94,.14)">📖</div>
+        <div class="settings-ico st-laranja"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Espaçamento de leitura</div><div class="settings-row-sub">Mais espaço entre letras e linhas</div></div>
         <span class="sw"><input type="checkbox" id="a11y-s" onchange="setA11y('s',this.checked)"><span></span></span>
       </label>
@@ -2915,7 +3029,7 @@ function subscribeFirebase() {
       window._unsubscribe && window._unsubscribe();
       DOC_REF = null; // impede salvar por cima do redirecionamento
       setWorkspaceName(docSnap.data().movedTo);
-      if(typeof showToast==='function') showToast('A planilha foi renomeada — recarregando…', 'ok');
+      if(typeof showToast==='function') showToast('O espaço foi renomeado — recarregando…', 'ok');
       setTimeout(() => location.reload(), 1200);
       return;
     }
@@ -5467,7 +5581,7 @@ window.showSummary=function(type){
 <div class="modal-bg" id="modal-settings" onclick="if(event.target===this)closeModal('settings')">
   <div class="modal set-modal" role="dialog" aria-labelledby="set-title">
     <div class="set-head">
-      <div class="set-avatar" aria-hidden="true"></div>
+      <span class="pf-av set-av" id="set-avatar" aria-hidden="true"></span>
       <div class="set-head-tt"><b id="set-title" data-noi18n></b><small><span class="set-sync-dot" id="set-sync-dot"></span><span id="set-sync-txt">Configurações</span></small></div>
       <button class="set-x" onclick="closeModal('settings')" aria-label="Fechar" title="Fechar">✕</button>
     </div>
@@ -5475,7 +5589,7 @@ window.showSummary=function(type){
     <div class="set-sec-t">Usuário</div>
     <div class="set-group">
       <div class="settings-row" style="align-items:flex-start">
-        <div class="settings-ico" style="background:rgba(91,156,246,.14);color:var(--azul)">📝</div>
+        <div class="settings-ico st-azul"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
         <div class="settings-row-body">
           <div id="settings-plan-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <div><div class="settings-row-title">Alterar nome de usuário</div><div class="settings-row-sub">Usado para entrar no app</div></div>
@@ -5488,55 +5602,55 @@ window.showSummary=function(type){
         </div>
       </div>
       <div class="settings-row clickable" onclick="openModal('popup-pin')" role="button" tabindex="0">
-        <div class="settings-ico" style="background:rgba(234,179,8,.14);color:var(--laranja)">🔒</div>
+        <div class="settings-ico st-laranja"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Senha</div><div class="settings-row-sub">Alterar a senha de acesso</div></div>
-        <span class="settings-chevron">›</span>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
       </div>
       <div class="settings-row clickable" onclick="openResponsaveis()" role="button" tabindex="0">
-        <div class="settings-ico" style="background:rgba(232,78,156,.14);color:#e84e9c">👥</div>
+        <div class="settings-ico st-rosa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Responsáveis</div><div class="settings-row-sub">Cadastrar, editar ou remover quem paga as contas</div></div>
-        <span class="settings-chevron">›</span>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
       </div>
     </div>
 
     <div class="set-sec-t">Aparência</div>
     <div class="set-group">
       <div class="settings-row">
-        <div class="settings-ico" style="background:rgba(5,150,105,.14);color:var(--accent)">🎨</div>
+        <div class="settings-ico st-verde"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2v-.5a2 2 0 0 1 2-2h1.5A4.5 4.5 0 0 0 22 13 10 10 0 0 0 12 2Z"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Tema</div><div class="settings-row-sub">Aparência do aplicativo</div></div>
         <div class="seg" role="group" aria-label="Tema">
-          <button id="btn-tema-escuro" onclick="setTema('dark')">🌙 Escuro</button>
-          <button id="btn-tema-claro" onclick="setTema('light')">☀️ Claro</button>
+          <button id="btn-tema-escuro" onclick="setTema('dark')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Escuro</button>
+          <button id="btn-tema-claro" onclick="setTema('light')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> Claro</button>
         </div>
       </div>
       <div class="settings-row">
-        <div class="settings-ico" style="background:rgba(91,156,246,.14)">🌐</div>
+        <div class="settings-ico st-azul"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Idioma</div><div class="settings-row-sub">Idioma do aplicativo neste aparelho</div></div>
         <select id="set-lang" class="set-select" onchange="setLang(this.value)" aria-label="Idioma" data-noi18n>
-          <option value="pt">🇧🇷 Português</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option>
+          <option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option>
         </select>
       </div>
       <div class="settings-row clickable" onclick="openModal('popup-icones');setTimeout(renderIconeOpcoes,100)" role="button" tabindex="0">
-        <div class="settings-ico" style="background:rgba(34,197,94,.14);color:var(--verde)">🖼️</div>
+        <div class="settings-ico st-verde"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Ícones do saldo</div><div class="settings-row-sub">Escolha o visual do card principal</div></div>
-        <span class="settings-chevron">›</span>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
       </div>
       <div class="settings-row clickable" onclick="openA11y()" role="button" tabindex="0">
-        <div class="settings-ico" style="background:rgba(167,139,250,.14)">♿</div>
+        <div class="settings-ico st-roxo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Acessibilidade</div><div class="settings-row-sub">Tamanho do texto, contraste e animações</div></div>
-        <span class="settings-chevron">›</span>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
       </div>
     </div>
 
     <div class="set-sec-t">Notificações</div>
     <div class="set-group">
       <label class="settings-row clickable">
-        <div class="settings-ico" style="background:rgba(239,68,68,.12)">🔔</div>
+        <div class="settings-ico st-vermelho"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Avisar vencimentos</div><div class="settings-row-sub">Notificação no celular quando um boleto estiver perto de vencer</div><div class="settings-row-sub" id="notif-status" style="font-weight:700;margin-top:3px"></div></div>
         <span class="sw"><input type="checkbox" id="set-notif" onchange="setNotifOn(this.checked)"><span></span></span>
       </label>
       <div class="settings-row">
-        <div class="settings-ico" style="background:rgba(234,179,8,.14)">⏰</div>
+        <div class="settings-ico st-laranja"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Avisar com antecedência</div><div class="settings-row-sub">Quantos dias antes do vencimento</div></div>
         <select id="set-notif-dias" class="set-select" onchange="setNotifDias(this.value)" aria-label="Avisar com antecedência">
           <option value="0">No dia</option><option value="1">1 dia antes</option><option value="2">2 dias antes</option><option value="3">3 dias antes</option><option value="5">5 dias antes</option><option value="7">7 dias antes</option>
@@ -5547,21 +5661,44 @@ window.showSummary=function(type){
     <div class="set-sec-t">Módulos</div>
     <div class="set-group">
       <label class="settings-row clickable">
-        <div class="settings-ico" style="background:rgba(91,156,246,.14);color:var(--azul)">🚗</div>
+        <div class="settings-ico st-azul"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/><path d="M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Aba Automóvel</div><div class="settings-row-sub">Controle de gastos com veículos</div></div>
         <span class="sw" title="Ativar/desativar aba Automóvel"><input type="checkbox" id="set-auto" onchange="setAutoEnabled(this.checked)"><span></span></span>
       </label>
     </div>
 
+    <div class="set-sec-t">Dados</div>
+    <div class="set-group">
+      <div class="settings-row clickable" onclick="closeModal('settings');openExportar()" role="button" tabindex="0">
+        <div class="settings-ico st-verde"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></div>
+        <div class="settings-row-body"><div class="settings-row-title">Exportar dados</div><div class="settings-row-sub">Baixar em Excel, PDF ou CSV</div></div>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+      </div>
+      <div class="settings-row clickable" onclick="closeModal('settings');openImportar()" role="button" tabindex="0">
+        <div class="settings-ico st-azul"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></div>
+        <div class="settings-row-body"><div class="settings-row-title">Importar planilha</div><div class="settings-row-sub">Trazer lançamentos do Excel, ODS ou CSV</div></div>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+      </div>
+    </div>
+
+    <div class="set-sec-t">Suporte</div>
+    <div class="set-group">
+      <div class="settings-row clickable" onclick="closeModal('settings');openModal('ajuda')" role="button" tabindex="0">
+        <div class="settings-ico st-roxo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+        <div class="settings-row-body"><div class="settings-row-title">Central de ajuda</div><div class="settings-row-sub">Dúvidas frequentes e atalhos</div></div>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+      </div>
+    </div>
+
     <div class="set-sec-t">Conta</div>
     <div class="set-group">
       <div class="settings-row clickable settings-danger" onclick="logoutWorkspace()" role="button" tabindex="0" style="border-bottom:none">
-        <div class="settings-ico">🚪</div>
+        <div class="settings-ico st-vermelho"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Sair</div><div class="settings-row-sub">Encerrar sessão neste dispositivo</div></div>
-        <span class="settings-chevron" style="color:#ef4444">›</span>
+        <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
       </div>
     </div>
-    <div class="set-foot">Planeje-se · Versão 3.0</div>
+    <div class="set-foot">Planeje-se · Versão 3.1 · <a href="javascript:void(0)" onclick="abrirSobre('privacidade')">Privacidade</a> · <a href="javascript:void(0)" onclick="abrirSobre('termos')">Termos</a></div>
   </div>
 </div>
 
@@ -5749,7 +5886,7 @@ window.saveUsername = function() {
 // ── IDIOMA ────────────────────────────────────────────────────────────────
 // A interface é escrita em português; para outros idiomas, um dicionário troca
 // os textos na tela (o original fica guardado para poder trocar de novo).
-const I18N_RAW = "Receitas, contas fixas e gastos do mês num só lugar|Income, fixed bills and monthly spending in one place|Ingresos, cuentas fijas y gastos del mes en un solo lugar|Einnahmen, Fixkosten und Monatsausgaben an einem Ort\nPrevisão de quanto vai sobrar no fim do mês|Forecast of what will be left at month end|Previsión de cuánto sobrará a fin de mes|Prognose, was am Monatsende übrig bleibt\nSalvo na nuvem: acesse do celular ou do computador|Saved in the cloud: use it on phone or computer|Guardado en la nube: úsalo en el móvil o el ordenador|In der Cloud gespeichert: auf Handy oder Computer nutzen\nNada lançado neste mês ainda.|Nothing recorded this month yet.|Nada registrado este mes todavía.|Diesen Monat noch nichts erfasst.\nLançar primeira receita →|Add first income →|Registrar primer ingreso →|Erste Einnahme erfassen →\nConectando…|Connecting…|Conectando…|Verbinde…\nControle hoje,|Control today,|Control hoy,|Heute Kontrolle,\nliberdade amanhã.|freedom tomorrow.|libertad mañana.|morgen Freiheit.\nTenha clareza das suas finanças e conquiste o que importa.|Get clarity on your finances and achieve what matters.|Ten claridad sobre tus finanzas y logra lo que importa.|Behalte deine Finanzen im Blick und erreiche, was zählt.\nNome da planilha|Sheet name|Nombre de la planilla|Name der Tabelle\nSenha|Password|Contraseña|Passwort\nEntrar / Criar planilha →|Sign in / Create sheet →|Entrar / Crear planilla →|Anmelden / Tabelle erstellen →\nEntrar →|Sign in →|Entrar →|Anmelden →\nCriar planilha →|Create sheet →|Crear planilla →|Tabelle erstellen →\nSimples|Simple|Simple|Einfach\nInteligente|Smart|Inteligente|Intelligent\nPlanejamento de|Planning of|Planificación de|Planung von\nGerais|Overview|General|Übersicht\nReceitas|Income|Ingresos|Einnahmen\nDespesas Fixas|Fixed expenses|Gastos fijos|Fixkosten\nVariáveis|Variable|Variables|Variabel\nInvestimentos|Investments|Inversiones|Investitionen\nAutomóvel|Vehicle|Vehículo|Fahrzeug\nVisão Anual|Annual view|Vista anual|Jahresübersicht\nPanorama|Overview table|Panorama|Panorama\nTotal Receitas|Total income|Total ingresos|Einnahmen gesamt\nDespesas Variáveis|Variable expenses|Gastos variables|Variable Ausgaben\nInvestido no mês|Invested this month|Invertido en el mes|Diesen Monat investiert\nEM CAIXA AGORA|CASH ON HAND NOW|EN CAJA AHORA|JETZT IN DER KASSE\nEm caixa agora|Cash on hand now|En caja ahora|Jetzt in der Kasse\nPrevisão fim do mês:|End-of-month forecast:|Previsión fin de mes:|Prognose Monatsende:\nvai faltar|will fall short|va a faltar|wird fehlen\nvai sobrar|will have left over|va a sobrar|wird übrig bleiben\nA previsão do mês está negativa — vamos reorganizar!|This month's forecast is negative — let's reorganize!|La previsión del mes es negativa — ¡reorganicemos!|Die Monatsprognose ist negativ — lass uns umplanen!\nQue ótimo ver você no controle!|Great to see you in control!|¡Qué bueno verte en control!|Schön, dass du alles im Griff hast!\nFluxo do mês — o que já aconteceu e o que ainda vai acontecer|Monthly flow — what has happened and what is still to come|Flujo del mes — lo que ya pasó y lo que falta|Monatsfluss — was passiert ist und was noch kommt\nRealizado até agora|Done so far|Realizado hasta ahora|Bisher erledigt\n+ Receitas recebidas|+ Income received|+ Ingresos recibidos|+ Erhaltene Einnahmen\n− Despesas pagas|− Expenses paid|− Gastos pagados|− Bezahlte Ausgaben\n− Investido no mês|− Invested this month|− Invertido en el mes|− Diesen Monat investiert\n− Automóvel|− Vehicle|− Vehículo|− Fahrzeug\n= Em caixa agora|= Cash on hand now|= En caja ahora|= Jetzt in der Kasse\nPrevisão do mês (se tudo entrar e for pago)|Monthly forecast (if everything comes in and is paid)|Previsión del mes (si todo entra y se paga)|Monatsprognose (wenn alles eingeht und bezahlt wird)\n+ Ainda vai entrar|+ Still to come in|+ Aún por entrar|+ Kommt noch rein\n− Ainda falta pagar|− Still to pay|− Falta pagar|− Noch zu zahlen\n− Atrasadas de meses anteriores|− Overdue from previous months|− Atrasadas de meses anteriores|− Überfällig aus Vormonaten\n= Saldo previsto no fim do mês|= Forecast balance at month end|= Saldo previsto a fin de mes|= Prognostizierter Saldo zum Monatsende\nvai faltar dinheiro|money will fall short|va a faltar dinero|das Geld wird nicht reichen\nvai sobrar dinheiro|money will be left over|va a sobrar dinero|es bleibt Geld übrig\nDepósitos menos retiradas na aba Investimentos|Deposits minus withdrawals in the Investments tab|Depósitos menos retiros en la pestaña Inversiones|Einzahlungen minus Abhebungen im Tab Investitionen\nGastos lançados na aba Automóvel|Costs entered in the Vehicle tab|Gastos registrados en la pestaña Vehículo|Im Tab Fahrzeug erfasste Kosten\nTodas as contas do mês já foram pagas.|All of this month's bills are paid.|Todas las cuentas del mes ya están pagadas.|Alle Rechnungen des Monats sind bezahlt.\nMesmo recebendo tudo, faltam|Even receiving everything, you are short|Aun recibiendo todo, faltan|Selbst wenn alles eingeht, fehlen\npara pagar todas as contas deste mês.|to pay all of this month's bills.|para pagar todas las cuentas de este mes.|um alle Rechnungen dieses Monats zu bezahlen.\nDespesas por categoria|Expenses by category|Gastos por categoría|Ausgaben nach Kategorie\nReceita por pessoa|Income per person|Ingreso por persona|Einnahmen pro Person\nSituação das despesas — Fixas + Variáveis|Expense status — Fixed + Variable|Estado de los gastos — Fijos + Variables|Ausgabenstatus — Fix + Variabel\nTotal|Total|Total|Gesamt\nPago|Paid|Pagado|Bezahlt\nA Pagar|To pay|Por pagar|Zu zahlen\nA pagar|To pay|Por pagar|Zu zahlen\nEm Atraso|Overdue|Atrasado|Überfällig\nEm atraso|Overdue|Atrasado|Überfällig\nA receber|To receive|Por recibir|Ausstehend\nRecebido|Received|Recibido|Erhalten\nContas por responsável — Fixas + Variáveis do mês|Bills per person in charge — Fixed + Variable this month|Cuentas por responsable — Fijos + Variables del mes|Rechnungen pro Verantwortlichem — Fix + Variabel diesen Monat\nResponsável|Person in charge|Responsable|Verantwortlich\nTotal a pagar|Total to pay|Total a pagar|Gesamt zu zahlen\nFalta pagar|Left to pay|Falta pagar|Noch offen\nSem responsável definido|No person in charge|Sin responsable|Kein Verantwortlicher\nSem responsável|No person in charge|Sin responsable|Ohne Verantwortlichen\nAutomóveis — resumo do mês|Vehicles — monthly summary|Vehículos — resumen del mes|Fahrzeuge — Monatsübersicht\nVeículo|Vehicle|Vehículo|Fahrzeug\nCombustível|Fuel|Combustible|Kraftstoff\nManutenção|Maintenance|Mantenimiento|Wartung\nEquipamentos|Equipment|Equipos|Ausrüstung\nOutros|Other|Otros|Sonstiges\nContas em atraso — meses anteriores|Overdue bills — previous months|Cuentas atrasadas — meses anteriores|Überfällige Rechnungen — Vormonate\nTotal:|Total:|Total:|Gesamt:\nReceitas do mês|Income this month|Ingresos del mes|Einnahmen des Monats\nToque em qualquer campo para editar|Tap any field to edit|Toca cualquier campo para editar|Tippe auf ein Feld zum Bearbeiten\n+ Adicionar|+ Add|+ Agregar|+ Hinzufügen\nTodos|All|Todos|Alle\nDescrição|Description|Descripción|Beschreibung\nValor|Amount|Valor|Betrag\nStatus|Status|Estado|Status\nTotal receitas:|Total income:|Total ingresos:|Einnahmen gesamt:\nFixas|Fixed|Fijos|Fix\nFixa|Fixed|Fijo|Fix\nVariável|Variable|Variable|Variabel\nTotal em atraso:|Total overdue:|Total atrasado:|Überfällig gesamt:\nCategoria|Category|Categoría|Kategorie\nVenc.|Due|Venc.|Fällig\nPago em|Paid on|Pagado el|Bezahlt am\nCasa|Home|Casa|Zuhause\nMercado|Groceries|Supermercado|Lebensmittel\ndefinir|set|definir|festlegen\nTotal fixas:|Total fixed:|Total fijos:|Fix gesamt:\nGastos Variáveis|Variable expenses|Gastos variables|Variable Ausgaben\nData|Date|Fecha|Datum\nTotal variáveis:|Total variable:|Total variables:|Variabel gesamt:\nInvestimentos|Investments|Inversiones|Investitionen\nReserva de emergência, metas e aplicações|Emergency fund, goals and investments|Reserva de emergencia, metas e inversiones|Notgroschen, Ziele und Anlagen\nTotal guardado|Total saved|Total ahorrado|Gesamt gespart\nReserva + metas + aplicações|Fund + goals + investments|Reserva + metas + inversiones|Rücklage + Ziele + Anlagen\nDisponível p/ investir|Available to invest|Disponible para invertir|Verfügbar zum Investieren\nSobra prevista do mês|Forecast surplus this month|Sobrante previsto del mes|Prognostizierter Überschuss\nReserva de emergência|Emergency fund|Reserva de emergencia|Notgroschen\nIdeal: 6 meses das suas despesas (fixas + variáveis)|Ideal: 6 months of your expenses (fixed + variable)|Ideal: 6 meses de tus gastos (fijos + variables)|Ideal: 6 Monate deiner Ausgaben (fix + variabel)\nda reserva ideal|of the ideal fund|de la reserva ideal|des idealen Notgroschens\nCobre|Covers|Cubre|Deckt\nMovimentações|Transactions|Movimientos|Bewegungen\n+ Movimentar|+ Move money|+ Mover|+ Buchen\nHistórico|History|Historial|Verlauf\nMetas|Goals|Metas|Ziele\nMeta|Goal|Meta|Ziel\n+ Nova meta|+ New goal|+ Nueva meta|+ Neues Ziel\nCrie sua primeira meta|Create your first goal|Crea tu primera meta|Erstelle dein erstes Ziel\nViagem, carro, casa nova…|Trip, car, new home…|Viaje, auto, casa nueva…|Reise, Auto, neues Zuhause…\nAplicações|Investments|Inversiones|Anlagen\nAplicação|Investment|Inversión|Anlage\n+ Nova aplicação|+ New investment|+ Nueva inversión|+ Neue Anlage\nCadastre uma aplicação|Add an investment|Registra una inversión|Anlage hinzufügen\nCDB, Tesouro, poupança…|CDs, bonds, savings…|Plazo fijo, bonos, ahorro…|Festgeld, Anleihen, Sparbuch…\nAutomóveis|Vehicles|Vehículos|Fahrzeuge\nGastos do mês com combustível, manutenção e equipamentos · ✏️ toque nos campos para editar|Monthly fuel, maintenance and equipment costs · ✏️ tap fields to edit|Gastos del mes en combustible, mantenimiento y equipos · ✏️ toca los campos para editar|Monatliche Kosten für Kraftstoff, Wartung und Ausrüstung · ✏️ zum Bearbeiten tippen\n+ Veículo|+ Vehicle|+ Vehículo|+ Fahrzeug\nCarro|Car|Auto|Auto\nMoto|Motorcycle|Moto|Motorrad\nCaminhonete|Pickup|Camioneta|Pickup\nCaminhão|Truck|Camión|LKW\nOutro|Other|Otro|Andere\nEditar|Edit|Editar|Bearbeiten\n+ Gasto|+ Expense|+ Gasto|+ Ausgabe\nTotal do mês|Month total|Total del mes|Monatssumme\nTipo|Type|Tipo|Typ\nNenhum gasto neste mês.|No expenses this month.|Ningún gasto este mes.|Keine Ausgaben in diesem Monat.\nAcumulado em|Accumulated in|Acumulado en|Kumuliert in\nReceitas, despesas e investimentos de cada mês · toque num mês para abri-lo|Income, expenses and investments per month · tap a month to open it|Ingresos, gastos e inversiones de cada mes · toca un mes para abrirlo|Einnahmen, Ausgaben und Investitionen pro Monat · Monat antippen zum Öffnen\nReceitas no ano|Income this year|Ingresos del año|Einnahmen im Jahr\nDespesas no ano|Expenses this year|Gastos del año|Ausgaben im Jahr\nInvestido no ano|Invested this year|Invertido en el año|Im Jahr investiert\nMédia de despesas|Average expenses|Promedio de gastos|Durchschnittliche Ausgaben\npor mês com lançamentos|per month with entries|por mes con registros|pro Monat mit Einträgen\nReceitas × Despesas por mês|Income × Expenses per month|Ingresos × Gastos por mes|Einnahmen × Ausgaben pro Monat\nDespesas|Expenses|Gastos|Ausgaben\nInvestido|Invested|Invertido|Investiert\nMês|Month|Mes|Monat\natual|current|actual|aktuell\nDespesas fixas e variáveis do ano, mês a mês · ✕ remove a linha|Fixed and variable expenses for the year, month by month · ✕ removes the row|Gastos fijos y variables del año, mes a mes · ✕ elimina la fila|Fixe und variable Ausgaben des Jahres, Monat für Monat · ✕ entfernt die Zeile\nTotal no ano|Year total|Total del año|Jahressumme\nMaior despesa|Largest expense|Mayor gasto|Größte Ausgabe\nMédia mensal|Monthly average|Promedio mensual|Monatsdurchschnitt\nContas no ano|Bills this year|Cuentas en el año|Rechnungen im Jahr\nTotal Geral|Grand total|Total general|Gesamtsumme\nNenhuma despesa cadastrada neste ano ainda.|No expenses recorded this year yet.|Aún no hay gastos registrados este año.|Noch keine Ausgaben in diesem Jahr.\nGastos mensais lançados na aba Automóvel|Monthly costs entered in the Vehicle tab|Gastos mensuales registrados en la pestaña Vehículo|Monatliche Kosten aus dem Tab Fahrzeug\nTipo de gasto|Expense type|Tipo de gasto|Ausgabentyp\nTotal do veículo|Vehicle total|Total del vehículo|Fahrzeug gesamt\nEditar nome da planilha|Edit sheet name|Editar nombre de la planilla|Tabellennamen bearbeiten\nNome|Name|Nombre|Name\nCancelar|Cancel|Cancelar|Abbrechen\nSalvar|Save|Guardar|Speichern\nParticipantes|Participants|Participantes|Teilnehmer\nAdicione as pessoas que usam esta planilha.|Add the people who use this sheet.|Agrega a las personas que usan esta planilla.|Füge die Personen hinzu, die diese Tabelle nutzen.\nNome do participante|Participant name|Nombre del participante|Name des Teilnehmers\nCor|Color|Color|Farbe\nVerde|Green|Verde|Grün\nRosa|Pink|Rosa|Rosa\nLaranja|Orange|Naranja|Orange\nAzul|Blue|Azul|Blau\nRoxo|Purple|Morado|Lila\nLima|Lime|Lima|Limette\nVermelho|Red|Rojo|Rot\nTurquesa|Turquoise|Turquesa|Türkis\nFechar|Close|Cerrar|Schließen\nAdicionar|Add|Agregar|Hinzufügen\nInício|Home|Inicio|Start\nInvestir|Invest|Invertir|Investieren\nMais|More|Más|Mehr\nNovo lançamento|New entry|Nuevo registro|Neuer Eintrag\nReceita|Income|Ingreso|Einnahme\nDespesa fixa|Fixed expense|Gasto fijo|Fixkosten\nGasto variável|Variable expense|Gasto variable|Variable Ausgabe\nGasto do veículo|Vehicle expense|Gasto del vehículo|Fahrzeugkosten\nAdicionar Receita|Add income|Agregar ingreso|Einnahme hinzufügen\nValor (R$)|Amount (R$)|Valor (R$)|Betrag (R$)\nAdicionar Despesa Fixa|Add fixed expense|Agregar gasto fijo|Fixkosten hinzufügen\nCarro/Moto|Car/Motorcycle|Auto/Moto|Auto/Motorrad\nEducação|Education|Educación|Bildung\nSeguro|Insurance|Seguro|Versicherung\nSaúde|Health|Salud|Gesundheit\nMEI|Small business|Monotributo|Kleingewerbe\nVencimento (dia)|Due day|Vencimiento (día)|Fälligkeitstag\nGerenciar|Manage|Administrar|Verwalten\nRepetir nos próximos meses|Repeat in the coming months|Repetir en los próximos meses|In den nächsten Monaten wiederholen\nRepetir até|Repeat until|Repetir hasta|Wiederholen bis\nStatus nos meses futuros|Status in future months|Estado en meses futuros|Status in künftigen Monaten\nEditar Despesa Fixa|Edit fixed expense|Editar gasto fijo|Fixkosten bearbeiten\nStatus (mês atual)|Status (current month)|Estado (mes actual)|Status (aktueller Monat)\nReplicar para outros meses (passados ou futuros)|Copy to other months (past or future)|Replicar a otros meses (pasados o futuros)|Auf andere Monate übertragen (vergangen oder zukünftig)\nSelecione um mês|Select a month|Selecciona un mes|Wähle einen Monat\nAdicionar Gasto Variável|Add variable expense|Agregar gasto variable|Variable Ausgabe hinzufügen\nCompras/Cartão|Shopping/Card|Compras/Tarjeta|Einkäufe/Karte\nLazer|Leisure|Ocio|Freizeit\nTransporte|Transport|Transporte|Transport\nAlimentação|Food|Alimentación|Essen\nCadastrar veículo|Add vehicle|Registrar vehículo|Fahrzeug hinzufügen\nEditar veículo|Edit vehicle|Editar vehículo|Fahrzeug bearbeiten\nModelo|Model|Modelo|Modell\nApelido (opcional)|Nickname (optional)|Apodo (opcional)|Spitzname (optional)\nPlaca (opcional)|Plate (optional)|Placa (opcional)|Kennzeichen (optional)\nCadastrar|Register|Registrar|Anlegen\nNovo gasto|New expense|Nuevo gasto|Neue Ausgabe\nTipo de gasto|Expense type|Tipo de gasto|Ausgabentyp\nOutros (IPVA, seguro…)|Other (taxes, insurance…)|Otros (impuestos, seguro…)|Sonstiges (Steuern, Versicherung…)\nNova Meta|New goal|Nueva meta|Neues Ziel\nNova Aplicação|New investment|Nueva inversión|Neue Anlage\nEmoji|Emoji|Emoji|Emoji\nInstituição / Tipo de aplicação|Institution / Investment type|Institución / Tipo de inversión|Institut / Anlageart\nValor da Meta (R$)|Goal amount (R$)|Valor de la meta (R$)|Zielbetrag (R$)\nValor já aplicado / reservado (R$)|Amount already saved (R$)|Valor ya ahorrado (R$)|Bereits gespart (R$)\nCriar|Create|Crear|Erstellen\nRegistrar Movimentação|Record transaction|Registrar movimiento|Bewegung erfassen\nDepositar|Deposit|Depositar|Einzahlen\nRetirar|Withdraw|Retirar|Abheben\nDescrição (opcional)|Description (optional)|Descripción (opcional)|Beschreibung (optional)\nConfigurações|Settings|Configuración|Einstellungen\nTema|Theme|Tema|Design\nAparência do aplicativo|App appearance|Apariencia de la app|Erscheinungsbild der App\nEscuro|Dark|Oscuro|Dunkel\nClaro|Light|Claro|Hell\nTambém é o nome usado para entrar|Also the name used to sign in|También es el nombre para entrar|Auch der Name zum Anmelden\nÍcones do saldo|Balance icons|Íconos del saldo|Saldo-Symbole\nEscolha o visual do card principal|Choose the main card's look|Elige el aspecto de la tarjeta principal|Aussehen der Hauptkarte wählen\nResponsáveis|People in charge|Responsables|Verantwortliche\nCadastrar, editar ou remover quem paga as contas|Add, edit or remove who pays the bills|Registrar, editar o eliminar quién paga|Hinzufügen, bearbeiten oder entfernen, wer zahlt\nAba Automóvel|Vehicle tab|Pestaña Vehículo|Tab Fahrzeug\nControle de gastos com veículos|Track vehicle costs|Control de gastos de vehículos|Fahrzeugkosten verfolgen\nSenha da planilha|Sheet password|Contraseña de la planilla|Tabellenpasswort\nAlterar a senha de acesso|Change the access password|Cambiar la contraseña de acceso|Zugangspasswort ändern\nSair da planilha|Leave sheet|Salir de la planilla|Tabelle verlassen\nEncerrar sessão neste dispositivo|Sign out on this device|Cerrar sesión en este dispositivo|Auf diesem Gerät abmelden\nSaldo positivo|Positive balance|Saldo positivo|Positiver Saldo\nSaldo negativo|Negative balance|Saldo negativo|Negativer Saldo\nExcluir|Delete|Eliminar|Löschen\nA partir de|Starting from|A partir de|Ab\nQuantos meses excluir|How many months to delete|Cuántos meses eliminar|Wie viele Monate löschen\nOutra quantidade|Other amount|Otra cantidad|Andere Anzahl\nSó 1 mês|Only 1 month|Solo 1 mes|Nur 1 Monat\n2 meses|2 months|2 meses|2 Monate\n3 meses|3 months|3 meses|3 Monate\n6 meses|6 months|6 meses|6 Monate\n12 meses|12 months|12 meses|12 Monate\nTodos daqui em diante|All from here on|Todos de aquí en adelante|Alle ab jetzt\nQuem paga cada conta. Não altera o login nem o nome da planilha.|Who pays each bill. Doesn't change the login or sheet name.|Quién paga cada cuenta. No cambia el acceso ni el nombre.|Wer welche Rechnung zahlt. Ändert weder Login noch Tabellennamen.\nNovo responsável|New person in charge|Nuevo responsable|Neuer Verantwortlicher\nUsada para entrar pelo nome da planilha. Mínimo 4 caracteres.|Used to sign in with the sheet name. Minimum 4 characters.|Se usa para entrar con el nombre de la planilla. Mínimo 4 caracteres.|Zum Anmelden mit dem Tabellennamen. Mindestens 4 Zeichen.\nSalvar senha|Save password|Guardar contraseña|Passwort speichern\nResumo|Summary|Resumen|Zusammenfassung\nAbrir aba →|Open tab →|Abrir pestaña →|Tab öffnen →\nBuscar por nome…|Search by name…|Buscar por nombre…|Nach Name suchen…\nMostrando|Showing|Mostrando|Angezeigt\nLimpar filtros|Clear filters|Limpiar filtros|Filter zurücksetzen\nVisão Anual|Annual view|Vista anual|Jahresübersicht\nResponsáveis|People in charge|Responsables|Verantwortliche\nQuem paga cada conta|Who pays each bill|Quién paga cada cuenta|Wer welche Rechnung zahlt\nTema claro/escuro|Light/dark theme|Tema claro/oscuro|Helles/dunkles Design\nAlternar a aparência|Switch appearance|Cambiar apariencia|Erscheinungsbild wechseln\nNome, senha, abas e mais|Name, password, tabs and more|Nombre, contraseña, pestañas y más|Name, Passwort, Tabs und mehr\nCombustível, manutenção e equipamentos|Fuel, maintenance and equipment|Combustible, mantenimiento y equipos|Kraftstoff, Wartung und Ausrüstung\nResumo de todos os meses do ano|Summary of every month of the year|Resumen de todos los meses del año|Übersicht aller Monate des Jahres\nTodas as despesas do ano, mês a mês|All expenses for the year, month by month|Todos los gastos del año, mes a mes|Alle Ausgaben des Jahres, Monat für Monat\nPlanilha|Sheet|Planilla|Tabelle\nAparência|Appearance|Apariencia|Darstellung\nIdioma|Language|Idioma|Sprache\nIdioma do aplicativo neste aparelho|App language on this device|Idioma de la app en este dispositivo|App-Sprache auf diesem Gerät\nNotificações|Notifications|Notificaciones|Benachrichtigungen\nAvisar vencimentos|Due date alerts|Avisar vencimientos|Fälligkeitserinnerungen\nNotificação no celular quando um boleto estiver perto de vencer|Phone notification when a bill is close to its due date|Notificación en el celular cuando una boleta esté por vencer|Benachrichtigung, wenn eine Rechnung bald fällig ist\nAvisar com antecedência|Notify in advance|Avisar con antelación|Im Voraus erinnern\nQuantos dias antes do vencimento|How many days before the due date|Cuántos días antes del vencimiento|Wie viele Tage vor Fälligkeit\nNo dia|On the day|El mismo día|Am Tag\n1 dia antes|1 day before|1 día antes|1 Tag vorher\n2 dias antes|2 days before|2 días antes|2 Tage vorher\n3 dias antes|3 days before|3 días antes|3 Tage vorher\n5 dias antes|5 days before|5 días antes|5 Tage vorher\n7 dias antes|7 days before|7 días antes|7 Tage vorher\nTestar notificação|Test notification|Probar notificación|Benachrichtigung testen\nEnviar um aviso de teste agora|Send a test alert now|Enviar un aviso de prueba ahora|Jetzt eine Testbenachrichtigung senden\nTestar|Test|Probar|Testen\nAcessibilidade|Accessibility|Accesibilidad|Barrierefreiheit\nTamanho do texto, contraste e animações|Text size, contrast and animations|Tamaño del texto, contraste y animaciones|Textgröße, Kontrast und Animationen\nMódulos|Modules|Módulos|Module\nConta|Account|Cuenta|Konto\nTamanho do texto|Text size|Tamaño del texto|Textgröße\nAlto contraste|High contrast|Alto contraste|Hoher Kontrast\nCores mais fortes e bordas mais visíveis|Stronger colors and more visible borders|Colores más fuertes y bordes más visibles|Kräftigere Farben und deutlichere Ränder\nReduzir animações|Reduce motion|Reducir animaciones|Animationen reduzieren\nRemove efeitos de movimento|Removes motion effects|Quita los efectos de movimiento|Entfernt Bewegungseffekte\nDestacar foco e links|Highlight focus and links|Resaltar foco y enlaces|Fokus und Links hervorheben\nContorno visível ao navegar pelo teclado|Visible outline when navigating by keyboard|Contorno visible al navegar con el teclado|Sichtbarer Rahmen bei Tastaturnavigation\nEspaçamento de leitura|Reading spacing|Espaciado de lectura|Lesefreundlicher Abstand\nMais espaço entre letras e linhas|More space between letters and lines|Más espacio entre letras y líneas|Mehr Abstand zwischen Buchstaben und Zeilen\nRestaurar padrão|Reset to default|Restablecer|Zurücksetzen\nPronto|Done|Listo|Fertig\nVencimentos próximos|Upcoming due dates|Vencimientos próximos|Anstehende Fälligkeiten\nNenhuma conta vencendo nos próximos dias.|No bills due in the coming days.|No hay cuentas por vencer en los próximos días.|In den nächsten Tagen ist nichts fällig.\nVence hoje|Due today|Vence hoy|Heute fällig\nVence amanhã|Due tomorrow|Vence mañana|Morgen fällig\nVencida|Overdue|Vencida|Überfällig\nMarcar como pago|Mark as paid|Marcar como pagado|Als bezahlt markieren\nMês atual|Current month|Mes actual|Aktueller Monat\nEscolha o mês|Choose the month|Elige el mes|Monat wählen\nAtivar notificações|Enable notifications|Activar notificaciones|Benachrichtigungen aktivieren\nNotificações bloqueadas no navegador|Notifications blocked in the browser|Notificaciones bloqueadas en el navegador|Benachrichtigungen im Browser blockiert\nNotificações ativas|Notifications on|Notificaciones activas|Benachrichtigungen aktiv\nNotificações desativadas|Notifications off|Notificaciones desactivadas|Benachrichtigungen aus\nEste aparelho não suporta notificações|This device doesn't support notifications|Este dispositivo no admite notificaciones|Dieses Gerät unterstützt keine Benachrichtigungen\nSincronizado ✓|Synced ✓|Sincronizado ✓|Synchronisiert ✓\nSalvando…|Saving…|Guardando…|Speichern…\nVer resumo|View summary|Ver resumen|Zusammenfassung anzeigen\nVer as contas|View bills|Ver cuentas|Rechnungen anzeigen\nRemover linha|Remove row|Eliminar fila|Zeile entfernen\nRemover veículo|Remove vehicle|Eliminar vehículo|Fahrzeug entfernen\nRemover|Remove|Eliminar|Entfernen\nClique para editar|Click to edit|Haz clic para editar|Zum Bearbeiten klicken\nToque para editar|Tap to edit|Toca para editar|Zum Bearbeiten tippen\nAbrir aba|Open tab|Abrir pestaña|Tab öffnen\nAbrir Panorama|Open overview table|Abrir panorama|Panorama öffnen\nAbrir Receitas|Open income|Abrir ingresos|Einnahmen öffnen\nAbrir Despesas Fixas|Open fixed expenses|Abrir gastos fijos|Fixkosten öffnen\nAbrir aba Receitas|Open Income tab|Abrir pestaña Ingresos|Tab Einnahmen öffnen\nAbrir aba Despesas Fixas|Open Fixed expenses tab|Abrir pestaña Gastos fijos|Tab Fixkosten öffnen\nAbrir aba Variáveis|Open Variable tab|Abrir pestaña Variables|Tab Variabel öffnen\nAbrir aba Investimentos|Open Investments tab|Abrir pestaña Inversiones|Tab Investitionen öffnen\nAbrir na aba Automóvel|Open in Vehicle tab|Abrir en la pestaña Vehículo|Im Tab Fahrzeug öffnen\nConfigurações|Settings|Configuración|Einstellungen\nNovo lançamento|New entry|Nuevo registro|Neuer Eintrag\nMudar para modo claro|Switch to light mode|Cambiar a modo claro|Zum hellen Modus wechseln\nMudar para modo escuro|Switch to dark mode|Cambiar a modo oscuro|Zum dunklen Modus wechseln\nClique para editar o nome|Click to edit the name|Haz clic para editar el nombre|Zum Bearbeiten des Namens klicken\nSua senha|Your password|Tu contraseña|Dein Passwort\nNome já cadastrado = entra com a senha dela. Nome novo = cria uma planilha nova.|Existing name = sign in with its password. New name = creates a new sheet.|Nombre existente = entra con su contraseña. Nombre nuevo = crea una planilla nueva.|Bestehender Name = mit dessen Passwort anmelden. Neuer Name = neue Tabelle.\nMês anterior|Previous month|Mes anterior|Vorheriger Monat\nPróximo mês|Next month|Mes siguiente|Nächster Monat\nAno anterior|Previous year|Año anterior|Vorheriges Jahr\nPróximo ano|Next year|Año siguiente|Nächstes Jahr\nVencimentos|Due dates|Vencimientos|Fälligkeiten\nEx: Salário, Aluguel recebido…|E.g.: Salary, Rent received…|Ej.: Salario, Alquiler recibido…|z. B.: Gehalt, Mieteinnahme…\nEx: Condomínio, Internet…|E.g.: HOA fee, Internet…|Ej.: Expensas, Internet…|z. B.: Nebenkosten, Internet…\nEx: Mercado, Farmácia…|E.g.: Groceries, Pharmacy…|Ej.: Supermercado, Farmacia…|z. B.: Lebensmittel, Apotheke…\nEx: Gabi, Jair, Mãe…|E.g.: Gabi, Jair, Mom…|Ej.: Gabi, Jair, Mamá…|z. B.: Gabi, Jair, Mama…\nDespesas|Expenses|Gastos|Ausgaben\nVersão|Version|Versión|Version\nAcumulado|Accumulated|Acumulado|Kumuliert\nFaltam|Left|Faltan|Fehlen\nSaldo disponível para investimento|Balance available to invest|Saldo disponible para invertir|Verfügbarer Betrag zum Investieren\nCom o que já entrou faltam|With what has come in, you are short|Con lo que ya entró, faltan|Mit dem bisher Eingegangenen fehlen\nNenhum veículo cadastrado.|No vehicles yet.|Ningún vehículo registrado.|Noch keine Fahrzeuge.\nToque em|Tap|Toca|Tippe auf\npara cadastrar o tipo e o modelo.|to add the type and model.|para registrar el tipo y el modelo.|um Typ und Modell anzulegen.\nNenhum veículo cadastrado. Cadastre na aba Automóvel.|No vehicles yet. Add one in the Vehicle tab.|Ningún vehículo. Regístralo en la pestaña Vehículo.|Keine Fahrzeuge. Im Tab Fahrzeug anlegen.\nSem despesas neste mês.|No expenses this month.|Sin gastos este mes.|Keine Ausgaben in diesem Monat.\nSem despesas.|No expenses.|Sin gastos.|Keine Ausgaben.\nNenhuma conta neste mês.|No bills this month.|Ninguna cuenta este mes.|Keine Rechnungen in diesem Monat.\nNenhuma receita. Clique em + Adicionar.|No income yet. Tap + Add.|Ningún ingreso. Toca + Agregar.|Keine Einnahmen. Tippe auf + Hinzufügen.\nNenhuma despesa fixa.|No fixed expenses.|Ningún gasto fijo.|Keine Fixkosten.\nNenhum gasto variável.|No variable expenses.|Ningún gasto variable.|Keine variablen Ausgaben.\nPagas|Paid|Pagadas|Bezahlt\nOs dados ficam sincronizados entre os aparelhos.|Data stays synced across devices.|Los datos se sincronizan entre dispositivos.|Daten werden zwischen Geräten synchronisiert.\nPossível lançamento duplicado neste mês:|Possible duplicate entry this month:|Posible registro duplicado este mes:|Möglicher doppelter Eintrag in diesem Monat:\nPlaneje-se · Versão 3.0|Planeje-se · Version 3.0|Planeje-se · Versión 3.0|Planeje-se · Version 3.0\nCadastrar / editar responsáveis…|Add / edit people in charge…|Registrar / editar responsables…|Verantwortliche hinzufügen / bearbeiten…\nSerão excluídos|To be deleted:|Se eliminarán|Gelöscht werden\nNenhum lançamento encontrado nesse período.|No entries found in this period.|No se encontraron registros en este período.|Keine Einträge in diesem Zeitraum.\n— Definir —|— Set —|— Definir —|— Festlegen —\nNome de usuário|Username|Nombre de usuario|Benutzername\nUsado para entrar no app|Used to sign in to the app|Se usa para entrar en la app|Wird zum Anmelden verwendet\nUsuário|User|Usuario|Benutzer\nSair|Sign out|Salir|Abmelden\nCriar conta|Create account|Crear cuenta|Konto erstellen\nEntrar|Sign in|Entrar|Anmelden\nCriar conta →|Create account →|Crear cuenta →|Konto erstellen →\nSeu nome de usuário|Your username|Tu nombre de usuario|Dein Benutzername\nCrie uma senha (mín. 4 caracteres)|Create a password (min. 4 characters)|Crea una contraseña (mín. 4 caracteres)|Passwort erstellen (mind. 4 Zeichen)\nEditar nome de usuário|Edit username|Editar nombre de usuario|Benutzernamen bearbeiten\nUsada para entrar com o seu nome de usuário. Mínimo 4 caracteres.|Used to sign in with your username. Minimum 4 characters.|Se usa para entrar con tu nombre de usuario. Mínimo 4 caracteres.|Zum Anmelden mit deinem Benutzernamen. Mindestens 4 Zeichen.\nQuem paga cada conta. Não altera o login nem o nome de usuário.|Who pays each bill. Doesn't change the login or username.|Quién paga cada cuenta. No cambia el acceso ni el usuario.|Wer welche Rechnung zahlt. Ändert weder Login noch Benutzernamen.\nNome de usuário disponível.|Username available.|Nombre de usuario disponible.|Benutzername verfügbar.\nSenha incorreta.|Wrong password.|Contraseña incorrecta.|Falsches Passwort.\nDeseja sair?|Do you want to sign out?|¿Deseas salir?|Möchtest du dich abmelden?\nAlterar nome de usuário|Change username|Cambiar nombre de usuario|Benutzernamen ändern\nCapivara do humor|Mood capybara|Capibara del humor|Stimmungs-Capybara\nMuda sozinha conforme a sobra do mês: rica, feliz, tranquila, preocupada ou triste|Changes by itself based on the month's surplus: rich, happy, calm, worried or sad|Cambia sola según lo que sobra en el mes: rica, feliz, tranquila, preocupada o triste|Ändert sich automatisch je nach Monatsüberschuss: reich, fröhlich, entspannt, besorgt oder traurig\nRica|Rich|Rica|Reich\nFeliz|Happy|Feliz|Fröhlich\nTranquila|Calm|Tranquila|Entspannt\nPreocupada|Worried|Preocupada|Besorgt\nTriste|Sad|Triste|Traurig\nnegativo|negative|negativo|negativ\nSobrou mais de 30% — a capivara está rica! 🤑|Over 30% left — the capybara is rich! 🤑|Sobró más del 30% — ¡la capibara está rica! 🤑|Über 30% übrig — das Capybara ist reich! 🤑\nSobrou entre 15% e 30% — capivara feliz! 😄|15% to 30% left — happy capybara! 😄|Sobró entre 15% y 30% — ¡capibara feliz! 😄|15% bis 30% übrig — fröhliches Capybara! 😄\nSobrou entre 5% e 15% — tudo tranquilo. 😌|5% to 15% left — all calm. 😌|Sobró entre 5% y 15% — todo tranquilo. 😌|5% bis 15% übrig — alles entspannt. 😌\nSobrou menos de 5% — atenção aos gastos. 😟|Less than 5% left — watch your spending. 😟|Sobró menos del 5% — atención a los gastos. 😟|Weniger als 5% übrig — achte auf die Ausgaben. 😟\nOs gastos passaram das receitas este mês. 😢|Spending exceeded income this month. 😢|Los gastos superaron los ingresos este mes. 😢|Die Ausgaben übersteigen diesen Monat die Einnahmen. 😢\nPersonagem do humor|Mood character|Personaje del humor|Stimmungsfigur\nMuda sozinho conforme a sobra do mês e mostra a porcentagem que sobrou|Changes by itself based on the month's surplus and shows the percentage left|Cambia solo según lo que sobra en el mes y muestra el porcentaje|Ändert sich automatisch je nach Monatsüberschuss und zeigt den Prozentsatz\n🦫 Capivara|🦫 Capybara|🦫 Capibara|🦫 Capybara\n💑 Casal|💑 Couple|💑 Pareja|💑 Paar\nSobrou mais de 30% — está rico(a)! 🤑|Over 30% left — you're rich! 🤑|Sobró más del 30% — ¡estás rico(a)! 🤑|Über 30% übrig — du bist reich! 🤑\nSobrou entre 15% e 30% — que alegria! 😄|15% to 30% left — great! 😄|Sobró entre 15% y 30% — ¡qué alegría! 😄|15% bis 30% übrig — super! 😄\n👩 Mulher|👩 Woman|👩 Mujer|👩 Frau\n👨 Homem|👨 Man|👨 Hombre|👨 Mann\n🐱 Gato|🐱 Cat|🐱 Gato|🐱 Katze\n🐶 Cachorro|🐶 Dog|🐶 Perro|🐶 Hund";
+const I18N_RAW = "Receitas, contas fixas e gastos do mês num só lugar|Income, fixed bills and monthly spending in one place|Ingresos, cuentas fijas y gastos del mes en un solo lugar|Einnahmen, Fixkosten und Monatsausgaben an einem Ort\nPrevisão de quanto vai sobrar no fim do mês|Forecast of what will be left at month end|Previsión de cuánto sobrará a fin de mes|Prognose, was am Monatsende übrig bleibt\nSalvo na nuvem: acesse do celular ou do computador|Saved in the cloud: use it on phone or computer|Guardado en la nube: úsalo en el móvil o el ordenador|In der Cloud gespeichert: auf Handy oder Computer nutzen\nNada lançado neste mês ainda.|Nothing recorded this month yet.|Nada registrado este mes todavía.|Diesen Monat noch nichts erfasst.\nLançar primeira receita →|Add first income →|Registrar primer ingreso →|Erste Einnahme erfassen →\nConectando…|Connecting…|Conectando…|Verbinde…\nControle hoje,|Control today,|Control hoy,|Heute Kontrolle,\nliberdade amanhã.|freedom tomorrow.|libertad mañana.|morgen Freiheit.\nTenha clareza das suas finanças e conquiste o que importa.|Get clarity on your finances and achieve what matters.|Ten claridad sobre tus finanzas y logra lo que importa.|Behalte deine Finanzen im Blick und erreiche, was zählt.\nNome da planilha|Sheet name|Nombre de la planilla|Name der Tabelle\nSenha|Password|Contraseña|Passwort\nEntrar / Criar planilha →|Sign in / Create sheet →|Entrar / Crear planilla →|Anmelden / Tabelle erstellen →\nEntrar →|Sign in →|Entrar →|Anmelden →\nCriar planilha →|Create sheet →|Crear planilla →|Tabelle erstellen →\nSimples|Simple|Simple|Einfach\nInteligente|Smart|Inteligente|Intelligent\nPlanejamento de|Planning of|Planificación de|Planung von\nGerais|Overview|General|Übersicht\nReceitas|Income|Ingresos|Einnahmen\nDespesas Fixas|Fixed expenses|Gastos fijos|Fixkosten\nVariáveis|Variable|Variables|Variabel\nInvestimentos|Investments|Inversiones|Investitionen\nAutomóvel|Vehicle|Vehículo|Fahrzeug\nVisão Anual|Annual view|Vista anual|Jahresübersicht\nPanorama|Overview table|Panorama|Panorama\nTotal Receitas|Total income|Total ingresos|Einnahmen gesamt\nDespesas Variáveis|Variable expenses|Gastos variables|Variable Ausgaben\nInvestido no mês|Invested this month|Invertido en el mes|Diesen Monat investiert\nEM CAIXA AGORA|CASH ON HAND NOW|EN CAJA AHORA|JETZT IN DER KASSE\nEm caixa agora|Cash on hand now|En caja ahora|Jetzt in der Kasse\nPrevisão fim do mês:|End-of-month forecast:|Previsión fin de mes:|Prognose Monatsende:\nvai faltar|will fall short|va a faltar|wird fehlen\nvai sobrar|will have left over|va a sobrar|wird übrig bleiben\nA previsão do mês está negativa — vamos reorganizar!|This month's forecast is negative — let's reorganize!|La previsión del mes es negativa — ¡reorganicemos!|Die Monatsprognose ist negativ — lass uns umplanen!\nQue ótimo ver você no controle!|Great to see you in control!|¡Qué bueno verte en control!|Schön, dass du alles im Griff hast!\nFluxo do mês — o que já aconteceu e o que ainda vai acontecer|Monthly flow — what has happened and what is still to come|Flujo del mes — lo que ya pasó y lo que falta|Monatsfluss — was passiert ist und was noch kommt\nRealizado até agora|Done so far|Realizado hasta ahora|Bisher erledigt\n+ Receitas recebidas|+ Income received|+ Ingresos recibidos|+ Erhaltene Einnahmen\n− Despesas pagas|− Expenses paid|− Gastos pagados|− Bezahlte Ausgaben\n− Investido no mês|− Invested this month|− Invertido en el mes|− Diesen Monat investiert\n− Automóvel|− Vehicle|− Vehículo|− Fahrzeug\n= Em caixa agora|= Cash on hand now|= En caja ahora|= Jetzt in der Kasse\nPrevisão do mês (se tudo entrar e for pago)|Monthly forecast (if everything comes in and is paid)|Previsión del mes (si todo entra y se paga)|Monatsprognose (wenn alles eingeht und bezahlt wird)\n+ Ainda vai entrar|+ Still to come in|+ Aún por entrar|+ Kommt noch rein\n− Ainda falta pagar|− Still to pay|− Falta pagar|− Noch zu zahlen\n− Atrasadas de meses anteriores|− Overdue from previous months|− Atrasadas de meses anteriores|− Überfällig aus Vormonaten\n= Saldo previsto no fim do mês|= Forecast balance at month end|= Saldo previsto a fin de mes|= Prognostizierter Saldo zum Monatsende\nvai faltar dinheiro|money will fall short|va a faltar dinero|das Geld wird nicht reichen\nvai sobrar dinheiro|money will be left over|va a sobrar dinero|es bleibt Geld übrig\nDepósitos menos retiradas na aba Investimentos|Deposits minus withdrawals in the Investments tab|Depósitos menos retiros en la pestaña Inversiones|Einzahlungen minus Abhebungen im Tab Investitionen\nGastos lançados na aba Automóvel|Costs entered in the Vehicle tab|Gastos registrados en la pestaña Vehículo|Im Tab Fahrzeug erfasste Kosten\nTodas as contas do mês já foram pagas.|All of this month's bills are paid.|Todas las cuentas del mes ya están pagadas.|Alle Rechnungen des Monats sind bezahlt.\nMesmo recebendo tudo, faltam|Even receiving everything, you are short|Aun recibiendo todo, faltan|Selbst wenn alles eingeht, fehlen\npara pagar todas as contas deste mês.|to pay all of this month's bills.|para pagar todas las cuentas de este mes.|um alle Rechnungen dieses Monats zu bezahlen.\nDespesas por categoria|Expenses by category|Gastos por categoría|Ausgaben nach Kategorie\nReceita por pessoa|Income per person|Ingreso por persona|Einnahmen pro Person\nSituação das despesas — Fixas + Variáveis|Expense status — Fixed + Variable|Estado de los gastos — Fijos + Variables|Ausgabenstatus — Fix + Variabel\nTotal|Total|Total|Gesamt\nPago|Paid|Pagado|Bezahlt\nA Pagar|To pay|Por pagar|Zu zahlen\nA pagar|To pay|Por pagar|Zu zahlen\nEm Atraso|Overdue|Atrasado|Überfällig\nEm atraso|Overdue|Atrasado|Überfällig\nA receber|To receive|Por recibir|Ausstehend\nRecebido|Received|Recibido|Erhalten\nContas por responsável — Fixas + Variáveis do mês|Bills per person in charge — Fixed + Variable this month|Cuentas por responsable — Fijos + Variables del mes|Rechnungen pro Verantwortlichem — Fix + Variabel diesen Monat\nResponsável|Person in charge|Responsable|Verantwortlich\nTotal a pagar|Total to pay|Total a pagar|Gesamt zu zahlen\nFalta pagar|Left to pay|Falta pagar|Noch offen\nSem responsável definido|No person in charge|Sin responsable|Kein Verantwortlicher\nSem responsável|No person in charge|Sin responsable|Ohne Verantwortlichen\nAutomóveis — resumo do mês|Vehicles — monthly summary|Vehículos — resumen del mes|Fahrzeuge — Monatsübersicht\nVeículo|Vehicle|Vehículo|Fahrzeug\nCombustível|Fuel|Combustible|Kraftstoff\nManutenção|Maintenance|Mantenimiento|Wartung\nEquipamentos|Equipment|Equipos|Ausrüstung\nOutros|Other|Otros|Sonstiges\nContas em atraso — meses anteriores|Overdue bills — previous months|Cuentas atrasadas — meses anteriores|Überfällige Rechnungen — Vormonate\nTotal:|Total:|Total:|Gesamt:\nReceitas do mês|Income this month|Ingresos del mes|Einnahmen des Monats\nToque em qualquer campo para editar|Tap any field to edit|Toca cualquier campo para editar|Tippe auf ein Feld zum Bearbeiten\n+ Adicionar|+ Add|+ Agregar|+ Hinzufügen\nTodos|All|Todos|Alle\nDescrição|Description|Descripción|Beschreibung\nValor|Amount|Valor|Betrag\nStatus|Status|Estado|Status\nTotal receitas:|Total income:|Total ingresos:|Einnahmen gesamt:\nFixas|Fixed|Fijos|Fix\nFixa|Fixed|Fijo|Fix\nVariável|Variable|Variable|Variabel\nTotal em atraso:|Total overdue:|Total atrasado:|Überfällig gesamt:\nCategoria|Category|Categoría|Kategorie\nVenc.|Due|Venc.|Fällig\nPago em|Paid on|Pagado el|Bezahlt am\nCasa|Home|Casa|Zuhause\nMercado|Groceries|Supermercado|Lebensmittel\ndefinir|set|definir|festlegen\nTotal fixas:|Total fixed:|Total fijos:|Fix gesamt:\nGastos Variáveis|Variable expenses|Gastos variables|Variable Ausgaben\nData|Date|Fecha|Datum\nTotal variáveis:|Total variable:|Total variables:|Variabel gesamt:\nInvestimentos|Investments|Inversiones|Investitionen\nReserva de emergência, metas e aplicações|Emergency fund, goals and investments|Reserva de emergencia, metas e inversiones|Notgroschen, Ziele und Anlagen\nTotal guardado|Total saved|Total ahorrado|Gesamt gespart\nReserva + metas + aplicações|Fund + goals + investments|Reserva + metas + inversiones|Rücklage + Ziele + Anlagen\nDisponível p/ investir|Available to invest|Disponible para invertir|Verfügbar zum Investieren\nSobra prevista do mês|Forecast surplus this month|Sobrante previsto del mes|Prognostizierter Überschuss\nReserva de emergência|Emergency fund|Reserva de emergencia|Notgroschen\nIdeal: 6 meses das suas despesas (fixas + variáveis)|Ideal: 6 months of your expenses (fixed + variable)|Ideal: 6 meses de tus gastos (fijos + variables)|Ideal: 6 Monate deiner Ausgaben (fix + variabel)\nda reserva ideal|of the ideal fund|de la reserva ideal|des idealen Notgroschens\nCobre|Covers|Cubre|Deckt\nMovimentações|Transactions|Movimientos|Bewegungen\n+ Movimentar|+ Move money|+ Mover|+ Buchen\nHistórico|History|Historial|Verlauf\nMetas|Goals|Metas|Ziele\nMeta|Goal|Meta|Ziel\n+ Nova meta|+ New goal|+ Nueva meta|+ Neues Ziel\nCrie sua primeira meta|Create your first goal|Crea tu primera meta|Erstelle dein erstes Ziel\nViagem, carro, casa nova…|Trip, car, new home…|Viaje, auto, casa nueva…|Reise, Auto, neues Zuhause…\nAplicações|Investments|Inversiones|Anlagen\nAplicação|Investment|Inversión|Anlage\n+ Nova aplicação|+ New investment|+ Nueva inversión|+ Neue Anlage\nCadastre uma aplicação|Add an investment|Registra una inversión|Anlage hinzufügen\nCDB, Tesouro, poupança…|CDs, bonds, savings…|Plazo fijo, bonos, ahorro…|Festgeld, Anleihen, Sparbuch…\nAutomóveis|Vehicles|Vehículos|Fahrzeuge\nGastos do mês com combustível, manutenção e equipamentos · ✏️ toque nos campos para editar|Monthly fuel, maintenance and equipment costs · ✏️ tap fields to edit|Gastos del mes en combustible, mantenimiento y equipos · ✏️ toca los campos para editar|Monatliche Kosten für Kraftstoff, Wartung und Ausrüstung · ✏️ zum Bearbeiten tippen\n+ Veículo|+ Vehicle|+ Vehículo|+ Fahrzeug\nCarro|Car|Auto|Auto\nMoto|Motorcycle|Moto|Motorrad\nCaminhonete|Pickup|Camioneta|Pickup\nCaminhão|Truck|Camión|LKW\nOutro|Other|Otro|Andere\nEditar|Edit|Editar|Bearbeiten\n+ Gasto|+ Expense|+ Gasto|+ Ausgabe\nTotal do mês|Month total|Total del mes|Monatssumme\nTipo|Type|Tipo|Typ\nNenhum gasto neste mês.|No expenses this month.|Ningún gasto este mes.|Keine Ausgaben in diesem Monat.\nAcumulado em|Accumulated in|Acumulado en|Kumuliert in\nReceitas, despesas e investimentos de cada mês · toque num mês para abri-lo|Income, expenses and investments per month · tap a month to open it|Ingresos, gastos e inversiones de cada mes · toca un mes para abrirlo|Einnahmen, Ausgaben und Investitionen pro Monat · Monat antippen zum Öffnen\nReceitas no ano|Income this year|Ingresos del año|Einnahmen im Jahr\nDespesas no ano|Expenses this year|Gastos del año|Ausgaben im Jahr\nInvestido no ano|Invested this year|Invertido en el año|Im Jahr investiert\nMédia de despesas|Average expenses|Promedio de gastos|Durchschnittliche Ausgaben\npor mês com lançamentos|per month with entries|por mes con registros|pro Monat mit Einträgen\nReceitas × Despesas por mês|Income × Expenses per month|Ingresos × Gastos por mes|Einnahmen × Ausgaben pro Monat\nDespesas|Expenses|Gastos|Ausgaben\nInvestido|Invested|Invertido|Investiert\nMês|Month|Mes|Monat\natual|current|actual|aktuell\nDespesas fixas e variáveis do ano, mês a mês · ✕ remove a linha|Fixed and variable expenses for the year, month by month · ✕ removes the row|Gastos fijos y variables del año, mes a mes · ✕ elimina la fila|Fixe und variable Ausgaben des Jahres, Monat für Monat · ✕ entfernt die Zeile\nTotal no ano|Year total|Total del año|Jahressumme\nMaior despesa|Largest expense|Mayor gasto|Größte Ausgabe\nMédia mensal|Monthly average|Promedio mensual|Monatsdurchschnitt\nContas no ano|Bills this year|Cuentas en el año|Rechnungen im Jahr\nTotal Geral|Grand total|Total general|Gesamtsumme\nNenhuma despesa cadastrada neste ano ainda.|No expenses recorded this year yet.|Aún no hay gastos registrados este año.|Noch keine Ausgaben in diesem Jahr.\nGastos mensais lançados na aba Automóvel|Monthly costs entered in the Vehicle tab|Gastos mensuales registrados en la pestaña Vehículo|Monatliche Kosten aus dem Tab Fahrzeug\nTipo de gasto|Expense type|Tipo de gasto|Ausgabentyp\nTotal do veículo|Vehicle total|Total del vehículo|Fahrzeug gesamt\nEditar nome da planilha|Edit sheet name|Editar nombre de la planilla|Tabellennamen bearbeiten\nNome|Name|Nombre|Name\nCancelar|Cancel|Cancelar|Abbrechen\nSalvar|Save|Guardar|Speichern\nParticipantes|Participants|Participantes|Teilnehmer\nAdicione as pessoas que usam este espaço.|Add the people who use this sheet.|Agrega a las personas que usan esta planilla.|Füge die Personen hinzu, die diese Tabelle nutzen.\nNome do participante|Participant name|Nombre del participante|Name des Teilnehmers\nCor|Color|Color|Farbe\nVerde|Green|Verde|Grün\nRosa|Pink|Rosa|Rosa\nLaranja|Orange|Naranja|Orange\nAzul|Blue|Azul|Blau\nRoxo|Purple|Morado|Lila\nLima|Lime|Lima|Limette\nVermelho|Red|Rojo|Rot\nTurquesa|Turquoise|Turquesa|Türkis\nFechar|Close|Cerrar|Schließen\nAdicionar|Add|Agregar|Hinzufügen\nInício|Home|Inicio|Start\nInvestir|Invest|Invertir|Investieren\nMais|More|Más|Mehr\nNovo lançamento|New entry|Nuevo registro|Neuer Eintrag\nReceita|Income|Ingreso|Einnahme\nDespesa fixa|Fixed expense|Gasto fijo|Fixkosten\nGasto variável|Variable expense|Gasto variable|Variable Ausgabe\nGasto do veículo|Vehicle expense|Gasto del vehículo|Fahrzeugkosten\nAdicionar Receita|Add income|Agregar ingreso|Einnahme hinzufügen\nValor (R$)|Amount (R$)|Valor (R$)|Betrag (R$)\nAdicionar Despesa Fixa|Add fixed expense|Agregar gasto fijo|Fixkosten hinzufügen\nCarro/Moto|Car/Motorcycle|Auto/Moto|Auto/Motorrad\nEducação|Education|Educación|Bildung\nSeguro|Insurance|Seguro|Versicherung\nSaúde|Health|Salud|Gesundheit\nMEI|Small business|Monotributo|Kleingewerbe\nVencimento (dia)|Due day|Vencimiento (día)|Fälligkeitstag\nGerenciar|Manage|Administrar|Verwalten\nRepetir nos próximos meses|Repeat in the coming months|Repetir en los próximos meses|In den nächsten Monaten wiederholen\nRepetir até|Repeat until|Repetir hasta|Wiederholen bis\nStatus nos meses futuros|Status in future months|Estado en meses futuros|Status in künftigen Monaten\nEditar Despesa Fixa|Edit fixed expense|Editar gasto fijo|Fixkosten bearbeiten\nStatus (mês atual)|Status (current month)|Estado (mes actual)|Status (aktueller Monat)\nReplicar para outros meses (passados ou futuros)|Copy to other months (past or future)|Replicar a otros meses (pasados o futuros)|Auf andere Monate übertragen (vergangen oder zukünftig)\nSelecione um mês|Select a month|Selecciona un mes|Wähle einen Monat\nAdicionar Gasto Variável|Add variable expense|Agregar gasto variable|Variable Ausgabe hinzufügen\nCompras/Cartão|Shopping/Card|Compras/Tarjeta|Einkäufe/Karte\nLazer|Leisure|Ocio|Freizeit\nTransporte|Transport|Transporte|Transport\nAlimentação|Food|Alimentación|Essen\nCadastrar veículo|Add vehicle|Registrar vehículo|Fahrzeug hinzufügen\nEditar veículo|Edit vehicle|Editar vehículo|Fahrzeug bearbeiten\nModelo|Model|Modelo|Modell\nApelido (opcional)|Nickname (optional)|Apodo (opcional)|Spitzname (optional)\nPlaca (opcional)|Plate (optional)|Placa (opcional)|Kennzeichen (optional)\nCadastrar|Register|Registrar|Anlegen\nNovo gasto|New expense|Nuevo gasto|Neue Ausgabe\nTipo de gasto|Expense type|Tipo de gasto|Ausgabentyp\nOutros (IPVA, seguro…)|Other (taxes, insurance…)|Otros (impuestos, seguro…)|Sonstiges (Steuern, Versicherung…)\nNova Meta|New goal|Nueva meta|Neues Ziel\nNova Aplicação|New investment|Nueva inversión|Neue Anlage\nEmoji|Emoji|Emoji|Emoji\nInstituição / Tipo de aplicação|Institution / Investment type|Institución / Tipo de inversión|Institut / Anlageart\nValor da Meta (R$)|Goal amount (R$)|Valor de la meta (R$)|Zielbetrag (R$)\nValor já aplicado / reservado (R$)|Amount already saved (R$)|Valor ya ahorrado (R$)|Bereits gespart (R$)\nCriar|Create|Crear|Erstellen\nRegistrar Movimentação|Record transaction|Registrar movimiento|Bewegung erfassen\nDepositar|Deposit|Depositar|Einzahlen\nRetirar|Withdraw|Retirar|Abheben\nDescrição (opcional)|Description (optional)|Descripción (opcional)|Beschreibung (optional)\nConfigurações|Settings|Configuración|Einstellungen\nTema|Theme|Tema|Design\nAparência do aplicativo|App appearance|Apariencia de la app|Erscheinungsbild der App\nEscuro|Dark|Oscuro|Dunkel\nClaro|Light|Claro|Hell\nTambém é o nome usado para entrar|Also the name used to sign in|También es el nombre para entrar|Auch der Name zum Anmelden\nÍcones do saldo|Balance icons|Íconos del saldo|Saldo-Symbole\nEscolha o visual do card principal|Choose the main card's look|Elige el aspecto de la tarjeta principal|Aussehen der Hauptkarte wählen\nResponsáveis|People in charge|Responsables|Verantwortliche\nCadastrar, editar ou remover quem paga as contas|Add, edit or remove who pays the bills|Registrar, editar o eliminar quién paga|Hinzufügen, bearbeiten oder entfernen, wer zahlt\nAba Automóvel|Vehicle tab|Pestaña Vehículo|Tab Fahrzeug\nControle de gastos com veículos|Track vehicle costs|Control de gastos de vehículos|Fahrzeugkosten verfolgen\nSenha da planilha|Sheet password|Contraseña de la planilla|Tabellenpasswort\nAlterar a senha de acesso|Change the access password|Cambiar la contraseña de acceso|Zugangspasswort ändern\nSair da planilha|Leave sheet|Salir de la planilla|Tabelle verlassen\nEncerrar sessão neste dispositivo|Sign out on this device|Cerrar sesión en este dispositivo|Auf diesem Gerät abmelden\nSaldo positivo|Positive balance|Saldo positivo|Positiver Saldo\nSaldo negativo|Negative balance|Saldo negativo|Negativer Saldo\nExcluir|Delete|Eliminar|Löschen\nA partir de|Starting from|A partir de|Ab\nQuantos meses excluir|How many months to delete|Cuántos meses eliminar|Wie viele Monate löschen\nOutra quantidade|Other amount|Otra cantidad|Andere Anzahl\nSó 1 mês|Only 1 month|Solo 1 mes|Nur 1 Monat\n2 meses|2 months|2 meses|2 Monate\n3 meses|3 months|3 meses|3 Monate\n6 meses|6 months|6 meses|6 Monate\n12 meses|12 months|12 meses|12 Monate\nTodos daqui em diante|All from here on|Todos de aquí en adelante|Alle ab jetzt\nQuem paga cada conta. Não altera o login nem o nome da planilha.|Who pays each bill. Doesn't change the login or sheet name.|Quién paga cada cuenta. No cambia el acceso ni el nombre.|Wer welche Rechnung zahlt. Ändert weder Login noch Tabellennamen.\nNovo responsável|New person in charge|Nuevo responsable|Neuer Verantwortlicher\nUsada para entrar pelo nome da planilha. Mínimo 4 caracteres.|Used to sign in with the sheet name. Minimum 4 characters.|Se usa para entrar con el nombre de la planilla. Mínimo 4 caracteres.|Zum Anmelden mit dem Tabellennamen. Mindestens 4 Zeichen.\nSalvar senha|Save password|Guardar contraseña|Passwort speichern\nResumo|Summary|Resumen|Zusammenfassung\nAbrir aba →|Open tab →|Abrir pestaña →|Tab öffnen →\nBuscar por nome…|Search by name…|Buscar por nombre…|Nach Name suchen…\nMostrando|Showing|Mostrando|Angezeigt\nLimpar filtros|Clear filters|Limpiar filtros|Filter zurücksetzen\nVisão Anual|Annual view|Vista anual|Jahresübersicht\nResponsáveis|People in charge|Responsables|Verantwortliche\nQuem paga cada conta|Who pays each bill|Quién paga cada cuenta|Wer welche Rechnung zahlt\nTema claro/escuro|Light/dark theme|Tema claro/oscuro|Helles/dunkles Design\nAlternar a aparência|Switch appearance|Cambiar apariencia|Erscheinungsbild wechseln\nNome, senha, abas e mais|Name, password, tabs and more|Nombre, contraseña, pestañas y más|Name, Passwort, Tabs und mehr\nCombustível, manutenção e equipamentos|Fuel, maintenance and equipment|Combustible, mantenimiento y equipos|Kraftstoff, Wartung und Ausrüstung\nResumo de todos os meses do ano|Summary of every month of the year|Resumen de todos los meses del año|Übersicht aller Monate des Jahres\nTodas as despesas do ano, mês a mês|All expenses for the year, month by month|Todos los gastos del año, mes a mes|Alle Ausgaben des Jahres, Monat für Monat\nPlanilha|Sheet|Planilla|Tabelle\nAparência|Appearance|Apariencia|Darstellung\nIdioma|Language|Idioma|Sprache\nIdioma do aplicativo neste aparelho|App language on this device|Idioma de la app en este dispositivo|App-Sprache auf diesem Gerät\nNotificações|Notifications|Notificaciones|Benachrichtigungen\nAvisar vencimentos|Due date alerts|Avisar vencimientos|Fälligkeitserinnerungen\nNotificação no celular quando um boleto estiver perto de vencer|Phone notification when a bill is close to its due date|Notificación en el celular cuando una boleta esté por vencer|Benachrichtigung, wenn eine Rechnung bald fällig ist\nAvisar com antecedência|Notify in advance|Avisar con antelación|Im Voraus erinnern\nQuantos dias antes do vencimento|How many days before the due date|Cuántos días antes del vencimiento|Wie viele Tage vor Fälligkeit\nNo dia|On the day|El mismo día|Am Tag\n1 dia antes|1 day before|1 día antes|1 Tag vorher\n2 dias antes|2 days before|2 días antes|2 Tage vorher\n3 dias antes|3 days before|3 días antes|3 Tage vorher\n5 dias antes|5 days before|5 días antes|5 Tage vorher\n7 dias antes|7 days before|7 días antes|7 Tage vorher\nTestar notificação|Test notification|Probar notificación|Benachrichtigung testen\nEnviar um aviso de teste agora|Send a test alert now|Enviar un aviso de prueba ahora|Jetzt eine Testbenachrichtigung senden\nTestar|Test|Probar|Testen\nAcessibilidade|Accessibility|Accesibilidad|Barrierefreiheit\nTamanho do texto, contraste e animações|Text size, contrast and animations|Tamaño del texto, contraste y animaciones|Textgröße, Kontrast und Animationen\nMódulos|Modules|Módulos|Module\nConta|Account|Cuenta|Konto\nTamanho do texto|Text size|Tamaño del texto|Textgröße\nAlto contraste|High contrast|Alto contraste|Hoher Kontrast\nCores mais fortes e bordas mais visíveis|Stronger colors and more visible borders|Colores más fuertes y bordes más visibles|Kräftigere Farben und deutlichere Ränder\nReduzir animações|Reduce motion|Reducir animaciones|Animationen reduzieren\nRemove efeitos de movimento|Removes motion effects|Quita los efectos de movimiento|Entfernt Bewegungseffekte\nDestacar foco e links|Highlight focus and links|Resaltar foco y enlaces|Fokus und Links hervorheben\nContorno visível ao navegar pelo teclado|Visible outline when navigating by keyboard|Contorno visible al navegar con el teclado|Sichtbarer Rahmen bei Tastaturnavigation\nEspaçamento de leitura|Reading spacing|Espaciado de lectura|Lesefreundlicher Abstand\nMais espaço entre letras e linhas|More space between letters and lines|Más espacio entre letras y líneas|Mehr Abstand zwischen Buchstaben und Zeilen\nRestaurar padrão|Reset to default|Restablecer|Zurücksetzen\nPronto|Done|Listo|Fertig\nVencimentos próximos|Upcoming due dates|Vencimientos próximos|Anstehende Fälligkeiten\nNenhuma conta vencendo nos próximos dias.|No bills due in the coming days.|No hay cuentas por vencer en los próximos días.|In den nächsten Tagen ist nichts fällig.\nVence hoje|Due today|Vence hoy|Heute fällig\nVence amanhã|Due tomorrow|Vence mañana|Morgen fällig\nVencida|Overdue|Vencida|Überfällig\nMarcar como pago|Mark as paid|Marcar como pagado|Als bezahlt markieren\nMês atual|Current month|Mes actual|Aktueller Monat\nEscolha o mês|Choose the month|Elige el mes|Monat wählen\nAtivar notificações|Enable notifications|Activar notificaciones|Benachrichtigungen aktivieren\nNotificações bloqueadas no navegador|Notifications blocked in the browser|Notificaciones bloqueadas en el navegador|Benachrichtigungen im Browser blockiert\nNotificações ativas|Notifications on|Notificaciones activas|Benachrichtigungen aktiv\nNotificações desativadas|Notifications off|Notificaciones desactivadas|Benachrichtigungen aus\nEste aparelho não suporta notificações|This device doesn't support notifications|Este dispositivo no admite notificaciones|Dieses Gerät unterstützt keine Benachrichtigungen\nSincronizado ✓|Synced ✓|Sincronizado ✓|Synchronisiert ✓\nSalvando…|Saving…|Guardando…|Speichern…\nVer resumo|View summary|Ver resumen|Zusammenfassung anzeigen\nVer as contas|View bills|Ver cuentas|Rechnungen anzeigen\nRemover linha|Remove row|Eliminar fila|Zeile entfernen\nRemover veículo|Remove vehicle|Eliminar vehículo|Fahrzeug entfernen\nRemover|Remove|Eliminar|Entfernen\nClique para editar|Click to edit|Haz clic para editar|Zum Bearbeiten klicken\nToque para editar|Tap to edit|Toca para editar|Zum Bearbeiten tippen\nAbrir aba|Open tab|Abrir pestaña|Tab öffnen\nAbrir Panorama|Open overview table|Abrir panorama|Panorama öffnen\nAbrir Receitas|Open income|Abrir ingresos|Einnahmen öffnen\nAbrir Despesas Fixas|Open fixed expenses|Abrir gastos fijos|Fixkosten öffnen\nAbrir aba Receitas|Open Income tab|Abrir pestaña Ingresos|Tab Einnahmen öffnen\nAbrir aba Despesas Fixas|Open Fixed expenses tab|Abrir pestaña Gastos fijos|Tab Fixkosten öffnen\nAbrir aba Variáveis|Open Variable tab|Abrir pestaña Variables|Tab Variabel öffnen\nAbrir aba Investimentos|Open Investments tab|Abrir pestaña Inversiones|Tab Investitionen öffnen\nAbrir na aba Automóvel|Open in Vehicle tab|Abrir en la pestaña Vehículo|Im Tab Fahrzeug öffnen\nConfigurações|Settings|Configuración|Einstellungen\nNovo lançamento|New entry|Nuevo registro|Neuer Eintrag\nMudar para modo claro|Switch to light mode|Cambiar a modo claro|Zum hellen Modus wechseln\nMudar para modo escuro|Switch to dark mode|Cambiar a modo oscuro|Zum dunklen Modus wechseln\nClique para editar o nome|Click to edit the name|Haz clic para editar el nombre|Zum Bearbeiten des Namens klicken\nSua senha|Your password|Tu contraseña|Dein Passwort\nNome já cadastrado = entra com a senha dela. Nome novo = cria uma planilha nova.|Existing name = sign in with its password. New name = creates a new sheet.|Nombre existente = entra con su contraseña. Nombre nuevo = crea una planilla nueva.|Bestehender Name = mit dessen Passwort anmelden. Neuer Name = neue Tabelle.\nMês anterior|Previous month|Mes anterior|Vorheriger Monat\nPróximo mês|Next month|Mes siguiente|Nächster Monat\nAno anterior|Previous year|Año anterior|Vorheriges Jahr\nPróximo ano|Next year|Año siguiente|Nächstes Jahr\nVencimentos|Due dates|Vencimientos|Fälligkeiten\nEx: Salário, Aluguel recebido…|E.g.: Salary, Rent received…|Ej.: Salario, Alquiler recibido…|z. B.: Gehalt, Mieteinnahme…\nEx: Condomínio, Internet…|E.g.: HOA fee, Internet…|Ej.: Expensas, Internet…|z. B.: Nebenkosten, Internet…\nEx: Mercado, Farmácia…|E.g.: Groceries, Pharmacy…|Ej.: Supermercado, Farmacia…|z. B.: Lebensmittel, Apotheke…\nEx: Gabi, Jair, Mãe…|E.g.: Gabi, Jair, Mom…|Ej.: Gabi, Jair, Mamá…|z. B.: Gabi, Jair, Mama…\nDespesas|Expenses|Gastos|Ausgaben\nVersão|Version|Versión|Version\nAcumulado|Accumulated|Acumulado|Kumuliert\nFaltam|Left|Faltan|Fehlen\nSaldo disponível para investimento|Balance available to invest|Saldo disponible para invertir|Verfügbarer Betrag zum Investieren\nCom o que já entrou faltam|With what has come in, you are short|Con lo que ya entró, faltan|Mit dem bisher Eingegangenen fehlen\nNenhum veículo cadastrado.|No vehicles yet.|Ningún vehículo registrado.|Noch keine Fahrzeuge.\nToque em|Tap|Toca|Tippe auf\npara cadastrar o tipo e o modelo.|to add the type and model.|para registrar el tipo y el modelo.|um Typ und Modell anzulegen.\nNenhum veículo cadastrado. Cadastre na aba Automóvel.|No vehicles yet. Add one in the Vehicle tab.|Ningún vehículo. Regístralo en la pestaña Vehículo.|Keine Fahrzeuge. Im Tab Fahrzeug anlegen.\nSem despesas neste mês.|No expenses this month.|Sin gastos este mes.|Keine Ausgaben in diesem Monat.\nSem despesas.|No expenses.|Sin gastos.|Keine Ausgaben.\nNenhuma conta neste mês.|No bills this month.|Ninguna cuenta este mes.|Keine Rechnungen in diesem Monat.\nNenhuma receita. Clique em + Adicionar.|No income yet. Tap + Add.|Ningún ingreso. Toca + Agregar.|Keine Einnahmen. Tippe auf + Hinzufügen.\nNenhuma despesa fixa.|No fixed expenses.|Ningún gasto fijo.|Keine Fixkosten.\nNenhum gasto variável.|No variable expenses.|Ningún gasto variable.|Keine variablen Ausgaben.\nPagas|Paid|Pagadas|Bezahlt\nOs dados ficam sincronizados entre os aparelhos.|Data stays synced across devices.|Los datos se sincronizan entre dispositivos.|Daten werden zwischen Geräten synchronisiert.\nPossível lançamento duplicado neste mês:|Possible duplicate entry this month:|Posible registro duplicado este mes:|Möglicher doppelter Eintrag in diesem Monat:\nPlaneje-se · Versão 3.0|Planeje-se · Version 3.0|Planeje-se · Versión 3.0|Planeje-se · Version 3.0\nCadastrar / editar responsáveis…|Add / edit people in charge…|Registrar / editar responsables…|Verantwortliche hinzufügen / bearbeiten…\nSerão excluídos|To be deleted:|Se eliminarán|Gelöscht werden\nNenhum lançamento encontrado nesse período.|No entries found in this period.|No se encontraron registros en este período.|Keine Einträge in diesem Zeitraum.\n— Definir —|— Set —|— Definir —|— Festlegen —\nNome de usuário|Username|Nombre de usuario|Benutzername\nUsado para entrar no app|Used to sign in to the app|Se usa para entrar en la app|Wird zum Anmelden verwendet\nUsuário|User|Usuario|Benutzer\nSair|Sign out|Salir|Abmelden\nCriar conta|Create account|Crear cuenta|Konto erstellen\nEntrar|Sign in|Entrar|Anmelden\nCriar conta →|Create account →|Crear cuenta →|Konto erstellen →\nSeu nome de usuário|Your username|Tu nombre de usuario|Dein Benutzername\nCrie uma senha (mín. 4 caracteres)|Create a password (min. 4 characters)|Crea una contraseña (mín. 4 caracteres)|Passwort erstellen (mind. 4 Zeichen)\nEditar nome de usuário|Edit username|Editar nombre de usuario|Benutzernamen bearbeiten\nUsada para entrar com o seu nome de usuário. Mínimo 4 caracteres.|Used to sign in with your username. Minimum 4 characters.|Se usa para entrar con tu nombre de usuario. Mínimo 4 caracteres.|Zum Anmelden mit deinem Benutzernamen. Mindestens 4 Zeichen.\nQuem paga cada conta. Não altera o login nem o nome de usuário.|Who pays each bill. Doesn't change the login or username.|Quién paga cada cuenta. No cambia el acceso ni el usuario.|Wer welche Rechnung zahlt. Ändert weder Login noch Benutzernamen.\nNome de usuário disponível.|Username available.|Nombre de usuario disponible.|Benutzername verfügbar.\nSenha incorreta.|Wrong password.|Contraseña incorrecta.|Falsches Passwort.\nDeseja sair?|Do you want to sign out?|¿Deseas salir?|Möchtest du dich abmelden?\nAlterar nome de usuário|Change username|Cambiar nombre de usuario|Benutzernamen ändern\nCapivara do humor|Mood capybara|Capibara del humor|Stimmungs-Capybara\nMuda sozinha conforme a sobra do mês: rica, feliz, tranquila, preocupada ou triste|Changes by itself based on the month's surplus: rich, happy, calm, worried or sad|Cambia sola según lo que sobra en el mes: rica, feliz, tranquila, preocupada o triste|Ändert sich automatisch je nach Monatsüberschuss: reich, fröhlich, entspannt, besorgt oder traurig\nRica|Rich|Rica|Reich\nFeliz|Happy|Feliz|Fröhlich\nTranquila|Calm|Tranquila|Entspannt\nPreocupada|Worried|Preocupada|Besorgt\nTriste|Sad|Triste|Traurig\nnegativo|negative|negativo|negativ\nSobrou mais de 30% — a capivara está rica! 🤑|Over 30% left — the capybara is rich! 🤑|Sobró más del 30% — ¡la capibara está rica! 🤑|Über 30% übrig — das Capybara ist reich! 🤑\nSobrou entre 15% e 30% — capivara feliz! 😄|15% to 30% left — happy capybara! 😄|Sobró entre 15% y 30% — ¡capibara feliz! 😄|15% bis 30% übrig — fröhliches Capybara! 😄\nSobrou entre 5% e 15% — tudo tranquilo. 😌|5% to 15% left — all calm. 😌|Sobró entre 5% y 15% — todo tranquilo. 😌|5% bis 15% übrig — alles entspannt. 😌\nSobrou menos de 5% — atenção aos gastos. 😟|Less than 5% left — watch your spending. 😟|Sobró menos del 5% — atención a los gastos. 😟|Weniger als 5% übrig — achte auf die Ausgaben. 😟\nOs gastos passaram das receitas este mês. 😢|Spending exceeded income this month. 😢|Los gastos superaron los ingresos este mes. 😢|Die Ausgaben übersteigen diesen Monat die Einnahmen. 😢\nPersonagem do humor|Mood character|Personaje del humor|Stimmungsfigur\nMuda sozinho conforme a sobra do mês e mostra a porcentagem que sobrou|Changes by itself based on the month's surplus and shows the percentage left|Cambia solo según lo que sobra en el mes y muestra el porcentaje|Ändert sich automatisch je nach Monatsüberschuss und zeigt den Prozentsatz\n🦫 Capivara|🦫 Capybara|🦫 Capibara|🦫 Capybara\n💑 Casal|💑 Couple|💑 Pareja|💑 Paar\nSobrou mais de 30% — está rico(a)! 🤑|Over 30% left — you're rich! 🤑|Sobró más del 30% — ¡estás rico(a)! 🤑|Über 30% übrig — du bist reich! 🤑\nSobrou entre 15% e 30% — que alegria! 😄|15% to 30% left — great! 😄|Sobró entre 15% y 30% — ¡qué alegría! 😄|15% bis 30% übrig — super! 😄\n👩 Mulher|👩 Woman|👩 Mujer|👩 Frau\n👨 Homem|👨 Man|👨 Hombre|👨 Mann\n🐱 Gato|🐱 Cat|🐱 Gato|🐱 Katze\n🐶 Cachorro|🐶 Dog|🐶 Perro|🐶 Hund";
 const LANGS = {pt:{n:'Português',f:'🇧🇷',loc:'pt-BR'},en:{n:'English',f:'🇺🇸',loc:'en-US'},es:{n:'Español',f:'🇪🇸',loc:'es-ES'},de:{n:'Deutsch',f:'🇩🇪',loc:'de-DE'}};
 const IDX = {en:0, es:1, de:2};
 const DICT = {};
@@ -5947,7 +6084,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMonthPic
 // ── ACESSIBILIDADE ────────────────────────────────────────────────────────
 const A11Y_KEY = 'financas_a11y';
 const ZOOMS = [0.9, 1, 1.12, 1.25];
-let A11Y = {z:1, c:false, m:false, f:false, s:false};
+let A11Y = {z:1, c:false, m:false, f:false, s:false, d:false};
 try { A11Y = Object.assign(A11Y, JSON.parse(localStorage.getItem(A11Y_KEY) || '{}')); } catch(e){}
 function applyA11y(){
   const h = document.documentElement;
@@ -5956,13 +6093,15 @@ function applyA11y(){
   h.classList.toggle('a11y-m', !!A11Y.m || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && A11Y.m !== false && A11Y._auto));
   h.classList.toggle('a11y-f', !!A11Y.f);
   h.classList.toggle('a11y-s', !!A11Y.s);
+  h.classList.toggle('a11y-d', !!A11Y.d);
+  if(A11Y.d && !document.getElementById('font-dislexia')){ const l = document.createElement('link'); l.id = 'font-dislexia'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap'; document.head.appendChild(l); }
   document.querySelectorAll('[data-a11y-z]').forEach(b => b.classList.toggle('on', +b.dataset.a11yZ === A11Y.z));
-  ['c','m','f','s'].forEach(k => { const el = document.getElementById('a11y-'+k); if(el) el.checked = !!A11Y[k]; });
+  ['c','m','f','s','d'].forEach(k => { const el = document.getElementById('a11y-'+k); if(el) el.checked = !!A11Y[k]; });
 }
 function saveA11y(){ try { localStorage.setItem(A11Y_KEY, JSON.stringify(A11Y)); } catch(e){} applyA11y(); }
 window.setA11yZoom = z => { A11Y.z = z; saveA11y(); };
 window.setA11y = (k, v) => { A11Y[k] = !!v; saveA11y(); };
-window.resetA11y = () => { A11Y = {z:1, c:false, m:false, f:false, s:false}; saveA11y(); };
+window.resetA11y = () => { A11Y = {z:1, c:false, m:false, f:false, s:false, d:false}; saveA11y(); };
 window.openA11y = () => { applyA11y(); openModal('a11y'); };
 applyA11y();
 
@@ -6238,13 +6377,13 @@ window.selectHeroSet = function(id) {
       </div>
     </div>
 
-    <div class="nx-sec">Minhas planilhas</div>
-    <p class="nx-help">Troque de planilha sem sair da conta. As planilhas compartilhadas com você aparecem aqui.</p>
+    <div class="nx-sec">Meus espaços</div>
+    <p class="nx-help">Troque de espaço sem sair da conta. Os espaços compartilhados com você aparecem aqui.</p>
     <div id="pp-planilhas" class="pl-list"></div>
-    <button class="nx-btn ghost" id="pp-criar" onclick="criarMinhaPlanilha()" hidden>+ Criar minha própria planilha</button>
+    <button class="nx-btn ghost" id="pp-criar" onclick="criarMinhaPlanilha()" hidden>+ Criar meu próprio espaço</button>
 
-    <div class="nx-sec">Compartilhar esta planilha</div>
-    <p class="nx-help">Gere um link e envie para quem vai acessar <b id="pp-atual"></b>. A pessoa continua com a planilha dela e passa a ver esta também, trocando entre as duas por aqui.</p>
+    <div class="nx-sec">Compartilhar acesso</div>
+    <p class="nx-help">Gere um link e envie para quem vai acessar <b id="pp-atual"></b>. A pessoa continua com o espaço dela e passa a ver este também, trocando entre os dois por aqui.</p>
     <button class="nx-btn pri" onclick="gerarLinkConvite()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Gerar link de compartilhamento</button>
     <div id="pp-link" class="share-box" hidden>
       <input id="pp-link-input" readonly onclick="this.select()">
@@ -6382,15 +6521,15 @@ function pintaAvatar(el, nome, foto){
 // Substitui a versão anterior: mostra a pessoa (foto/nome) e a planilha aberta
 window.updateProfile = function(){
   const nome = meuNome(), foto = minhaFoto();
-  ['pf-avatar','pm-avatar','pp-avatar'].forEach(id => pintaAvatar(document.getElementById(id), nome, foto));
+  ['pf-avatar','pm-avatar','pp-avatar','set-avatar'].forEach(id => pintaAvatar(document.getElementById(id), nome, foto));
   const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
   const atual = planTitle || currentWorkspace || '';
   const compart = minhaSlug() && currentWorkspace !== minhaSlug();
   set('pf-name', nome); set('pm-name', nome); set('pp-name', nome);
-  set('pf-sub', compart ? 'Vendo: ' + atual : (currentUser ? 'Olá, ' + currentUser : 'Minha planilha'));
-  set('pm-sub', compart ? 'Planilha aberta: ' + atual : 'Planilha aberta: sua');
-  set('pp-sub', compart ? 'Você está vendo a planilha compartilhada “' + atual + '”' : 'Planilha aberta: ' + atual);
-  set('pp-atual', atual ? '“' + atual + '”' : 'esta planilha');
+  set('pf-sub', compart ? 'Vendo: ' + atual : (currentUser ? 'Olá, ' + currentUser : 'Meu espaço'));
+  set('pm-sub', compart ? 'Espaço aberto: ' + atual : 'Espaço aberto: o seu');
+  set('pp-sub', compart ? 'Você está no espaço compartilhado “' + atual + '”' : 'Espaço aberto: ' + atual);
+  set('pp-atual', atual ? '“' + atual + '”' : 'este espaço');
   const rm = document.getElementById('pp-rm'); if(rm) rm.hidden = !foto;
   const cr = document.getElementById('pp-criar'); if(cr) cr.hidden = !!minhaSlug();
   renderPlanilhas();
@@ -6401,11 +6540,11 @@ function renderPlanilhas(){
   const ord = [...l].sort((a, b) => (b.slug === mine) - (a.slug === mine));
   const ico = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>';
   const check = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-  const tag = a => a.slug === mine ? '<span class="pl-tag">Sua</span>' : '<span class="pl-tag sh">Compartilhada</span>';
+  const tag = a => a.slug === mine ? '<span class="pl-tag">Seu</span>' : '<span class="pl-tag sh">Compartilhado</span>';
   const pm = document.getElementById('pm-planilhas');
   if(pm) pm.innerHTML = ord.map(a => `<button role="menuitemradio" aria-checked="${a.slug===currentWorkspace}" class="pl-item${a.slug===currentWorkspace?' on':''}" onclick="trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">${ico}<span class="pl-nome">${esc(a.nome)}</span>${tag(a)}${a.slug===currentWorkspace?check:''}</button>`).join('') || '<div class="nx-help" style="padding:4px 10px">Nenhuma planilha</div>';
   const pp = document.getElementById('pp-planilhas');
-  if(pp) pp.innerHTML = ord.map(a => `<div class="pl-row${a.slug===currentWorkspace?' on':''}"><span class="pl-ic">${ico}</span><div class="pl-t"><b>${esc(a.nome)}</b><small>${a.slug===mine?'Sua planilha':'Compartilhada com você'}${a.slug===currentWorkspace?' · aberta agora':''}</small></div>${a.slug===currentWorkspace?'':`<button class="nx-btn sec sm" onclick="closeModal('perfil');trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">Abrir</button>`}${a.slug!==mine&&a.slug!==currentWorkspace?`<button class="nx-btn ghost sm" onclick="removerAcesso('${esc(a.slug).replace(/'/g,"\\'")}')" title="Remover da lista">Remover</button>`:''}</div>`).join('');
+  if(pp) pp.innerHTML = ord.map(a => `<div class="pl-row${a.slug===currentWorkspace?' on':''}"><span class="pl-ic">${ico}</span><div class="pl-t"><b>${esc(a.nome)}</b><small>${a.slug===mine?'Seu espaço':'Compartilhado com você'}${a.slug===currentWorkspace?' · aberta agora':''}</small></div>${a.slug===currentWorkspace?'':`<button class="nx-btn sec sm" onclick="closeModal('perfil');trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">Abrir</button>`}${a.slug!==mine&&a.slug!==currentWorkspace?`<button class="nx-btn ghost sm" onclick="removerAcesso('${esc(a.slug).replace(/'/g,"\\'")}')" title="Remover da lista">Remover</button>`:''}</div>`).join('');
 }
 window.openPerfil = function(){ updateProfile(); document.getElementById('pp-link').hidden = true; const sh = document.getElementById('pp-share'); if(sh) sh.hidden = !navigator.share; openModal('perfil'); };
 // Troca de planilha sem sair nem fazer login de novo
@@ -6414,8 +6553,8 @@ window.trocarPlanilha = async function(slug){
   if(!slug || slug === currentWorkspace) return;
   try{
     const snap = await getDoc(doc(db, 'financas', slug));
-    if(!snap.exists){ showToast('Essa planilha não existe mais.'); removerAcesso(slug, true); return; }
-  }catch(e){ showToast('Sem conexão para trocar de planilha.'); return; }
+    if(!snap.exists){ showToast('Esse espaço não existe mais.'); removerAcesso(slug, true); return; }
+  }catch(e){ showToast('Sem conexão para trocar de espaço.'); return; }
   // Termina de salvar a planilha atual antes de trocar
   if(typeof saveTimeout !== 'undefined' && saveTimeout && DOC_REF){
     clearTimeout(saveTimeout);
@@ -6427,10 +6566,10 @@ window.trocarPlanilha = async function(slug){
   if(ov){ ov.style.display = ''; ov.classList.remove('hidden'); document.getElementById('loading-spinner-wrap').style.display = 'flex'; }
   setWorkspaceName(slug);
   await startFirebase(slug);
-  showToast('Planilha aberta: ' + (planTitle || slug), 'ok');
+  showToast('Espaço aberto: ' + (planTitle || slug), 'ok');
 };
 window.removerAcesso = function(slug, silencioso){
-  if(!silencioso && !confirm('Remover esta planilha da sua lista? Você só volta a vê-la com um novo link.')) return;
+  if(!silencioso && !confirm('Remover este espaço da sua lista? Você só volta a vê-lo com um novo link.')) return;
   setAcessos(getAcessos().filter(a => a.slug !== slug));
   sincronizarAcessos(); updateProfile();
 };
@@ -6468,7 +6607,7 @@ window.gerarLinkConvite = function(){
   document.getElementById('pp-link-input').value = _ultimoLink;
   document.getElementById('pp-link').hidden = false;
 };
-const textoConvite = () => `${meuNome()} compartilhou a planilha “${planTitle}” com você no Planeje-se. Abra o link para acessar: ${_ultimoLink}`;
+const textoConvite = () => `${meuNome()} compartilhou o espaço “${planTitle}” com você no Planeje-se. Abra o link para acessar: ${_ultimoLink}`;
 window.copiarLink = async function(){
   try{ await navigator.clipboard.writeText(_ultimoLink); showToast('Link copiado', 'ok'); }
   catch(e){ const i = document.getElementById('pp-link-input'); i.select(); document.execCommand('copy'); showToast('Link copiado', 'ok'); }
@@ -6870,6 +7009,279 @@ window.impImportar = function(){
   });
 })();
 setTimeout(() => { try{ updateProfile(); }catch(e){} }, 0);
+</script>
+
+<footer class="app-foot" role="contentinfo"><span>© 2026 Planeje-se</span><nav aria-label="Rodapé"><a href="javascript:void(0)" onclick="abrirSobre('sobre')">Sobre</a><a href="javascript:void(0)" onclick="openModal('ajuda')">Ajuda</a><a href="javascript:void(0)" onclick="abrirSobre('privacidade')">Privacidade</a><a href="javascript:void(0)" onclick="abrirSobre('termos')">Termos de uso</a></nav><span class="app-ver">Versão 3.1</span></footer>
+<!-- ═══════════ EXPORTAR ═══════════ -->
+<div class="modal-bg" id="modal-exportar" onclick="if(event.target===this)closeModal('exportar')">
+  <div class="modal nx-modal">
+    <div class="nx-head"><h3>Exportar dados</h3><button class="nx-x" onclick="closeModal('exportar')" aria-label="Fechar">✕</button></div>
+    <p class="nx-help">Baixe seus lançamentos para guardar, imprimir ou abrir no Excel.</p>
+    <div class="nx-sec sm">Período</div>
+    <div class="opt-grid" role="radiogroup" aria-label="Período">
+      <label class="opt"><input type="radio" name="exp-per" value="mes" checked><span><b id="exp-mes-lbl">Mês atual</b><small>Só o mês aberto</small></span></label>
+      <label class="opt"><input type="radio" name="exp-per" value="ano"><span><b id="exp-ano-lbl">Ano</b><small>Os 12 meses do ano</small></span></label>
+      <label class="opt"><input type="radio" name="exp-per" value="tudo"><span><b>Tudo</b><small>Todo o histórico</small></span></label>
+    </div>
+    <div class="nx-sec sm">Formato</div>
+    <div class="opt-grid" role="radiogroup" aria-label="Formato">
+      <label class="opt"><input type="radio" name="exp-fmt" value="xlsx" checked><span><b>Excel (.xlsx)</b><small>Resumo + uma aba por tipo</small></span></label>
+      <label class="opt"><input type="radio" name="exp-fmt" value="pdf"><span><b>Relatório em PDF</b><small>Para imprimir ou enviar</small></span></label>
+      <label class="opt"><input type="radio" name="exp-fmt" value="csv"><span><b>CSV</b><small>Para outros sistemas</small></span></label>
+    </div>
+    <div class="modal-btns"><button class="btn-cancel" onclick="closeModal('exportar')">Cancelar</button><button class="btn-add" id="exp-btn" onclick="exportarDados()">Baixar</button></div>
+  </div>
+</div>
+
+<!-- ═══════════ BUSCA GLOBAL ═══════════ -->
+<div class="modal-bg" id="modal-busca" onclick="if(event.target===this)closeModal('busca')">
+  <div class="modal nx-modal busca-modal" role="dialog" aria-label="Buscar lançamentos">
+    <div class="busca-campo">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="busca-input" type="search" placeholder="Buscar lançamentos em todos os meses…" autocomplete="off" oninput="buscar(this.value)" onkeydown="buscaTeclas(event)" aria-label="Buscar lançamentos" aria-controls="busca-res">
+      <kbd>Esc</kbd>
+    </div>
+    <div id="busca-res" class="busca-res" role="listbox"></div>
+  </div>
+</div>
+
+<!-- ═══════════ CENTRAL DE AJUDA ═══════════ -->
+<div class="modal-bg" id="modal-ajuda" onclick="if(event.target===this)closeModal('ajuda')">
+  <div class="modal nx-modal">
+    <div class="nx-head"><h3>Central de ajuda</h3><button class="nx-x" onclick="closeModal('ajuda')" aria-label="Fechar">✕</button></div>
+    <p class="nx-help">Respostas rápidas sobre o Planeje-se.</p>
+    <div class="faq">
+      <details><summary>Como faço um lançamento?</summary><p>Toque no botão <b>+</b> (celular) ou em <b>+ Adicionar</b> nas abas Receitas, Despesas Fixas e Variáveis. Preencha descrição e valor e toque em Adicionar.</p></details>
+      <details><summary>Como lanço uma compra pela foto da nota?</summary><p>Em <b>+ Novo lançamento → Ler nota (foto)</b>, tire a foto do cupom ou nota fiscal. O app lê o estabelecimento, o valor total e a data. Confira e toque em Adicionar.</p></details>
+      <details><summary>Posso trazer minha planilha do Excel?</summary><p>Sim. Em <b>Importar</b> (nas abas de lançamentos ou em Configurações → Dados), envie o arquivo .xlsx, .xls, .ods ou .csv. O app reconhece as colunas e mostra uma prévia antes de importar.</p></details>
+      <details><summary>Como compartilho meu espaço com outra pessoa?</summary><p>Abra o seu perfil → <b>Meu perfil e plano → Gerar link de compartilhamento</b> e envie pelo WhatsApp. A pessoa continua com o espaço dela e troca entre os dois pelo menu do perfil.</p></details>
+      <details><summary>Como exporto ou faço backup?</summary><p>Em <b>Configurações → Dados → Exportar dados</b>, escolha o período e o formato (Excel, PDF ou CSV).</p></details>
+      <details><summary>O que significam as cores?</summary><p>No card principal e nos pontinhos do calendário: <b>verde</b> = mês com saldo positivo; <b>vermelho</b> = mês negativo. Nas contas: verde = pago, laranja = a pagar, vermelho = em atraso.</p></details>
+      <details><summary>Apaguei algo sem querer. E agora?</summary><p>Logo após excluir, aparece o aviso com o botão <b>Desfazer</b> por alguns segundos. Toque nele para recuperar.</p></details>
+      <details><summary>Atalhos de teclado (computador)</summary><p><kbd>/</kbd> buscar · <kbd>N</kbd> novo lançamento · <kbd>?</kbd> ajuda · <kbd>←</kbd> <kbd>→</kbd> nas abas · <kbd>Esc</kbd> fechar janelas</p></details>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SOBRE / PRIVACIDADE ═══════════ -->
+<div class="modal-bg" id="modal-sobre" onclick="if(event.target===this)closeModal('sobre')">
+  <div class="modal nx-modal">
+    <div class="nx-head"><h3 id="sobre-tt">Sobre o Planeje-se</h3><button class="nx-x" onclick="closeModal('sobre')" aria-label="Fechar">✕</button></div>
+    <div id="sobre-txt" class="sobre-txt"></div>
+  </div>
+</div>
+
+<!-- Aviso com ação (Desfazer) -->
+<div id="toast-acao" class="toast-acao" role="status" aria-live="polite" hidden><span id="toast-acao-txt"></span><button id="toast-acao-btn" type="button">Desfazer</button></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  EXPORTAR (Excel, PDF, CSV)
+// ═══════════════════════════════════════════════════════════════════
+window.openExportar = function(){
+  document.getElementById('exp-mes-lbl').textContent = 'Mês atual (' + MN[cm] + '/' + cy + ')';
+  document.getElementById('exp-ano-lbl').textContent = 'Ano de ' + cy;
+  openModal('exportar');
+};
+function dadosExport(per){
+  const noPer = x => per === 'tudo' || (per === 'ano' ? x.y === cy : (x.y === cy && x.m === cm));
+  const ord = (a, b) => (a.y - b.y) || (a.m - b.m);
+  const cat = c => (CAT_MAP[c] || c || '').replace(/^[^\wÀ-ú]+\s*/, '');
+  const mes = x => MN[x.m] + '/' + x.y;
+  return {
+    ganhos: DB.ganhos.filter(noPer).sort(ord).map(x => ({ 'Mês': mes(x), 'Descrição': x.desc, 'Valor': +x.valor || 0, 'Situação': x.status || '' , _m: x.m, _y: x.y })),
+    fixas: DB.fixas.filter(noPer).sort(ord).map(x => ({ 'Mês': mes(x), 'Descrição': x.desc, 'Categoria': cat(x.cat), 'Valor': +x.valor || 0, 'Vencimento': x.venc ? 'Dia ' + x.venc : '', 'Situação': x.status || '', 'Responsável': x.resp || '', _m: x.m, _y: x.y })),
+    variaveis: DB.variaveis.filter(noPer).sort(ord).map(x => ({ 'Mês': mes(x), 'Data': x.data ? x.data.split('-').reverse().join('/') : '', 'Descrição': x.desc, 'Categoria': cat(x.cat), 'Valor': +x.valor || 0, 'Situação': x.status || '', 'Responsável': x.resp || '', _m: x.m, _y: x.y }))
+  };
+}
+function resumoMensal(d){
+  const mapa = {};
+  const k = x => x._y * 12 + x._m;
+  const add = (lista, campo) => lista.forEach(x => { const c = k(x); (mapa[c] = mapa[c] || { 'Mês': x['Mês'], r: 0, f: 0, v: 0 })[campo] += x.Valor; });
+  add(d.ganhos, 'r'); add(d.fixas, 'f'); add(d.variaveis, 'v');
+  return Object.keys(mapa).sort((a, b) => a - b).map(c => { const m = mapa[c]; return { 'Mês': m['Mês'], 'Receitas': m.r, 'Despesas fixas': m.f, 'Gastos variáveis': m.v, 'Total de despesas': m.f + m.v, 'Saldo': m.r - m.f - m.v }; });
+}
+const limpa = l => l.map(x => { const o = {}; Object.keys(x).forEach(k => { if(k[0] !== '_') o[k] = x[k]; }); return o; });
+function nomeArquivo(per, ext){ const base = 'Planeje-se_' + (planTitle || 'dados').replace(/[^\wÀ-ú-]+/g, '-'); return base + '_' + (per === 'mes' ? MN[cm] + '-' + cy : per === 'ano' ? cy : 'completo') + '.' + ext; }
+function baixarArquivo(conteudo, nome, tipo){
+  const blob = new Blob([conteudo], { type: tipo }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+window.exportarDados = async function(){
+  const per = document.querySelector('input[name="exp-per"]:checked').value;
+  const fmtSel = document.querySelector('input[name="exp-fmt"]:checked').value;
+  const d = dadosExport(per), res = resumoMensal(d);
+  if(!d.ganhos.length && !d.fixas.length && !d.variaveis.length) return showToast('Não há lançamentos nesse período.');
+  const btn = document.getElementById('exp-btn'); btn.disabled = true; btn.textContent = 'Gerando…';
+  try{
+    if(fmtSel === 'xlsx'){
+      await carregarScript(XLSX_SRC);
+      const wb = XLSX.utils.book_new();
+      const aba = (linhas, nome, larguras) => {
+        const ws = XLSX.utils.json_to_sheet(linhas.length ? linhas : [{ 'Aviso': 'Sem lançamentos no período' }]);
+        const r = XLSX.utils.decode_range(ws['!ref']);
+        for(let C = r.s.c; C <= r.e.c; C++){
+          const h = ws[XLSX.utils.encode_cell({ r: 0, c: C })];
+          if(h && /Valor|Receitas|Despesas|Gastos|Saldo|Total/.test(h.v)) for(let R = 1; R <= r.e.r; R++){ const c = ws[XLSX.utils.encode_cell({ r: R, c: C })]; if(c && typeof c.v === 'number') c.z = '"R$" #,##0.00;[Red]-"R$" #,##0.00'; }
+        }
+        ws['!cols'] = larguras.map(w => ({ wch: w }));
+        XLSX.utils.book_append_sheet(wb, ws, nome);
+      };
+      aba(res, 'Resumo', [12, 14, 16, 18, 18, 14]);
+      aba(limpa(d.ganhos), 'Receitas', [12, 34, 14, 14]);
+      aba(limpa(d.fixas), 'Despesas fixas', [12, 34, 18, 14, 12, 12, 16]);
+      aba(limpa(d.variaveis), 'Gastos variáveis', [12, 12, 34, 18, 14, 12, 16]);
+      XLSX.writeFile(wb, nomeArquivo(per, 'xlsx'));
+    } else if(fmtSel === 'csv'){
+      const col = ['Tipo', 'Mês', 'Data/Vencimento', 'Descrição', 'Categoria', 'Valor', 'Situação', 'Responsável'];
+      const q = v => { const t = String(v == null ? '' : v); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+      const num = v => (+v || 0).toFixed(2).replace('.', ',');
+      const linhas = [col.join(';')];
+      d.ganhos.forEach(x => linhas.push(['Receita', x['Mês'], '', x['Descrição'], '', num(x.Valor), x['Situação'], ''].map(q).join(';')));
+      d.fixas.forEach(x => linhas.push(['Despesa fixa', x['Mês'], x.Vencimento, x['Descrição'], x.Categoria, num(x.Valor), x['Situação'], x['Responsável']].map(q).join(';')));
+      d.variaveis.forEach(x => linhas.push(['Gasto variável', x['Mês'], x.Data, x['Descrição'], x.Categoria, num(x.Valor), x['Situação'], x['Responsável']].map(q).join(';')));
+      baixarArquivo('﻿' + linhas.join('\r\n'), nomeArquivo(per, 'csv'), 'text/csv;charset=utf-8');
+    } else {
+      relatorioPDF(per, d, res);
+    }
+    closeModal('exportar');
+    if(fmtSel !== 'pdf') showToast('Arquivo baixado', 'ok');
+  }catch(e){ console.error(e); showToast('Não consegui gerar o arquivo. Verifique a conexão.'); }
+  finally{ btn.disabled = false; btn.textContent = 'Baixar'; }
+};
+function relatorioPDF(per, d, res){
+  const soma = l => l.reduce((a, x) => a + x.Valor, 0);
+  const tR = soma(d.ganhos), tF = soma(d.fixas), tV = soma(d.variaveis), saldo = tR - tF - tV;
+  const titulo = per === 'mes' ? MN[cm] + '/' + cy : per === 'ano' ? 'Ano de ' + cy : 'Histórico completo';
+  const tab = (lista, cols) => lista.length ? `<table><thead><tr>${cols.map(c => `<th${c === 'Valor' ? ' class="r"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${lista.map(x => `<tr>${cols.map(c => c === 'Valor' ? `<td class="r">${fmt(x[c])}</td>` : `<td>${esc(x[c] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="vazio">Sem lançamentos.</p>';
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório — ${esc(planTitle)} — ${titulo}</title>
+  <style>@page{margin:14mm}body{font-family:Inter,Arial,sans-serif;color:#0f172a;font-size:11px}header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #059669;padding-bottom:10px;margin-bottom:16px}
+  h1{font-size:22px;margin:0;color:#065f46}h2{font-size:14px;margin:20px 0 8px}.sub{color:#64748b}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{border:1px solid #e2e8f0;border-radius:8px;padding:10px}
+  .card small{color:#64748b;display:block}.card b{font-size:16px}.g{color:#059669}.v{color:#dc2626}.o{color:#ea580c}table{width:100%;border-collapse:collapse}th{background:#f1f5f9;text-align:left;padding:6px 8px;font-weight:600}
+  td{padding:6px 8px;border-bottom:1px solid #e2e8f0}.r{text-align:right}.vazio{color:#64748b}footer{margin-top:20px;color:#94a3b8;font-size:10px}</style></head><body>
+  <header><div><h1>Planeje-se</h1><div class="sub">Relatório financeiro · ${esc(planTitle)}</div></div><div class="sub">${titulo}<br>Gerado em ${new Date().toLocaleDateString('pt-BR')}</div></header>
+  <div class="cards"><div class="card"><small>Receitas</small><b class="g">${fmt(tR)}</b></div><div class="card"><small>Despesas fixas</small><b class="v">${fmt(tF)}</b></div><div class="card"><small>Gastos variáveis</small><b class="o">${fmt(tV)}</b></div><div class="card"><small>Saldo</small><b class="${saldo < 0 ? 'v' : 'g'}">${fmt(saldo)}</b></div></div>
+  ${res.length > 1 ? '<h2>Resumo por mês</h2>' + tab(res.map(r => ({ ...r, Valor: r.Saldo })), ['Mês']).replace('<th>Mês</th>', '<th>Mês</th><th class="r">Receitas</th><th class="r">Despesas</th><th class="r">Saldo</th>').replace(/<tr><td>([^<]*)<\/td><\/tr>/g, (m, mes) => { const r = res.find(x => x['Mês'] === mes); return `<tr><td>${mes}</td><td class="r">${fmt(r.Receitas)}</td><td class="r">${fmt(r['Total de despesas'])}</td><td class="r">${fmt(r.Saldo)}</td></tr>`; }) : ''}
+  <h2>Receitas</h2>${tab(d.ganhos, ['Mês', 'Descrição', 'Situação', 'Valor'])}
+  <h2>Despesas fixas</h2>${tab(d.fixas, ['Mês', 'Descrição', 'Categoria', 'Vencimento', 'Situação', 'Valor'])}
+  <h2>Gastos variáveis</h2>${tab(d.variaveis, ['Data', 'Descrição', 'Categoria', 'Situação', 'Valor'])}
+  <footer>Planeje-se · relatório gerado automaticamente</footer></body></html>`;
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(() => { try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} setTimeout(() => f.remove(), 60000); }, 400);
+  showToast('Na janela de impressão, escolha "Salvar como PDF"', 'ok');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  BUSCA GLOBAL (todos os meses)
+// ═══════════════════════════════════════════════════════════════════
+let _buscaItens = [], _buscaSel = 0;
+window.openBusca = function(){ openModal('busca'); const i = document.getElementById('busca-input'); i.value = ''; buscar(''); setTimeout(() => i.focus(), 60); };
+window.buscar = function(q){
+  const t = semAcento(q).trim(), box = document.getElementById('busca-res');
+  if(t.length < 2){ box.innerHTML = '<div class="busca-dica">Digite pelo menos 2 letras. Ex.: <b>mercado</b>, <b>aluguel</b>, <b>uber</b>.</div>'; _buscaItens = []; return; }
+  const tipos = [['ganhos', 'Receita', 'g'], ['fixas', 'Despesa fixa', 'f'], ['variaveis', 'Gasto variável', 'v']];
+  _buscaItens = [];
+  tipos.forEach(([k, nome, cls]) => (DB[k] || []).forEach(x => {
+    const alvo = semAcento(x.desc + ' ' + (CAT_MAP[x.cat] || '') + ' ' + (x.resp || '') + ' ' + fmt(x.valor));
+    if(alvo.includes(t)) _buscaItens.push({ k, nome, cls, x });
+  }));
+  _buscaItens.sort((a, b) => (b.x.y - a.x.y) || (b.x.m - a.x.m));
+  const total = _buscaItens.reduce((s, i) => s + (+i.x.valor || 0), 0);
+  _buscaSel = 0;
+  box.innerHTML = _buscaItens.length
+    ? `<div class="busca-tot">${_buscaItens.length} resultado(s) · total ${fmt(total)}</div>` + _buscaItens.slice(0, 40).map((i, n) => `<button class="busca-item${n === 0 ? ' sel' : ''}" role="option" onclick="abrirResultado(${n})"><span class="bi-tag ${i.cls}">${i.nome}</span><span class="bi-desc">${esc(i.x.desc)}</span><span class="bi-mes">${MN[i.x.m]}/${String(i.x.y).slice(2)}</span><b class="bi-val">${fmt(i.x.valor)}</b></button>`).join('')
+    : `<div class="busca-dica">Nada encontrado para “${esc(q)}”.</div>`;
+};
+window.buscaTeclas = function(e){
+  const its = [...document.querySelectorAll('.busca-item')];
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if(!its.length) return; _buscaSel = (_buscaSel + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length; its.forEach((b, n) => b.classList.toggle('sel', n === _buscaSel)); its[_buscaSel].scrollIntoView({ block: 'nearest' }); }
+  if(e.key === 'Enter' && its.length){ e.preventDefault(); abrirResultado(_buscaSel); }
+};
+window.abrirResultado = function(n){
+  const i = _buscaItens[n]; if(!i) return;
+  closeModal('busca');
+  cm = i.x.m; cy = i.x.y; updateLabel();
+  goTab(i.k);
+  setTimeout(() => {
+    const inp = document.querySelector('#panel-' + i.k + ' .flt-search input');
+    if(inp){ inp.value = i.x.desc; setFlt(i.k, 'q', i.x.desc); }
+  }, 80);
+};
+
+// ═══════════════════════════════════════════════════════════════════
+//  DESFAZER EXCLUSÃO
+// ═══════════════════════════════════════════════════════════════════
+let _toastAcaoT = null;
+function toastAcao(msg, rotulo, fn){
+  const t = document.getElementById('toast-acao'), b = document.getElementById('toast-acao-btn');
+  document.getElementById('toast-acao-txt').textContent = msg; b.textContent = rotulo;
+  b.onclick = () => { t.hidden = true; clearTimeout(_toastAcaoT); fn(); };
+  t.hidden = false; clearTimeout(_toastAcaoT); _toastAcaoT = setTimeout(() => { t.hidden = true; }, 7000);
+}
+function comDesfazer(nomeFn, msg){
+  const orig = window[nomeFn]; if(typeof orig !== 'function') return;
+  window[nomeFn] = function(){
+    const antes = JSON.stringify(DB);
+    const r = orig.apply(this, arguments);
+    setTimeout(() => {
+      if(JSON.stringify(DB) === antes) return; // nada foi excluído (cancelou)
+      toastAcao(msg, 'Desfazer', () => { const v = JSON.parse(antes); Object.keys(v).forEach(k => { DB[k] = v[k]; }); renderAll(); save(); showToast('Exclusão desfeita', 'ok'); });
+    }, 50);
+    return r;
+  };
+}
+comDesfazer('confirmDelPeriodo', 'Lançamento excluído.');
+comDesfazer('delEconomia', 'Item excluído.');
+comDesfazer('delAutoGasto', 'Gasto excluído.');
+
+// ═══════════════════════════════════════════════════════════════════
+//  IDIOMA NO CABEÇALHO, BREADCRUMB, RODAPÉ, SOBRE, ATALHOS
+// ═══════════════════════════════════════════════════════════════════
+window.toggleIdioma = function(e){
+  e && e.stopPropagation();
+  const m = document.getElementById('lang-menu'), b = document.getElementById('lang-btn');
+  const abrir = m.hidden; m.hidden = !abrir; b.setAttribute('aria-expanded', String(abrir));
+};
+window.escolherIdioma = function(l){ document.getElementById('lang-menu').hidden = true; if(typeof setLang === 'function') setLang(l); atualizaIdiomaBtn(l); const s = document.getElementById('set-lang'); if(s) s.value = l; };
+function atualizaIdiomaBtn(l){ let cur = l; if(!cur){ try{ cur = localStorage.getItem('financas_lang') || 'pt'; }catch(e){ cur = 'pt'; } } const e = document.getElementById('lang-cod'); if(e) e.textContent = cur.toUpperCase(); document.querySelectorAll('#lang-menu button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.l === cur))); }
+document.addEventListener('click', e => { if(!e.target.closest('.lang-wrap')){ const m = document.getElementById('lang-menu'); if(m) m.hidden = true; } });
+// Caminho de navegação: Início › Seção · Mês
+const NOMES_ABA = { gerais: 'Início', ganhos: 'Receitas', fixas: 'Despesas fixas', variaveis: 'Gastos variáveis', economias: 'Investimentos', automovel: 'Automóvel', anual: 'Visão anual', panorama: 'Panorama' };
+function atualizaBreadcrumb(nome){
+  document.querySelectorAll('.panel').forEach(p => {
+    const id = p.id.replace('panel-', ''); if(id === 'gerais') return;
+    let bc = p.querySelector(':scope > .bc');
+    if(!bc){ bc = document.createElement('nav'); bc.className = 'bc'; bc.setAttribute('aria-label', 'Você está em'); p.prepend(bc); }
+    bc.innerHTML = `<a href="javascript:void(0)" onclick="goTab('gerais')">Início</a><span aria-hidden="true">›</span><b aria-current="page">${NOMES_ABA[id] || id}</b><span class="bc-mes">${id === 'anual' || id === 'panorama' ? cy : MN[cm] + '/' + cy}</span>`;
+  });
+}
+(function(){
+  const _sw = window.switchTab;
+  window.switchTab = function(el, name){ const r = _sw.apply(this, arguments); atualizaBreadcrumb(name); const p = document.getElementById('panel-' + name); if(p){ p.classList.remove('fade-in'); void p.offsetWidth; p.classList.add('fade-in'); } return r; };
+  const _ul = window.updateLabel;
+  if(typeof _ul === 'function') window.updateLabel = function(){ const r = _ul.apply(this, arguments); atualizaBreadcrumb(); return r; };
+})();
+const SOBRE = {
+  sobre: ['Sobre o Planeje-se', '<p><b>Planeje-se</b> é um sistema de organização financeira pessoal e familiar: receitas, contas fixas, gastos do dia a dia, investimentos e visão do ano em um só lugar.</p><p>Funciona no computador e no celular, salva na nuvem e permite compartilhar o acesso com quem divide as contas com você.</p><p class="nx-help">Versão 3.1</p>'],
+  privacidade: ['Privacidade e dados', '<p>Seus lançamentos ficam salvos no banco de dados do aplicativo (Google Firebase) e só aparecem para quem entra com o seu usuário e senha ou recebe um link de compartilhamento seu.</p><p>A leitura de notas fiscais acontece no próprio aparelho: a foto não é enviada para outras empresas.</p><p>Você pode exportar seus dados a qualquer momento em Configurações → Dados.</p>'],
+  termos: ['Termos de uso', '<p>O Planeje-se é uma ferramenta de apoio à organização financeira. As previsões e saldos são calculados a partir dos lançamentos informados por você e não substituem orientação contábil ou financeira profissional.</p><p>Guarde sua senha com segurança e só compartilhe links de acesso com pessoas de confiança.</p>']
+};
+window.abrirSobre = function(k){ const [t, h] = SOBRE[k]; document.getElementById('sobre-tt').textContent = t; document.getElementById('sobre-txt').innerHTML = h; openModal('sobre'); };
+// Atalhos: "/" busca · "N" novo lançamento · "?" ajuda
+document.addEventListener('keydown', e => {
+  const alvo = e.target, digitando = /INPUT|TEXTAREA|SELECT/.test(alvo.tagName) || alvo.isContentEditable;
+  if(e.key === 'Escape'){ document.querySelectorAll('.modal-bg.open').forEach(m => { const id = m.id.replace('modal-', ''); if(['busca', 'ajuda', 'sobre', 'exportar', 'perfil', 'nota', 'importar'].includes(id)) closeModal(id); }); return; }
+  if(digitando || e.ctrlKey || e.metaKey || e.altKey) { if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openBusca(); } return; }
+  if(document.querySelector('.modal-bg.open')) return;
+  if(e.key === '/'){ e.preventDefault(); openBusca(); }
+  else if(e.key === '?'){ e.preventDefault(); openModal('ajuda'); }
+  else if(e.key.toLowerCase() === 'n' && typeof openNovo === 'function'){ e.preventDefault(); openNovo(); }
+});
+setTimeout(() => { atualizaIdiomaBtn(); atualizaBreadcrumb(); }, 0);
 </script>
 
 </body>
