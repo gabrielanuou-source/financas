@@ -1598,32 +1598,6 @@ html:not(.light) .hero-tag.pos{background:rgba(16,185,129,.15);color:#6ee7b7;}ht
 #pj table.cards-table tbody tr{box-shadow:none!important;border-color:var(--border)!important;}
 #pj .tbl-total strong,#pj [id$="-total"] strong{color:var(--text)!important;}
 
-/* Login clean (sempre claro) */
-#pj #setup-screen{background:#f6f7f9!important;}
-#pj #setup-screen>div:nth-child(-n+3):not(.auth-split){display:none!important;}
-#pj #setup-screen .auth-left{color:#0f172a!important;background:#ffffff;border-right:1px solid #e6e8ec;}
-#pj #setup-screen .auth-brand{color:#0f172a!important;font-size:22px!important;font-weight:700!important;letter-spacing:-.4px!important;}
-#pj #setup-screen .auth-tagline{color:#0f172a!important;font-weight:700!important;}
-#pj #setup-screen .auth-tagline .accent{color:#059669!important;}
-#pj #setup-screen .auth-desc{color:#64748b!important;}
-#pj #setup-screen .auth-benefits li{color:#334155!important;}
-#pj #setup-screen .auth-benefits svg{color:#059669!important;}
-#pj #setup-screen .auth-card{background:#ffffff;border:1px solid #e6e8ec;border-radius:16px;padding:28px;}
-#pj #setup-screen .auth-mode{background:#f3f4f6!important;border:none!important;}
-#pj #setup-screen .auth-mode button{color:#64748b!important;font-weight:600!important;}
-#pj #setup-screen .auth-mode button.on{background:#ffffff!important;color:#0f172a!important;box-shadow:0 1px 2px rgba(15,23,42,.08);}
-#pj #setup-screen .auth-fields label{color:#334155!important;font-weight:600!important;}
-#pj #setup-screen .auth-fields label span{background:#e2e8f0!important;color:#475569!important;}
-#pj #setup-nome,#pj #setup-senha-direct{background:#ffffff!important;border:1px solid #d9dde3!important;color:#0f172a!important;}
-#pj #setup-nome:focus,#pj #setup-senha-direct:focus{border-color:#059669!important;box-shadow:0 0 0 3px rgba(5,150,105,.12);}
-#pj #setup-nome::placeholder,#pj #setup-senha-direct::placeholder{color:#94a3b8;}
-#pj #setup-screen .auth-card button[onclick="confirmSetupDirect()"]{background:#059669!important;color:#fff!important;box-shadow:none!important;font-weight:600!important;}
-#pj #setup-screen .auth-card button[onclick="confirmSetupDirect()"]:hover{background:#047857!important;}
-#pj #setup-screen .auth-badge{background:#f3f4f6!important;border:none!important;color:#64748b!important;}
-#pj #setup-screen .auth-badge .dot{background:#059669!important;}
-#pj #setup-screen .login-hint,#pj #setup-screen .sw-soft{color:#64748b!important;}
-@media(max-width:860px){#pj #setup-screen .auth-left{background:transparent;border-right:none;}#pj #setup-screen .auth-card{padding:20px;}}
-#pj #setup-btn-label{color:#fff!important;}
 #pj #saldo-hero-sub .hero-cta{display:flex;width:fit-content;margin:12px 0 0;white-space:nowrap;padding:8px 14px;font-size:13px;}
 #pj #saldo-prev>span:not(.val):not(.hero-tag){font-weight:400;color:var(--muted);}
 
@@ -1828,6 +1802,26 @@ html:not(.light) .nota-ok{background:rgba(16,185,129,.12);color:#6ee7b7;} html:n
 #pj .nx-modal .nx-help,#pj .nx-modal p.nx-help{font-weight:400!important;}
 #pj .nx-modal .nx-help b{font-weight:600;}
 .nx-modal [hidden],.profile-menu [hidden]{display:none!important;}
+
+/* Login: identidade verde (fundo verde escuro), igual ao original */
+#pj #setup-screen .auth-benefits li,#pj #setup-screen .auth-benefits li span{color:rgba(255,255,255,.85)!important;}
+#pj #setup-screen .auth-brand{color:#d4ec6a!important;}
+#pj #setup-screen .auth-desc{color:rgba(255,255,255,.6)!important;}
+#pj #setup-screen .auth-benefits svg{color:#4ade80!important;}
+#pj #setup-screen .auth-fields label{text-transform:uppercase!important;letter-spacing:.8px!important;}
+
+/* Tema escuro esverdeado (no lugar do preto) */
+html:not(.light){--bg:#0a1914;--surface:#10231c;--surface2:#163028;--surface3:#1f3d33;--border:rgba(134,239,172,.10);--text:#ecfdf5;--muted:#9bb8ac;--muted2:#6f8f83;}
+html:not(.light) #pj .profile-menu{box-shadow:0 12px 32px rgba(0,0,0,.45);}
+html:not(.light) #pj #saldo-hero{box-shadow:0 8px 24px -10px rgba(0,0,0,.6)!important;}
+/* Pontinhos do calendário: verde = mês positivo, vermelho = mês negativo */
+.mp-dot{width:7px!important;height:7px!important;bottom:5px!important;}
+.mp-dot.pos{background:#16a34a!important;}
+.mp-dot.neg{background:#dc2626!important;}
+.mp-m.on .mp-dot{box-shadow:0 0 0 2px #fff;}
+html:not(.light) .mp-dot.pos{background:#4ade80!important;}
+html:not(.light) .mp-dot.neg{background:#f87171!important;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 </style>
 </head>
 <body id="pj">
@@ -5935,7 +5929,7 @@ function renderMonthPicker(){
     const on = i === cm && _mpYear === cy;
     const now = i === hoje.getMonth() && _mpYear === hoje.getFullYear();
     return `<button class="mp-m${on?' on':''}${now?' now':''}" onclick="pickMonth(${i})" aria-pressed="${on}" title="${nome} ${_mpYear}">
-      <b>${MESES[LANG][i]}</b>${temDados(i,_mpYear)?'<i class="mp-dot" aria-hidden="true"></i>':''}</button>`;
+      <b>${MESES[LANG][i]}</b>${temDados(i,_mpYear)?(()=>{ const neg = calcMes(i,_mpYear).previsao < 0; return `<i class="mp-dot ${neg?'neg':'pos'}" aria-hidden="true"></i><span class="sr-only">${neg?' (saldo negativo)':' (saldo positivo)'}</span>`; })():''}</button>`;
   }).join('');
 }
 window.pickMonth = function(i, y){
