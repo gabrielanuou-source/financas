@@ -2034,6 +2034,19 @@ html.a11y-m #pj .acc-chev{transition:none;}
 @media(max-width:768px){#pj .acc-list{margin:12px 14px 0;}#pj .set-sair{margin:10px 14px 0!important;}}
 #pj #modal-settings [hidden]{display:none!important;}
 #pj .acc-body .set-group .settings-row:has(+ #pp-link[hidden]){border-bottom:0!important;}
+
+/* "Mais opções" em lista simples */
+.mais-lista{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.mais-row{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer;}
+.mais-row:last-child{border-bottom:0;} .mais-row:hover,.mais-row:active{background:var(--surface2);}
+.mais-row-ico{color:var(--muted);display:grid;place-items:center;flex:none;}
+.mais-row-t{flex:1;min-width:0;display:flex;flex-direction:column;}
+.mais-row-t b{font-size:14px;font-weight:600;} .mais-row-t small{font-size:12px;color:var(--muted);}
+.mais-row>svg{color:var(--muted2);flex:none;}
+#pj .mais-modal{padding:18px!important;}
+#pj .mais-head h3{font-family:'Poppins','Inter',sans-serif;font-size:17px!important;}
+.mob-only{display:none!important;}
+@media(max-width:768px){#pj #modal-settings .mob-only{display:flex!important;}}
 </style>
 </head>
 <body id="pj">
@@ -3808,16 +3821,14 @@ function updateBottomNav(name){
   window.switchTab = function(el, name){ _sw(el, name); updateBottomNav(name); };
 })();
 window.openMais = function(){
-  const it = (ico, cor, t, sub, fn) => `<button class="mais-tile" style="--c:${cor}" onclick="closeModal('mais');${fn}"><span class="mais-ico">${ico}</span><b>${t}</b><small>${sub}</small></button>`;
-  document.getElementById('mais-list').innerHTML = `<div class="mais-grid">` +
-    (window.AUTO_ENABLED ? it('🚗','#5b9cf6','Automóvel','Gastos do veículo',"navTo('automovel')") : '') +
-    it('📅','#059669','Visão Anual','Resumo do ano',"navTo('anual')") +
-    it('🧾','#f59e0b','Panorama','Despesas mês a mês',"navTo('panorama')") +
-    it('👥','#e84e9c','Responsáveis','Quem paga cada conta',"openResponsaveis()") +
-    it('🔔','#ef4444','Vencimentos','Contas a vencer',"openVencimentos()") +
-    it('♿','#a78bfa','Acessibilidade','Texto e contraste',"openA11y()") +
-    it('🌓','#14b8a6','Tema','Claro ou escuro',"toggleThemeMode()") +
-    it('⚙️','#94a3b8','Minha conta','Perfil, senha e configurações',"openConta()") + `</div>`;
+  const I = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const chev = I('<path d="m9 18 6-6-6-6"/>');
+  const it = (ico, t, sub, fn) => `<button class="mais-row" onclick="closeModal('mais');${fn}"><span class="mais-row-ico">${ico}</span><span class="mais-row-t"><b>${t}</b><small>${sub}</small></span>${chev}</button>`;
+  document.getElementById('mais-list').innerHTML = `<div class="mais-lista">` +
+    it(I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'), 'Visão Anual', 'Resumo do ano', "navTo('anual')") +
+    it(I('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'), 'Panorama', 'Despesas mês a mês', "navTo('panorama')") +
+    (window.AUTO_ENABLED ? it(I('<path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/><path d="M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/>'), 'Automóvel', 'Gastos do veículo', "navTo('automovel')") : '') +
+    `</div>`;
   openModal('mais');
 };
 window.openNovo = function(){
@@ -5612,6 +5623,7 @@ function updateThemeToggleBtn() {
   if(!btn) return;
   const isLight = document.documentElement.classList.contains('light');
   btn.setAttribute('aria-label', isLight ? 'Mudar para modo escuro' : 'Mudar para modo claro');
+  document.querySelectorAll('.pf-tema').forEach(b => b.classList.toggle('on', (b.dataset.t === 'light') === isLight));
   document.querySelectorAll('.pm-seg button').forEach(b => b.classList.toggle('on', (b.dataset.t === 'light') === isLight));
   btn.title = isLight ? 'Mudar para modo escuro' : 'Mudar para modo claro';
   return;
@@ -5886,6 +5898,14 @@ window.showSummary=function(type){
       </div>
     </div></div></details>
       <details class="acc" data-acc="pref"><summary>Preferências<svg class="acc-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><div class="acc-body"><div class="set-group">
+        <div class="settings-row mob-only">
+          <div class="settings-row-body"><div class="settings-row-title">Tema</div><div class="settings-row-sub">Claro ou escuro</div></div>
+          <div class="seg" role="group" aria-label="Tema"><button type="button" class="pf-tema" data-t="light" onclick="setTema('light');updateProfile()">Claro</button><button type="button" class="pf-tema" data-t="dark" onclick="setTema('dark');updateProfile()">Escuro</button></div>
+        </div>
+        <div class="settings-row clickable mob-only" onclick="openA11y()" role="button" tabindex="0">
+          <div class="settings-row-body"><div class="settings-row-title">Acessibilidade</div><div class="settings-row-sub">Tamanho do texto, contraste e leitura</div></div>
+          <span class="settings-chevron"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+        </div>
       <div class="settings-row clickable" onclick="openModal('popup-icones');setTimeout(renderIconeOpcoes,100)" role="button" tabindex="0">
         <div class="settings-ico st-verde"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></div>
         <div class="settings-row-body"><div class="settings-row-title">Ícones do saldo</div><div class="settings-row-sub">Escolha o visual do card principal</div></div>
