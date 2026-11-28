@@ -1752,6 +1752,82 @@ html:not(.light) #pj .sum-card,html:not(.light) #pj .g-card,html:not(.light) #pj
   #pj .tb-btn{width:36px!important;height:36px!important;}
 }
 @media(max-width:380px){ .brand-txt{display:none;} }
+
+/* ════════════ ÍCONES DO TOPO, MENU, PERFIL, NOTA E IMPORTAÇÃO ════════════ */
+.theme-btn .th-sun{display:none;} html:not(.light) .theme-btn .th-moon{display:none;} html:not(.light) .theme-btn .th-sun{display:block;}
+.theme-btn svg{transition:transform .35s var(--ease,ease);} .theme-btn:hover svg{transform:rotate(-18deg);}
+html:not(.light) .theme-btn .th-sun{color:#fbbf24;}
+.pf-av{overflow:hidden;} .pf-av.has-img{background:var(--surface2);} .pf-av img{width:100%;height:100%;object-fit:cover;display:block;}
+.pm-sec{font-size:12px;font-weight:600;color:var(--muted);padding:6px 10px 4px;}
+.pl-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--text);font:inherit;font-size:14px;text-align:left;}
+.pl-item svg{color:var(--muted);flex:none;} .pl-item:hover{background:var(--surface2);}
+.pl-item.on{background:#ecfdf5;} html:not(.light) .pl-item.on{background:rgba(16,185,129,.12);}
+.pl-item.on>svg:last-child{color:var(--accent);}
+.pl-nome{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pl-tag{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--surface2);color:var(--muted);flex:none;}
+.pl-tag.sh{background:#eff6ff;color:#1d4ed8;} html:not(.light) .pl-tag.sh{background:rgba(59,130,246,.15);color:#93c5fd;}
+/* janelas novas */
+.nx-modal{max-width:560px!important;width:calc(100% - 32px);max-height:calc(100vh - 48px);overflow:auto;padding:24px!important;border-radius:16px!important;}
+.nx-modal.wide{max-width:880px!important;}
+.nx-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.nx-head h3{margin:0!important;font-family:'Poppins','Inter',sans-serif;font-size:20px!important;}
+.nx-x{width:34px;height:34px;border-radius:10px;border:0;background:var(--surface2);color:var(--muted);cursor:pointer;font-size:14px;}
+.nx-sec{font-size:15px;font-weight:600;margin:22px 0 4px;color:var(--text);} .nx-sec.sm{font-size:14px;margin:16px 0 8px;}
+.nx-help{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 10px;font-weight:400;}
+.nx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;}
+.nx-btn.pri{background:var(--accent);color:#fff;} .nx-btn.pri:hover{background:#047857;}
+.nx-btn.sec{background:var(--surface);border-color:var(--border);color:var(--text);} .nx-btn.sec:hover{background:var(--surface2);}
+.nx-btn.ghost{background:none;color:var(--muted);} .nx-btn.ghost:hover{color:var(--text);background:var(--surface2);}
+.nx-btn.sm{height:34px;padding:0 12px;font-size:13px;}
+.pf-card{display:flex;align-items:center;gap:18px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface2);}
+.pf-photo{position:relative;flex:none;}
+.pf-av.xl{width:84px;height:84px;font-size:26px;}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer;border:3px solid var(--surface2);}
+.pf-info{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.pf-info b{font-size:17px;font-family:'Poppins','Inter',sans-serif;} .pf-info small{color:var(--muted);font-size:13px;}
+.pf-photo-btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.pl-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
+.pl-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px;}
+.pl-row.on{border-color:#a7f3d0;background:#f0fdf4;} html:not(.light) .pl-row.on{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08);}
+.pl-ic{width:34px;height:34px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;color:var(--muted);flex:none;}
+.pl-t{flex:1;min-width:0;} .pl-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .pl-t small{color:var(--muted);font-size:12px;}
+.share-box{margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);}
+.share-box input{width:100%;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:0 12px;font:inherit;font-size:13px;margin-bottom:10px;}
+.share-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.nota-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.nota-op{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px;border:1.5px dashed var(--border);border-radius:14px;cursor:pointer;text-align:center;color:var(--accent);background:var(--surface);}
+.nota-op:hover{border-color:var(--accent);background:#f0fdf4;} html:not(.light) .nota-op:hover{background:rgba(16,185,129,.08);}
+.nota-op b{color:var(--text);font-size:14px;} .nota-op small{color:var(--muted);font-size:12px;}
+.nota-op.big{padding:32px 12px;}
+.nota-prev{display:block;max-height:220px;max-width:100%;margin:0 auto 14px;border-radius:10px;border:1px solid var(--border);}
+.nx-prog{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:8px;}
+.nx-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#059669);transition:width .3s;}
+.nota-ok{padding:10px 12px;border-radius:10px;background:#ecfdf5;color:#065f46;font-size:13px;margin-bottom:14px;}
+.nota-ok.warn{background:#fffbeb;color:#92400e;}
+html:not(.light) .nota-ok{background:rgba(16,185,129,.12);color:#6ee7b7;} html:not(.light) .nota-ok.warn{background:rgba(245,158,11,.12);color:#fcd34d;}
+.nota-txt{margin:6px 0 4px;font-size:13px;color:var(--muted);} .nota-txt summary{cursor:pointer;}
+.nota-txt pre{white-space:pre-wrap;max-height:160px;overflow:auto;background:var(--surface2);padding:10px;border-radius:8px;font-size:12px;}
+.imp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.imp-prev{border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:300px;margin-bottom:6px;}
+.imp-prev table{width:100%;border-collapse:collapse;font-size:13px;}
+.imp-prev th{position:sticky;top:0;background:var(--surface2);text-align:left;padding:8px 10px;font-weight:600;color:var(--muted);}
+.imp-prev td{padding:8px 10px;border-top:1px solid var(--border);}
+.imp-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.imp-tag.ganhos{background:#dcfce7;color:#166534;} .imp-tag.fixas{background:#fee2e2;color:#991b1b;} .imp-tag.variaveis{background:#ffedd5;color:#9a3412;}
+.tbl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tbl-acoes{display:flex;gap:8px;}
+@media(max-width:768px){
+  .tbl-hdr-r .btn-add{display:none;}
+  .imp-grid{grid-template-columns:1fr 1fr;}
+  .pf-card{flex-direction:column;text-align:center;} .pf-photo-btns{justify-content:center;}
+  .tbl-acoes{width:100%;} .tbl-acoes .nx-btn{flex:1;}
+  .nx-modal{padding:18px!important;}
+}
+#pj #theme-toggle-btn.theme-btn{border:0!important;background:none!important;}
+#pj #theme-toggle-btn.theme-btn:hover{background:var(--surface2)!important;}
+#pj .nx-modal .nx-help,#pj .nx-modal p.nx-help{font-weight:400!important;}
+#pj .nx-modal .nx-help b{font-weight:600;}
+.nx-modal [hidden],.profile-menu [hidden]{display:none!important;}
 </style>
 </head>
 <body id="pj">
@@ -1876,8 +1952,8 @@ html:not(.light) #pj .sum-card,html:not(.light) #pj .g-card,html:not(.light) #pj
     </div>
     <span class="tb-sep tb-desk" aria-hidden="true"></span>
     <button class="tb-btn" id="bell-btn" onclick="openVencimentos()" title="Vencimentos" aria-label="Vencimentos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-count" id="bell-count" hidden></span></button>
-    <button class="tb-btn tb-desk" id="a11y-btn" onclick="openA11y()" title="Acessibilidade" aria-label="Acessibilidade"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
-    <button id="theme-toggle-btn" class="theme-switch tb-desk" onclick="toggleThemeMode()" role="switch" aria-checked="false" aria-label="Modo escuro" title="Alternar tema claro/escuro"><span class="ts-ico ts-sun"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="ts-ico ts-moon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="ts-thumb"></span></button>
+    <button class="tb-btn tb-desk" id="a11y-btn" onclick="openA11y()" title="Acessibilidade" aria-label="Acessibilidade"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg></button>
+    <button id="theme-toggle-btn" class="tb-btn tb-desk theme-btn" onclick="toggleThemeMode()" aria-label="Mudar para modo escuro" title="Mudar para modo escuro"><svg class="th-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="th-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     <span class="tb-sep" aria-hidden="true"></span>
     <div class="profile">
       <button class="profile-btn" id="profile-btn" onclick="toggleProfileMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
@@ -1887,13 +1963,11 @@ html:not(.light) #pj .sum-card,html:not(.light) #pj .g-card,html:not(.light) #pj
       </button>
       <div class="profile-menu" id="profile-menu" role="menu" hidden>
         <div class="pm-head"><span class="pf-av lg" id="pm-avatar">GJ</span><div><b id="pm-name">Gabi &amp; Jair</b><small id="pm-sub">Usuário: Gabi</small></div></div>
-        <button role="menuitem" onclick="closeProfileMenu();openModal('settings')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Meu perfil e plano</button>
-        <button role="menuitem" onclick="closeProfileMenu();openVencimentos()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Vencimentos</button>
-        <button role="menuitem" onclick="closeProfileMenu();openA11y()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><path d="M5 8l7 1.5L19 8M12 9.5V14m0 0-3 6m3-6 3 6"/></svg>Acessibilidade</button>
-        <div class="pm-theme" role="group" aria-label="Tema"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Tema</span><div class="pm-seg"><button type="button" data-t="light" onclick="setTema('light')">Claro</button><button type="button" data-t="dark" onclick="setTema('dark')">Escuro</button></div></div>
-        <button role="menuitem" onclick="closeProfileMenu();openModal('settings')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configurações</button>
+        <div class="pm-sec">Planilhas</div>
+        <div id="pm-planilhas"></div>
         <div class="pm-div"></div>
-        <button role="menuitem" class="pm-danger" onclick="closeProfileMenu();logoutWorkspace()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Sair</button>
+        <button role="menuitem" onclick="closeProfileMenu();openPerfil()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Meu perfil e plano</button>
+        <button role="menuitem" onclick="closeProfileMenu();openModal('settings')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Configurações</button>
       </div>
     </div>
   </div>
@@ -1927,8 +2001,8 @@ html:not(.light) #pj .sum-card,html:not(.light) #pj .g-card,html:not(.light) #pj
     <img id="saldo-hero-img" src="" alt="" style="position:absolute;right:-4px;bottom:0;height:140px;width:auto;max-width:48%;object-fit:contain;pointer-events:none;transition:opacity .4s;display:none;opacity:0">
     <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px">
       <div style="flex:1">
-        <div id="saldo-hero-greeting" style="font-size:17px;font-weight:800;color:#fff;margin-bottom:2px">Olá! 👋</div>
-        <div id="saldo-hero-sub" style="font-size:12px;color:rgba(255,255,255,.8);margin-bottom:14px">Que ótimo ver você no controle!</div>
+        <div id="saldo-hero-greeting" style="font-size:17px;font-weight:800;color:#fff;margin-bottom:2px">Olá!</div>
+        <div id="saldo-hero-sub" style="font-size:12px;color:rgba(255,255,255,.8);margin-bottom:14px">Carregando sua planilha…</div>
         <div class="hero-lbl"><svg class="ui-ico-inline" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> Em caixa agora</div>
         <div class="saldo-val" id="saldo-num" style="font-size:28px;font-weight:800;margin:0">R$ 0,00</div>
         <div class="hero-mini" id="saldo-caixa-sub"></div>
@@ -2826,6 +2900,9 @@ function saveToFirebase() {
         DB,
         prefs: getPrefs(),
         pinHash: window._pinHash || null,
+        invites: window._invites || [],
+        acessos: window._docAcessos || [],
+        foto: window._docFoto || null,
         updatedAt: new Date().toISOString()
       });
       setSyncStatus('online', 'Sincronizado ✓');
@@ -2999,6 +3076,9 @@ function loadFromSnapshot(data) {
   window._pinHash = data.pinHash || null;
   // Load invites
   window._invites = data.invites || [];
+  window._docAcessos = Array.isArray(data.acessos) ? data.acessos : [];
+  window._docFoto = data.foto || null;
+  if(typeof onPlanilhaLoaded === 'function') onPlanilhaLoaded(data);
   // Apply synced preferences (theme, icons) — overrides local device settings
   if (data.prefs) applyPrefs(data.prefs);
   renderUserPills();
@@ -3398,11 +3478,11 @@ window.openNovo = function(){
   const it = (ico, cor, t, fn) => `<button class="sheet-tile" onclick="closeModal('novo');setTimeout(()=>{${fn}},120)"><span class="sheet-tile-ico" style="background:${cor}22;color:${cor}">${ico}</span><b>${t}</b></button>`;
   const veics = DB.veiculos || [];
   document.getElementById('novo-grid').innerHTML =
-    it('💰','#22c55e','Receita',"openModal('ganhos')") +
-    it('📌','#ef4444','Despesa fixa',"openModal('fixas')") +
-    it('🛒','#f59e0b','Gasto variável',"openModal('variaveis')") +
-    it('📈','#5b9cf6','Investir',"navTo('economias')") +
-    (window.AUTO_ENABLED ? it('🚗','#a78bfa','Gasto do veículo', veics.length === 1 ? `openAutoGasto('${veics[0].id}')` : "navTo('automovel')") : '');
+    it('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>','#22c55e','Receita',"openModal('ganhos')") +
+    it('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>','#ef4444','Despesa fixa',"openModal('fixas')") +
+    it('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/></svg>','#f59e0b','Gasto variável',"openModal('variaveis')") +
+    it('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>','#5b9cf6','Investir',"navTo('economias')") +
+    (window.AUTO_ENABLED ? it('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/><path d="M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg>','#a78bfa','Gasto do veículo', veics.length === 1 ? `openAutoGasto('${veics[0].id}')` : "navTo('automovel')") : '');
   openModal('novo');
 };
 
@@ -5185,7 +5265,7 @@ function updateThemeToggleBtn() {
   const btn = document.getElementById('theme-toggle-btn');
   if(!btn) return;
   const isLight = document.documentElement.classList.contains('light');
-  btn.setAttribute('aria-checked', isLight ? 'false' : 'true');
+  btn.setAttribute('aria-label', isLight ? 'Mudar para modo escuro' : 'Mudar para modo claro');
   document.querySelectorAll('.pm-seg button').forEach(b => b.classList.toggle('on', (b.dataset.t === 'light') === isLight));
   btn.title = isLight ? 'Mudar para modo escuro' : 'Mudar para modo claro';
   return;
@@ -6143,6 +6223,659 @@ window.selectHeroSet = function(id) {
   };
 })();
 
+</script>
+
+<!-- ═══════════ PERFIL ═══════════ -->
+<div class="modal-bg" id="modal-perfil" onclick="if(event.target===this)closeModal('perfil')">
+  <div class="modal nx-modal">
+    <div class="nx-head"><h3>Meu perfil e plano</h3><button class="nx-x" onclick="closeModal('perfil')" aria-label="Fechar">✕</button></div>
+    <div class="pf-card">
+      <div class="pf-photo">
+        <span class="pf-av xl" id="pp-avatar">GJ</span>
+        <label class="pf-cam" title="Trocar foto" aria-label="Trocar foto"><input type="file" accept="image/*" onchange="trocarFoto(this)" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></label>
+      </div>
+      <div class="pf-info">
+        <b id="pp-name">Meu plano</b>
+        <small id="pp-sub"></small>
+        <div class="pf-photo-btns">
+          <label class="nx-btn sec"><input type="file" accept="image/*" onchange="trocarFoto(this)" hidden>Escolher foto</label>
+          <button class="nx-btn ghost" id="pp-rm" onclick="removerFoto()">Remover</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nx-sec">Minhas planilhas</div>
+    <p class="nx-help">Troque de planilha sem sair da conta. As planilhas compartilhadas com você aparecem aqui.</p>
+    <div id="pp-planilhas" class="pl-list"></div>
+    <button class="nx-btn ghost" id="pp-criar" onclick="criarMinhaPlanilha()" hidden>+ Criar minha própria planilha</button>
+
+    <div class="nx-sec">Compartilhar esta planilha</div>
+    <p class="nx-help">Gere um link e envie para quem vai acessar <b id="pp-atual"></b>. A pessoa continua com a planilha dela e passa a ver esta também, trocando entre as duas por aqui.</p>
+    <button class="nx-btn pri" onclick="gerarLinkConvite()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Gerar link de compartilhamento</button>
+    <div id="pp-link" class="share-box" hidden>
+      <input id="pp-link-input" readonly onclick="this.select()">
+      <div class="share-btns">
+        <button class="nx-btn sec" onclick="copiarLink()">Copiar</button>
+        <button class="nx-btn sec" onclick="enviarWhats()">WhatsApp</button>
+        <button class="nx-btn sec" id="pp-share" onclick="compartilharNativo()" hidden>Enviar…</button>
+      </div>
+      <small class="nx-help">Cada link vale para uma pessoa. Para convidar outra, gere um novo.</small>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LER NOTA / CUPOM ═══════════ -->
+<div class="modal-bg" id="modal-nota" onclick="if(event.target===this)closeModal('nota')">
+  <div class="modal nx-modal">
+    <div class="nx-head"><h3>Ler nota ou cupom fiscal</h3><button class="nx-x" onclick="closeModal('nota')" aria-label="Fechar">✕</button></div>
+    <div id="nota-passo1">
+      <p class="nx-help">Tire uma foto da nota (inteira, reta e com boa luz) ou escolha uma imagem. O app lê o estabelecimento, a data e o valor total e preenche o lançamento para você conferir.</p>
+      <div class="nota-opcoes">
+        <label class="nota-op"><input type="file" accept="image/*" capture="environment" onchange="lerNota(this)" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><b>Tirar foto</b><small>Usa a câmera do celular</small></label>
+        <label class="nota-op"><input type="file" accept="image/*" onchange="lerNota(this)" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg><b>Escolher imagem</b><small>Da galeria ou do computador</small></label>
+      </div>
+    </div>
+    <div id="nota-lendo" hidden>
+      <img id="nota-prev" alt="Foto da nota" class="nota-prev">
+      <div class="nx-prog"><i id="nota-bar"></i></div>
+      <p class="nx-help" id="nota-status">Preparando a leitura…</p>
+    </div>
+    <div id="nota-form" hidden>
+      <div class="nota-ok" id="nota-aviso"></div>
+      <div class="fr"><label>Estabelecimento / descrição</label><input id="n-desc"></div>
+      <div class="two">
+        <div class="fr"><label>Valor total (R$)</label><input id="n-valor" type="number" step="0.01" min="0"></div>
+        <div class="fr"><label>Data</label><input id="n-data" type="date"></div>
+      </div>
+      <div class="two">
+        <div class="fr"><label>Lançar como</label><select id="n-tipo"><option value="variaveis">Gasto variável</option><option value="fixas">Despesa fixa</option></select></div>
+        <div class="fr"><label>Categoria</label><select id="n-cat"></select></div>
+      </div>
+      <div class="fr"><label>Status</label><select id="n-status"><option value="Pago">Pago</option><option value="A pagar">A pagar</option></select></div>
+      <details class="nota-txt"><summary>Ver texto lido da nota</summary><pre id="n-texto"></pre></details>
+      <div class="modal-btns"><button class="btn-cancel" onclick="resetNota()">Ler outra</button><button class="btn-add" onclick="salvarNota()">Adicionar lançamento</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ IMPORTAR PLANILHA ═══════════ -->
+<div class="modal-bg" id="modal-importar" onclick="if(event.target===this)closeModal('importar')">
+  <div class="modal nx-modal wide">
+    <div class="nx-head"><h3>Importar planilha (Excel, CSV)</h3><button class="nx-x" onclick="closeModal('importar')" aria-label="Fechar">✕</button></div>
+    <div id="imp-passo1">
+      <p class="nx-help">Envie sua planilha do Excel (.xlsx, .xls), LibreOffice (.ods) ou CSV, em qualquer modelo. O app procura as colunas de descrição, valor, data, categoria e tipo, e você confere antes de importar. Planilhas com um mês por coluna (Jan, Fev, Mar…) também funcionam.</p>
+      <label class="nota-op big"><input type="file" accept=".xlsx,.xls,.xlsm,.ods,.csv" onchange="lerPlanilha(this)" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2M14 13h2M8 17h2M14 17h2"/></svg><b>Escolher arquivo</b><small id="imp-arq">Nenhum arquivo escolhido</small></label>
+    </div>
+    <div id="imp-passo2" hidden>
+      <div class="imp-grid">
+        <div class="fr"><label>Aba da planilha</label><select id="imp-aba" onchange="impMontar()"></select></div>
+        <div class="fr"><label>Linha do cabeçalho</label><input id="imp-hdr" type="number" min="1" onchange="impMontar(true)"></div>
+        <div class="fr"><label>Lançar em</label><select id="imp-dest" onchange="impPreview()"><option value="auto">Detectar automaticamente</option><option value="ganhos">Receitas</option><option value="fixas">Despesas fixas</option><option value="variaveis">Gastos variáveis</option></select></div>
+        <div class="fr"><label>Mês/ano sem data</label><input id="imp-mes" type="month" onchange="impPreview()"></div>
+      </div>
+      <div class="nx-sec sm">Colunas encontradas <span class="nx-help" id="imp-modo"></span></div>
+      <div class="imp-grid" id="imp-map"></div>
+      <div class="nx-sec sm">Prévia <span class="nx-help" id="imp-resumo"></span></div>
+      <div class="imp-prev"><table id="imp-tab"></table></div>
+      <div class="modal-btns"><button class="btn-cancel" onclick="impVoltar()">Outro arquivo</button><button class="btn-add" id="imp-btn" onclick="impImportar()">Importar</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  PERFIL, FOTO E PLANILHAS COMPARTILHADAS
+// ═══════════════════════════════════════════════════════════════════
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  raw(k){ try{ return localStorage.getItem(k) || ''; }catch(e){ return ''; } },
+  rawSet(k, v){ try{ v ? localStorage.setItem(k, v) : localStorage.removeItem(k); }catch(e){} }
+};
+// Minha planilha (identidade da pessoa) e a lista de acessos compartilhados
+function minhaSlug(){ return LS.raw('financas_minha'); }
+function getAcessos(){ return LS.get('financas_acessos', []).filter(a => a && a.slug); }
+function setAcessos(l){
+  const vistos = new Set(), unicos = [];
+  l.forEach(a => { if(a && a.slug && !vistos.has(a.slug)){ vistos.add(a.slug); unicos.push({slug:a.slug, nome:a.nome || a.slug}); } });
+  LS.set('financas_acessos', unicos);
+  return unicos;
+}
+// Grava a lista de acessos também no documento da própria planilha (vale em qualquer aparelho)
+async function sincronizarAcessos(){
+  const mine = minhaSlug(); if(!mine) return;
+  const l = getAcessos().filter(a => a.slug !== mine);
+  if(currentWorkspace === mine){ window._docAcessos = l; save(); return; }
+  try{ await doc(db, 'financas', mine).update({ acessos: l }); }catch(e){ console.warn('acessos', e); }
+}
+async function salvarFotoNaMinha(foto){
+  const mine = minhaSlug();
+  LS.rawSet('financas_foto', foto || '');
+  if(!mine) return;
+  if(currentWorkspace === mine){ window._docFoto = foto || null; save(); return; }
+  try{ await doc(db, 'financas', mine).update({ foto: foto || null }); }catch(e){ console.warn('foto', e); }
+}
+// Chamado sempre que uma planilha é carregada do banco
+window.onPlanilhaLoaded = function(data){
+  // Quem já estava logado antes desta versão: a planilha aberta é a dele
+  if(!minhaSlug() && currentWorkspace && !LS.raw('financas_entrou_por_convite')) LS.rawSet('financas_minha', currentWorkspace);
+  const mine = minhaSlug();
+  if(mine && currentWorkspace === mine){
+    LS.rawSet('financas_minha_nome', data.planTitle || mine);
+    if(Array.isArray(data.acessos) && data.acessos.length) setAcessos([...getAcessos(), ...data.acessos]);
+    if(data.foto) LS.rawSet('financas_foto', data.foto);
+    else if(LS.raw('financas_foto')) setTimeout(() => salvarFotoNaMinha(LS.raw('financas_foto')), 1500);
+    // Acessos guardados só neste aparelho (ex.: convite aberto antes de criar a conta) vão para o banco
+    const fora = getAcessos().filter(a => a.slug !== mine);
+    if(fora.length > (Array.isArray(data.acessos) ? data.acessos.length : 0)) setTimeout(sincronizarAcessos, 1500);
+  }
+  // Toda planilha aberta entra na lista (a própria e as compartilhadas)
+  if(currentWorkspace){
+    const l = getAcessos(); const i = l.findIndex(a => a.slug === currentWorkspace);
+    const nome = data.planTitle || currentWorkspace;
+    if(i < 0){ l.push({slug: currentWorkspace, nome}); setAcessos(l); }
+    else if(l[i].nome !== nome){ l[i].nome = nome; setAcessos(l); }
+  }
+  setTimeout(updateProfile, 0);
+};
+function minhaFoto(){ return LS.raw('financas_foto'); }
+function meuNome(){ return LS.raw('financas_minha_nome') || (minhaSlug() === currentWorkspace ? planTitle : '') || planTitle || 'Meu plano'; }
+function pintaAvatar(el, nome, foto){
+  if(!el) return;
+  if(foto){ el.innerHTML = `<img src="${foto}" alt="">`; el.classList.add('has-img'); }
+  else { el.textContent = iniciais(nome); el.classList.remove('has-img'); }
+}
+// Substitui a versão anterior: mostra a pessoa (foto/nome) e a planilha aberta
+window.updateProfile = function(){
+  const nome = meuNome(), foto = minhaFoto();
+  ['pf-avatar','pm-avatar','pp-avatar'].forEach(id => pintaAvatar(document.getElementById(id), nome, foto));
+  const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  const atual = planTitle || currentWorkspace || '';
+  const compart = minhaSlug() && currentWorkspace !== minhaSlug();
+  set('pf-name', nome); set('pm-name', nome); set('pp-name', nome);
+  set('pf-sub', compart ? 'Vendo: ' + atual : (currentUser ? 'Olá, ' + currentUser : 'Minha planilha'));
+  set('pm-sub', compart ? 'Planilha aberta: ' + atual : 'Planilha aberta: sua');
+  set('pp-sub', compart ? 'Você está vendo a planilha compartilhada “' + atual + '”' : 'Planilha aberta: ' + atual);
+  set('pp-atual', atual ? '“' + atual + '”' : 'esta planilha');
+  const rm = document.getElementById('pp-rm'); if(rm) rm.hidden = !foto;
+  const cr = document.getElementById('pp-criar'); if(cr) cr.hidden = !!minhaSlug();
+  renderPlanilhas();
+  if(typeof updateThemeToggleBtn === 'function') updateThemeToggleBtn();
+};
+function renderPlanilhas(){
+  const mine = minhaSlug(), l = getAcessos();
+  const ord = [...l].sort((a, b) => (b.slug === mine) - (a.slug === mine));
+  const ico = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>';
+  const check = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const tag = a => a.slug === mine ? '<span class="pl-tag">Sua</span>' : '<span class="pl-tag sh">Compartilhada</span>';
+  const pm = document.getElementById('pm-planilhas');
+  if(pm) pm.innerHTML = ord.map(a => `<button role="menuitemradio" aria-checked="${a.slug===currentWorkspace}" class="pl-item${a.slug===currentWorkspace?' on':''}" onclick="trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">${ico}<span class="pl-nome">${esc(a.nome)}</span>${tag(a)}${a.slug===currentWorkspace?check:''}</button>`).join('') || '<div class="nx-help" style="padding:4px 10px">Nenhuma planilha</div>';
+  const pp = document.getElementById('pp-planilhas');
+  if(pp) pp.innerHTML = ord.map(a => `<div class="pl-row${a.slug===currentWorkspace?' on':''}"><span class="pl-ic">${ico}</span><div class="pl-t"><b>${esc(a.nome)}</b><small>${a.slug===mine?'Sua planilha':'Compartilhada com você'}${a.slug===currentWorkspace?' · aberta agora':''}</small></div>${a.slug===currentWorkspace?'':`<button class="nx-btn sec sm" onclick="closeModal('perfil');trocarPlanilha('${esc(a.slug).replace(/'/g,"\\'")}')">Abrir</button>`}${a.slug!==mine&&a.slug!==currentWorkspace?`<button class="nx-btn ghost sm" onclick="removerAcesso('${esc(a.slug).replace(/'/g,"\\'")}')" title="Remover da lista">Remover</button>`:''}</div>`).join('');
+}
+window.openPerfil = function(){ updateProfile(); document.getElementById('pp-link').hidden = true; const sh = document.getElementById('pp-share'); if(sh) sh.hidden = !navigator.share; openModal('perfil'); };
+// Troca de planilha sem sair nem fazer login de novo
+window.trocarPlanilha = async function(slug){
+  closeProfileMenu();
+  if(!slug || slug === currentWorkspace) return;
+  try{
+    const snap = await getDoc(doc(db, 'financas', slug));
+    if(!snap.exists){ showToast('Essa planilha não existe mais.'); removerAcesso(slug, true); return; }
+  }catch(e){ showToast('Sem conexão para trocar de planilha.'); return; }
+  // Termina de salvar a planilha atual antes de trocar
+  if(typeof saveTimeout !== 'undefined' && saveTimeout && DOC_REF){
+    clearTimeout(saveTimeout);
+    try{ await setDoc(DOC_REF, { planTitle, users, DB, prefs: getPrefs(), pinHash: window._pinHash || null, invites: window._invites || [], acessos: window._docAcessos || [], foto: window._docFoto || null, updatedAt: new Date().toISOString() }); }catch(e){}
+  }
+  window._unsubscribe && window._unsubscribe();
+  ['ganhos','fixas','variaveis','economias','veiculos','autoGastos','responsaveis'].forEach(k => { DB[k] = []; });
+  const ov = document.getElementById('loading-overlay');
+  if(ov){ ov.style.display = ''; ov.classList.remove('hidden'); document.getElementById('loading-spinner-wrap').style.display = 'flex'; }
+  setWorkspaceName(slug);
+  await startFirebase(slug);
+  showToast('Planilha aberta: ' + (planTitle || slug), 'ok');
+};
+window.removerAcesso = function(slug, silencioso){
+  if(!silencioso && !confirm('Remover esta planilha da sua lista? Você só volta a vê-la com um novo link.')) return;
+  setAcessos(getAcessos().filter(a => a.slug !== slug));
+  sincronizarAcessos(); updateProfile();
+};
+window.criarMinhaPlanilha = function(){
+  LS.rawSet('financas_workspace', '');
+  location.href = location.pathname + '?criar=1';
+};
+// Foto: reduz para 192 px e guarda como imagem leve (cerca de 15 KB)
+window.trocarFoto = function(inp){
+  const f = inp.files && inp.files[0]; inp.value = '';
+  if(!f) return;
+  if(!/^image\//.test(f.type)) return showToast('Escolha um arquivo de imagem.');
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const S = 192, c = document.createElement('canvas'); c.width = c.height = S;
+    const k = Math.max(S / img.width, S / img.height), w = img.width * k, h = img.height * k;
+    const ctx = c.getContext('2d'); ctx.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+    URL.revokeObjectURL(url);
+    const data = c.toDataURL('image/jpeg', 0.82);
+    salvarFotoNaMinha(data); updateProfile(); showToast('Foto atualizada', 'ok');
+  };
+  img.onerror = () => showToast('Não consegui abrir essa imagem.');
+  img.src = url;
+};
+window.removerFoto = function(){ salvarFotoNaMinha(''); updateProfile(); };
+// Link de convite (usa o sistema de convites que o app já entendia ao abrir o link)
+let _ultimoLink = '';
+window.gerarLinkConvite = function(){
+  if(!DOC_REF) return showToast('Sem conexão com o banco agora.');
+  const token = (crypto.getRandomValues ? Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('') : uid() + uid());
+  window._invites = (window._invites || []).filter(i => !i.used || (Date.now() - new Date(i.createdAt || 0)) < 90 * 864e5);
+  window._invites.push({ token, role: 'editor', createdAt: new Date().toISOString(), used: false, por: meuNome() });
+  save();
+  _ultimoLink = location.origin + location.pathname + '?ws=' + encodeURIComponent(currentWorkspace) + '&token=' + token + '&role=editor';
+  document.getElementById('pp-link-input').value = _ultimoLink;
+  document.getElementById('pp-link').hidden = false;
+};
+const textoConvite = () => `${meuNome()} compartilhou a planilha “${planTitle}” com você no Planeje-se. Abra o link para acessar: ${_ultimoLink}`;
+window.copiarLink = async function(){
+  try{ await navigator.clipboard.writeText(_ultimoLink); showToast('Link copiado', 'ok'); }
+  catch(e){ const i = document.getElementById('pp-link-input'); i.select(); document.execCommand('copy'); showToast('Link copiado', 'ok'); }
+};
+window.enviarWhats = function(){ window.open('https://wa.me/?text=' + encodeURIComponent(textoConvite()), '_blank', 'noopener'); };
+window.compartilharNativo = function(){ navigator.share && navigator.share({ title: 'Planeje-se', text: textoConvite() }).catch(() => {}); };
+
+// Ao abrir um link de convite: guarda a planilha da pessoa e acrescenta a compartilhada
+(function(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('token') && q.get('ws')){
+    const atual = LS.raw('financas_workspace');
+    if(!minhaSlug() && atual) LS.rawSet('financas_minha', atual);
+    if(!minhaSlug()) LS.rawSet('financas_entrou_por_convite', '1');
+    const ws = decodeURIComponent(q.get('ws'));
+    setAcessos([...getAcessos(), { slug: ws, nome: ws }]);
+    setTimeout(sincronizarAcessos, 4000);
+  }
+  if(q.get('criar') === '1'){
+    history.replaceState({}, '', location.pathname);
+    window.addEventListener('load', () => setTimeout(() => { if(typeof showLoginScreen === 'function'){ showLoginScreen(); setLoginMode('criar'); } }, 600));
+  }
+})();
+// Quem entra pela tela de login entra na própria planilha
+(function(){
+  const _enter = window.confirmSetupDirect;
+  window.confirmSetupDirect = async function(){
+    const nome = (document.getElementById('setup-nome').value || '').trim();
+    await _enter.apply(this, arguments);
+    const ws = LS.raw('financas_workspace');
+    if(ws && (ws === toSlug(nome) || ws.toLowerCase() === nome.toLowerCase())){ LS.rawSet('financas_minha', ws); LS.rawSet('financas_entrou_por_convite', ''); }
+  };
+})();
+
+// ═══════════════════════════════════════════════════════════════════
+//  UTILITÁRIOS DE LEITURA (valores, datas, categorias)
+// ═══════════════════════════════════════════════════════════════════
+function carregarScript(src){
+  return new Promise((ok, erro) => {
+    if(document.querySelector(`script[src="${src}"]`)) return ok();
+    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => erro(new Error('falha ao carregar ' + src));
+    document.head.appendChild(s);
+  });
+}
+// "R$ 1.234,56", "-50,00", "(50,00)", 1234.5 → número
+function lerValor(v){
+  if(typeof v === 'number') return isFinite(v) ? v : NaN;
+  if(v == null) return NaN;
+  let t = String(v).trim(); if(!t) return NaN;
+  const neg = /^\(.*\)$/.test(t) || /^-/.test(t) || /-\s*$/.test(t) || /\bD$/i.test(t);
+  t = t.replace(/[^\d,.\-]/g, '').replace(/^-+|-+$/g, '');
+  if(!t) return NaN;
+  const ultV = t.lastIndexOf(','), ultP = t.lastIndexOf('.');
+  if(ultV > ultP) t = t.replace(/\./g, '').replace(',', '.');
+  else if(ultP > ultV && ultV >= 0) t = t.replace(/,/g, '');
+  else if(ultP >= 0 && t.split('.').length > 2) t = t.replace(/\./g, '');
+  else if(ultP >= 0 && /^\d{1,3}\.\d{3}$/.test(t)) t = t.replace('.', '');
+  const n = parseFloat(t);
+  return isNaN(n) ? NaN : (neg ? -n : n);
+}
+// Datas do Excel (número de série ou Date), "dd/mm/aaaa", "aaaa-mm-dd"
+function lerData(v){
+  if(v instanceof Date && !isNaN(v)) return v;
+  if(typeof v === 'number' && v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 864e5) + 12 * 36e5);
+  const t = String(v || '').trim();
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(+m[1], +m[2] - 1, +m[3], 12);
+  m = t.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
+  if(m){ let a = +m[3]; if(a < 100) a += 2000; const d = new Date(a, +m[2] - 1, +m[1], 12); if(d.getMonth() === +m[2] - 1) return d; }
+  return null;
+}
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const semAcento = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// Adivinha a categoria pelo texto (nome da loja, descrição ou coluna categoria)
+function adivinharCategoria(txt){
+  const t = semAcento(txt);
+  const regras = [
+    ['mercado', /supermerc|mercad|atacad|atacarejo|hortifrut|sacolao|padaria|acougue|assai|carrefour|extra|pao de acucar|big|dia %|feira|emporio|mercearia|alimenta/],
+    ['saude', /farma|drogari|droga|raia|pacheco|panvel|clinica|hospital|laborat|medic|odonto|dentist|saude|plano de saude|unimed/],
+    ['carro', /posto|combust|gasolin|etanol|diesel|auto ?pe|oficina|estaciona|pedagio|ipva|lava ?rapido|ipiranga|shell|petrobras|br mania|uber|99 ?pop|carro|moto/],
+    ['educacao', /escola|colegio|faculdade|universid|curso|livrar|papelar|senac|senai|educa|mensalidade/],
+    ['casa', /aluguel|condominio|energia|luz|enel|cemig|copel|sabesp|agua|gas|internet|vivo|claro|tim|oi |net |casa|construc|material de constr|leroy|moveis|eletro/],
+    ['seguro', /seguro|seguradora|porto seguro/],
+    ['mei', /\bmei\b|das |simples nacional/],
+    ['compras', /loja|magazine|shopping|renner|riachuelo|c&a|americanas|shopee|mercado ?livre|amazon|cartao|fatura|vestu|roupa|calcad|presente|perfum/]
+  ];
+  for(const [cat, re] of regras) if(re.test(t)) return cat;
+  return 'outros';
+}
+function preencherCategorias(sel, val){
+  sel.innerHTML = CAT_OPTS.map(c => `<option value="${c.v}"${c.v === val ? ' selected' : ''}>${c.l}</option>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  LER NOTA FISCAL / CUPOM (reconhecimento de texto no próprio aparelho)
+// ═══════════════════════════════════════════════════════════════════
+const TESS_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+window.openNota = function(){ resetNota(); openModal('nota'); };
+window.resetNota = function(){
+  ['nota-lendo','nota-form'].forEach(id => document.getElementById(id).hidden = true);
+  document.getElementById('nota-passo1').hidden = false;
+};
+// Melhora a foto para leitura: aumenta, passa para cinza e reforça o contraste
+function prepararImagem(file){
+  return new Promise((ok, erro) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const alvo = 1800, k = Math.min(2.5, Math.max(1, alvo / Math.max(img.width, img.height)));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, c.width, c.height);
+      const d = ctx.getImageData(0, 0, c.width, c.height), p = d.data;
+      for(let i = 0; i < p.length; i += 4){
+        let g = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+        g = (g - 128) * 1.5 + 140; g = g < 0 ? 0 : g > 255 ? 255 : g;
+        p[i] = p[i + 1] = p[i + 2] = g;
+      }
+      ctx.putImageData(d, 0, 0); URL.revokeObjectURL(url);
+      ok({ canvas: c, preview: c.toDataURL('image/jpeg', 0.6) });
+    };
+    img.onerror = () => erro(new Error('imagem inválida'));
+    img.src = url;
+  });
+}
+window.lerNota = async function(inp){
+  const f = inp.files && inp.files[0]; inp.value = '';
+  if(!f) return;
+  const st = document.getElementById('nota-status'), bar = document.getElementById('nota-bar');
+  document.getElementById('nota-passo1').hidden = true;
+  document.getElementById('nota-lendo').hidden = false;
+  bar.style.width = '4%'; st.textContent = 'Preparando a imagem…';
+  try{
+    const { canvas, preview } = await prepararImagem(f);
+    document.getElementById('nota-prev').src = preview;
+    st.textContent = 'Carregando o leitor de texto (só na primeira vez demora mais)…';
+    await carregarScript(TESS_SRC);
+    const r = await Tesseract.recognize(canvas, 'por', {
+      logger: m => {
+        if(m.status === 'recognizing text'){ bar.style.width = (20 + m.progress * 78) + '%'; st.textContent = 'Lendo a nota… ' + Math.round(m.progress * 100) + '%'; }
+        else if(/loading|initializ/.test(m.status)){ bar.style.width = (4 + (m.progress || 0) * 14) + '%'; st.textContent = 'Carregando o leitor de texto…'; }
+      }
+    });
+    mostrarNota(interpretarNota(r.data.text || ''), r.data.text || '');
+  }catch(e){
+    console.error(e);
+    st.textContent = 'Não consegui ler a imagem. Verifique a conexão e tente uma foto mais nítida.';
+    bar.style.width = '0%';
+    setTimeout(resetNota, 3500);
+  }
+};
+// Interpreta o texto da nota: estabelecimento, total, data e categoria
+function interpretarNota(txt){
+  const linhas = txt.split(/\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const dinheiro = /(\d{1,3}(?:[.\s]\d{3})*,\d{2}|\d+[.,]\d{2})(?!\d)/g;
+  const valoresDe = l => (l.match(dinheiro) || []).map(lerValor).filter(v => v > 0 && v < 100000);
+  let total = null, achou = '';
+  const prioridades = [
+    /valor\s*(total|a\s*pagar|pago)|total\s*a\s*pagar|valor\s*da\s*nota/i,
+    /\btotal\b(?!\s*(de\s*)?itens|\s*trib|\s*aprox|\s*impost|\s*desc)/i,
+    /\b(dinheiro|cart[aã]o|cr[eé]dito|d[eé]bito|pix)\b/i
+  ];
+  for(const re of prioridades){
+    for(let i = 0; i < linhas.length && total === null; i++){
+      if(re.test(semAcento(linhas[i])) || re.test(linhas[i])){
+        let vs = valoresDe(linhas[i]);
+        if(!vs.length && linhas[i + 1]) vs = valoresDe(linhas[i + 1]);
+        if(vs.length){ total = vs[vs.length - 1]; achou = linhas[i]; }
+      }
+    }
+    if(total !== null) break;
+  }
+  if(total === null){ const todos = linhas.flatMap(valoresDe); if(todos.length) total = Math.max(...todos); }
+  // Data: a primeira data válida (de preferência a da emissão)
+  let data = null;
+  const linhaEmissao = linhas.find(l => /emiss|data/i.test(semAcento(l)) && lerData(l));
+  if(linhaEmissao) data = lerData(linhaEmissao);
+  if(!data) for(const l of linhas){ const d = lerData(l); if(d && d.getFullYear() > 2000 && d <= new Date(Date.now() + 864e5)){ data = d; break; } }
+  // Estabelecimento: primeira linha "de nome" no topo (sem CNPJ, endereço ou números)
+  const ignorar = /cnpj|cpf|^ie\b|inscri|rua|av\.|avenida|cep|tel|fone|documento|auxiliar|nota fiscal|nfc|cupom|consumidor|eletr|sat|extrato|danfe|www|http|^\W*$/i;
+  let loja = '';
+  for(const l of linhas.slice(0, 10)){
+    const letras = (l.match(/[A-Za-zÀ-ú]/g) || []).length;
+    if(letras >= 4 && letras / l.length > 0.55 && !ignorar.test(semAcento(l))){ loja = l; break; }
+  }
+  loja = loja.replace(/\b(ltda|eireli|s\/?a|me|epp)\b\.?/gi, '').replace(/[^\wÀ-ú&' .-]/g, '').replace(/\s+/g, ' ').trim();
+  if(loja) loja = loja.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+  return { loja, total, data, categoria: adivinharCategoria(loja + ' ' + txt.slice(0, 400)), achou };
+}
+function mostrarNota(r, texto){
+  document.getElementById('nota-lendo').hidden = true;
+  document.getElementById('nota-form').hidden = false;
+  document.getElementById('n-desc').value = r.loja || 'Compra';
+  document.getElementById('n-valor').value = r.total ? r.total.toFixed(2) : '';
+  document.getElementById('n-data').value = ymd(r.data || new Date());
+  preencherCategorias(document.getElementById('n-cat'), r.categoria);
+  document.getElementById('n-texto').textContent = texto.trim() || '(nenhum texto reconhecido)';
+  const av = document.getElementById('nota-aviso');
+  const faltou = [!r.total && 'valor', !r.data && 'data', !r.loja && 'estabelecimento'].filter(Boolean);
+  av.className = 'nota-ok' + (faltou.length ? ' warn' : '');
+  av.textContent = faltou.length
+    ? 'Li a nota, mas não encontrei: ' + faltou.join(', ') + '. Confira e complete os campos.'
+    : 'Nota lida. Confira os dados antes de adicionar.';
+  setTimeout(() => document.getElementById(r.total ? 'n-desc' : 'n-valor').focus(), 50);
+}
+window.salvarNota = function(){
+  const desc = document.getElementById('n-desc').value.trim();
+  const valor = parseFloat(document.getElementById('n-valor').value) || 0;
+  const dt = lerData(document.getElementById('n-data').value) || new Date();
+  const tipo = document.getElementById('n-tipo').value, cat = document.getElementById('n-cat').value;
+  const status = document.getElementById('n-status').value;
+  if(!desc || valor <= 0) return alert('Preencha a descrição e o valor.');
+  const base = { id: uid(), desc, cat, valor, status, resp: '', who: currentUser, m: dt.getMonth(), y: dt.getFullYear(), origem: 'nota' };
+  if(tipo === 'fixas') DB.fixas.push(Object.assign(base, { venc: String(dt.getDate()).padStart(2, '0') }));
+  else DB.variaveis.push(Object.assign(base, { data: ymd(dt), dataPago: status === 'Pago' ? dt.toLocaleDateString('pt-BR') : null }));
+  closeModal('nota'); renderAll(); save();
+  const noMes = dt.getMonth() === cm && dt.getFullYear() === cy;
+  showToast(noMes ? 'Lançamento adicionado' : 'Adicionado em ' + MN[dt.getMonth()] + '/' + dt.getFullYear(), 'ok');
+};
+
+// ═══════════════════════════════════════════════════════════════════
+//  IMPORTAR PLANILHA DO EXCEL / CSV
+// ═══════════════════════════════════════════════════════════════════
+const XLSX_SRC = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const IMP = { wb: null, linhas: [], hdr: 0, map: {}, modo: 'linhas', meses: [] };
+const CAMPOS = [
+  ['desc', 'Descrição', /descri|hist[oó]rico|item|lan[cç]amento|nome|conta|estabelec|favorecido|detalhe|produto|servi[cç]o|despesa|receita|gasto/],
+  ['valor', 'Valor', /valor|montante|quantia|pre[cç]o|total|r\$|amount|d[eé]bito|cr[eé]dito|sa[ií]da|entrada/],
+  ['data', 'Data', /data|dia|date|emiss[aã]o|compet|pagamento/],
+  ['venc', 'Vencimento', /venc/],
+  ['cat', 'Categoria', /categ|grupo|classif|tipo de (gasto|despesa)|centro/],
+  ['tipo', 'Tipo (receita/despesa)', /^tipo$|natureza|movimen|entrada.?\/.?sa[ií]da|opera[cç]/],
+  ['status', 'Situação', /status|situa[cç]|pago\??$|quitad/]
+];
+const MESES_RE = [/^jan/, /^fev|^feb/, /^mar/, /^abr|^apr/, /^mai|^may/, /^jun/, /^jul/, /^ago|^aug/, /^set|^sep/, /^out|^oct/, /^nov/, /^dez|^dec/];
+window.openImportar = function(){ impVoltar(); openModal('importar'); };
+window.impVoltar = function(){ document.getElementById('imp-passo1').hidden = false; document.getElementById('imp-passo2').hidden = true; document.getElementById('imp-arq').textContent = 'Nenhum arquivo escolhido'; };
+window.lerPlanilha = async function(inp){
+  const f = inp.files && inp.files[0]; inp.value = '';
+  if(!f) return;
+  const arq = document.getElementById('imp-arq'); arq.textContent = 'Lendo “' + f.name + '”…';
+  try{
+    await carregarScript(XLSX_SRC);
+    const buf = await f.arrayBuffer();
+    IMP.wb = XLSX.read(buf, { type: 'array', cellDates: true });
+    const aba = document.getElementById('imp-aba');
+    aba.innerHTML = IMP.wb.SheetNames.map((n, i) => `<option value="${i}">${esc(n)}</option>`).join('');
+    // Escolhe a aba com mais conteúdo
+    let melhor = 0, max = -1;
+    IMP.wb.SheetNames.forEach((n, i) => { const r = XLSX.utils.sheet_to_json(IMP.wb.Sheets[n], { header: 1, blankrows: false }); if(r.length > max){ max = r.length; melhor = i; } });
+    aba.value = melhor;
+    document.getElementById('imp-mes').value = cy + '-' + String(cm + 1).padStart(2, '0');
+    document.getElementById('imp-passo1').hidden = true; document.getElementById('imp-passo2').hidden = false;
+    impMontar();
+  }catch(e){ console.error(e); arq.textContent = 'Não consegui abrir esse arquivo. Confira se é Excel, ODS ou CSV.'; }
+};
+// Lê a aba, acha o cabeçalho e as colunas
+window.impMontar = function(manterHdr){
+  const nome = IMP.wb.SheetNames[+document.getElementById('imp-aba').value];
+  IMP.linhas = XLSX.utils.sheet_to_json(IMP.wb.Sheets[nome], { header: 1, blankrows: false, defval: '', raw: true });
+  const hdrInp = document.getElementById('imp-hdr');
+  if(manterHdr) IMP.hdr = Math.max(0, (+hdrInp.value || 1) - 1);
+  else {
+    IMP.hdr = 0; let melhor = -1;
+    IMP.linhas.slice(0, 15).forEach((r, i) => {
+      const textos = r.filter(c => typeof c === 'string' && c.trim() && isNaN(lerValor(c)));
+      const pontos = textos.length + r.filter(c => CAMPOS.some(([, , re]) => re.test(semAcento(c)))).length * 2 + r.filter(c => MESES_RE.some(re => re.test(semAcento(c).trim()))).length;
+      if(pontos > melhor){ melhor = pontos; IMP.hdr = i; }
+    });
+    hdrInp.value = IMP.hdr + 1;
+  }
+  const cab = (IMP.linhas[IMP.hdr] || []).map(c => String(c instanceof Date ? ymd(c) : c).trim());
+  // Planilha com um mês por coluna?
+  IMP.meses = [];
+  cab.forEach((c, i) => { const k = MESES_RE.findIndex(re => re.test(semAcento(c))); if(k >= 0 && semAcento(c).length <= 12) IMP.meses.push({ col: i, m: k }); });
+  IMP.modo = IMP.meses.length >= 3 ? 'meses' : 'linhas';
+  // Sugere a coluna de cada campo pelo nome do cabeçalho
+  IMP.map = {}; const usadas = new Set();
+  CAMPOS.forEach(([k, , re]) => {
+    const i = cab.findIndex((c, j) => !usadas.has(j) && !IMP.meses.some(x => x.col === j) && re.test(semAcento(c)));
+    if(i >= 0){ IMP.map[k] = i; usadas.add(i); }
+  });
+  const corpo = IMP.linhas.slice(IMP.hdr + 1);
+  // Sem nome de coluna: descobre pelo conteúdo
+  if(IMP.map.valor == null && IMP.modo === 'linhas'){
+    const i = cab.findIndex((c, j) => !usadas.has(j) && corpo.slice(0, 20).filter(r => !isNaN(lerValor(r[j])) && !(r[j] instanceof Date)).length >= Math.min(3, corpo.length));
+    if(i >= 0){ IMP.map.valor = i; usadas.add(i); }
+  }
+  if(IMP.map.data == null && IMP.modo === 'linhas'){
+    const i = cab.findIndex((c, j) => !usadas.has(j) && corpo.slice(0, 20).filter(r => r[j] instanceof Date || (typeof r[j] === 'string' && lerData(r[j]))).length >= Math.min(3, corpo.length));
+    if(i >= 0){ IMP.map.data = i; usadas.add(i); }
+  }
+  if(IMP.map.desc == null){
+    const i = cab.findIndex((c, j) => !usadas.has(j) && corpo.slice(0, 20).filter(r => typeof r[j] === 'string' && r[j].trim() && isNaN(lerValor(r[j]))).length >= Math.min(3, corpo.length));
+    if(i >= 0){ IMP.map.desc = i; usadas.add(i); }
+  }
+  // Seletores de coluna
+  const opts = sel => '<option value="">— nenhuma —</option>' + cab.map((c, i) => `<option value="${i}"${sel === i ? ' selected' : ''}>${esc(c || 'Coluna ' + (i + 1))}</option>`).join('');
+  document.getElementById('imp-map').innerHTML = CAMPOS
+    .filter(([k]) => IMP.modo === 'linhas' || ['desc', 'cat', 'tipo', 'venc', 'status'].includes(k))
+    .map(([k, rot]) => `<div class="fr"><label>${rot}</label><select data-k="${k}" onchange="IMP.map['${k}']=this.value===''?null:+this.value;impPreview()">${opts(IMP.map[k])}</select></div>`).join('');
+  document.getElementById('imp-modo').textContent = IMP.modo === 'meses'
+    ? '· formato com um mês por coluna (' + IMP.meses.map(x => MN[x.m]).join(', ') + ')'
+    : '· um lançamento por linha';
+  document.getElementById('imp-mes').closest('.fr').querySelector('label').textContent = IMP.modo === 'meses' ? 'Ano dos meses' : 'Mês/ano sem data';
+  impPreview();
+};
+// Monta a lista de lançamentos a partir do mapeamento
+function impItens(){
+  const col = k => IMP.map[k] == null ? null : IMP.map[k];
+  const corpo = IMP.linhas.slice(IMP.hdr + 1);
+  const destFixo = document.getElementById('imp-dest').value;
+  const [aPad, mPad] = (document.getElementById('imp-mes').value || (cy + '-' + (cm + 1))).split('-').map(Number);
+  const temNegativo = IMP.modo === 'linhas' && col('valor') != null && corpo.some(r => lerValor(r[col('valor')]) < 0);
+  const tipoDe = (r, v) => {
+    if(destFixo !== 'auto') return destFixo;
+    const t = col('tipo') != null ? semAcento(r[col('tipo')]) : '';
+    if(/receit|entrad|credit|ganho|salari|renda|recebi/.test(t)) return 'ganhos';
+    if(/fix/.test(t)) return 'fixas';
+    if(/variav|saida|debit|despes|gasto|pagament/.test(t)) return 'variaveis';
+    const d = semAcento(col('desc') != null ? r[col('desc')] : '');
+    if(/salari|receita|renda|pro.?labore|recebiment|freela/.test(d)) return 'ganhos';
+    if(IMP.modo === 'meses') return 'fixas';
+    if(temNegativo) return v < 0 ? 'variaveis' : 'ganhos';
+    return 'variaveis';
+  };
+  const statusDe = (r, dest, dt) => {
+    const s = col('status') != null ? semAcento(r[col('status')]) : '';
+    if(dest === 'ganhos') return /a receber|pendent|nao/.test(s) ? 'A receber' : 'Recebido';
+    if(/atras|vencid/.test(s)) return 'Em atraso';
+    if(/pago|quitad|ok|sim|conclu|^x$/.test(s)) return 'Pago';
+    if(/a pagar|pendent|aberto|nao/.test(s)) return 'A pagar';
+    return dt && dt <= new Date() ? 'Pago' : 'A pagar';
+  };
+  const itens = [];
+  corpo.forEach(r => {
+    const desc = String(col('desc') != null ? r[col('desc')] : '').trim();
+    if(!desc || /^(total|subtotal|saldo|soma)\b/i.test(semAcento(desc))) return;
+    const catTxt = col('cat') != null ? String(r[col('cat')] || '') : '';
+    const cat = CAT_OPTS.some(c => c.v === semAcento(catTxt)) ? semAcento(catTxt) : adivinharCategoria(catTxt + ' ' + desc);
+    const vencCel = col('venc') != null ? r[col('venc')] : '';
+    const vencD = lerData(vencCel), vencN = vencD ? vencD.getDate() : (+vencCel >= 1 && +vencCel <= 31 ? +vencCel : null);
+    if(IMP.modo === 'meses'){
+      IMP.meses.forEach(({ col: c, m }) => {
+        const v = lerValor(r[c]); if(!(Math.abs(v) > 0)) return;
+        const dest = tipoDe(r, v), dt = new Date(aPad, m, vencN || 1, 12);
+        itens.push({ dest, desc, valor: Math.abs(v), cat, m, y: aPad, data: ymd(dt), venc: vencN ? String(vencN).padStart(2, '0') : '', status: statusDe(r, dest, dt) });
+      });
+    } else {
+      const v = lerValor(col('valor') != null ? r[col('valor')] : NaN); if(!(Math.abs(v) > 0)) return;
+      const dt = lerData(col('data') != null ? r[col('data')] : null) || vencD || new Date(aPad, mPad - 1, 1, 12);
+      const dest = tipoDe(r, v);
+      itens.push({ dest, desc, valor: Math.abs(v), cat, m: dt.getMonth(), y: dt.getFullYear(), data: ymd(dt), venc: vencN ? String(vencN).padStart(2, '0') : String(dt.getDate()).padStart(2, '0'), status: statusDe(r, dest, dt) });
+    }
+  });
+  return itens;
+}
+const NOME_DEST = { ganhos: 'Receita', fixas: 'Despesa fixa', variaveis: 'Gasto variável' };
+window.impPreview = function(){
+  const itens = impItens();
+  const tab = document.getElementById('imp-tab');
+  tab.innerHTML = '<thead><tr><th>Lançar em</th><th>Descrição</th><th>Categoria</th><th>Mês</th><th style="text-align:right">Valor</th></tr></thead><tbody>' +
+    itens.slice(0, 10).map(i => `<tr><td><span class="imp-tag ${i.dest}">${NOME_DEST[i.dest]}</span></td><td>${esc(i.desc)}</td><td>${CAT_MAP[i.cat] || '—'}</td><td>${MN[i.m]}/${String(i.y).slice(2)}</td><td style="text-align:right">${fmt(i.valor)}</td></tr>`).join('') +
+    (itens.length > 10 ? `<tr><td colspan="5" class="nx-help">… e mais ${itens.length - 10} lançamento(s)</td></tr>` : '') +
+    (itens.length ? '' : '<tr><td colspan="5" class="nx-help">Nenhum lançamento reconhecido. Ajuste a linha do cabeçalho ou as colunas acima.</td></tr>') + '</tbody>';
+  const cont = { ganhos: 0, fixas: 0, variaveis: 0 }; itens.forEach(i => cont[i.dest]++);
+  document.getElementById('imp-resumo').textContent = '· ' + itens.length + ' lançamento(s): ' + Object.entries(cont).filter(([, n]) => n).map(([k, n]) => n + ' ' + (n > 1 ? {ganhos:'receitas',fixas:'despesas fixas',variaveis:'gastos variáveis'}[k] : NOME_DEST[k].toLowerCase())).join(', ');
+  const b = document.getElementById('imp-btn'); b.disabled = !itens.length; b.textContent = itens.length ? 'Importar ' + itens.length + ' lançamento(s)' : 'Importar';
+};
+window.impImportar = function(){
+  const itens = impItens(); if(!itens.length) return;
+  let novos = 0, repetidos = 0;
+  const igual = (lista, i) => DB[lista].some(x => x.m === i.m && x.y === i.y && Math.abs((+x.valor || 0) - i.valor) < 0.005 && semAcento(x.desc) === semAcento(i.desc));
+  itens.forEach(i => {
+    if(igual(i.dest, i)){ repetidos++; return; }
+    const base = { id: uid(), desc: i.desc, valor: i.valor, status: i.status, who: currentUser, m: i.m, y: i.y, origem: 'importacao' };
+    if(i.dest === 'ganhos') DB.ganhos.push(Object.assign(base, { pessoa: i.desc }));
+    else if(i.dest === 'fixas') DB.fixas.push(Object.assign(base, { cat: i.cat, venc: i.venc, resp: '' }));
+    else DB.variaveis.push(Object.assign(base, { cat: i.cat, data: i.data, resp: '' }));
+    novos++;
+  });
+  closeModal('importar'); renderAll(); save();
+  showToast(novos + ' lançamento(s) importado(s)' + (repetidos ? ' · ' + repetidos + ' já existiam e foram ignorados' : ''), 'ok');
+};
+
+// Atalhos no "Novo lançamento" e nos cabeçalhos das tabelas
+(function(){
+  const _novo = window.openNovo;
+  window.openNovo = function(){
+    _novo.apply(this, arguments);
+    const g = document.getElementById('novo-grid'); if(!g) return;
+    const it = (ico, cor, t, fn) => `<button class="sheet-tile" onclick="closeModal('novo');setTimeout(()=>{${fn}},120)"><span class="sheet-tile-ico" style="background:${cor}22;color:${cor}">${ico}</span><b>${t}</b></button>`;
+    const cam = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>';
+    const xls = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 12 4 5M13 12l-4 5"/></svg>';
+    g.insertAdjacentHTML('beforeend', it(cam, '#0ea5e9', 'Ler nota (foto)', 'openNota()') + it(xls, '#16a34a', 'Importar planilha', 'openImportar()'));
+  };
+  const botoes = `<div class="tbl-acoes"><button class="nx-btn sec sm" onclick="openNota()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Ler nota</button><button class="nx-btn sec sm" onclick="openImportar()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Importar</button></div>`;
+  ['ganhos', 'fixas', 'variaveis'].forEach(p => {
+    const add = document.querySelector('#panel-' + p + ' > .table-header > .btn-add');
+    if(add && !add.parentElement.querySelector('.tbl-acoes')){ const w = document.createElement('div'); w.className = 'tbl-hdr-r'; add.replaceWith(w); w.insertAdjacentHTML('beforeend', botoes); w.appendChild(add); }
+  });
+})();
+setTimeout(() => { try{ updateProfile(); }catch(e){} }, 0);
 </script>
 
 </body>
