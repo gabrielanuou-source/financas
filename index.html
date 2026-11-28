@@ -2720,9 +2720,94 @@ try { db.settings({ experimentalForceLongPolling: true, merge: true }); } catch(
 // Não muda a tela de PIN nem o fluxo existente — apenas garante que o
 // Firestore veja request.auth != null, exigido pelas regras de segurança.
 // startFirebase() aguarda essa Promise antes de ler/gravar o workspace.
-const _authReady = firebase.auth().signInAnonymously().catch(function(e){
-  console.error('Erro no login anônimo:', e);
+const _authReady = new Promise(function(res){
+  const off = firebase.auth().onAuthStateChanged(function(u){
+    off();
+    if(u) return res(u);
+    firebase.auth().signInAnonymously().then(function(c){ res(c.user); }).catch(function(e){ console.error('Erro no login anônimo:', e); res(null); });
+  });
 });
+
+// ── LOGIN SEGURO (Firebase Authentication) ───────────────────────────────
+// Cada nome de usuário vira uma conta do Firebase Authentication. A senha não
+// fica mais guardada no documento; o banco só libera o espaço para os membros.
+const AUTH_DOM = 'planeje-se.app';
+const _normNome = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+const loginKey = nome => _normNome(nome).replace(/\//g, '-') || 'sem-nome';
+const senhaAuth = senha => 'pj#' + senha + '#2026';   // garante o mínimo de 6 caracteres do Firebase
+async function emailDe(nome){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(_normNome(nome)));
+  return 'u' + Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('').slice(0, 32) + '@' + AUTH_DOM;
+}
+const usuarioReal = () => { const u = firebase.auth().currentUser; return u && !u.isAnonymous ? u : null; };
+async function lerLogin(nome){ try{ const s = await firebase.firestore().collection('logins').doc(loginKey(nome)).get(); return s.exists ? s.data() : null; }catch(e){ return null; } }
+async function gravarLogin(nome, slug, email){ const u = usuarioReal(); if(!u) return; try{ await firebase.firestore().collection('logins').doc(loginKey(nome)).set({ uid: u.uid, email, slug, updatedAt: new Date().toISOString() }); }catch(e){ console.warn('logins', e); } }
+const ERRO_SEM_CONTA = ['auth/user-not-found', 'auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password'];
+// Procura o espaço pelo nome no banco. Se o banco recusar a leitura, o espaço
+// existe e está protegido (então a senha digitada não confere).
+async function procurarEspaco(nome){
+  try{ return await findPlanilha(nome); }
+  catch(e){ if(e && e.code === 'permission-denied') return { protegido: true }; throw e; }
+}
+// Entrar: devolve { slug } ou lança 'senha' | 'naoexiste'
+async function loginSeguro(nome, senha){
+  await _authReady;
+  const info = await lerLogin(nome);
+  const emails = [...new Set([info && info.email, await emailDe(nome)].filter(Boolean))];
+  for(const email of emails){
+    try{
+      const cred = await firebase.auth().signInWithEmailAndPassword(email, senhaAuth(senha));
+      let slug = info && info.email === email ? info.slug : null;
+      if(!slug){ const f = await procurarEspaco(nome); slug = f && f.slug ? f.slug : toSlug(nome); await gravarLogin(nome, slug, email); }
+      return { slug, uid: cred.user.uid };
+    }catch(e){
+      if(ERRO_SEM_CONTA.includes(e.code)) continue;
+      if(e.code === 'auth/too-many-requests') throw 'muitas';
+      if(e.code !== 'auth/operation-not-allowed') console.warn('login', e.code);
+      break;
+    }
+  }
+  // Conta ainda no formato antigo: confere a senha antiga e migra para o login seguro
+  if(!firebase.auth().currentUser){ try{ await firebase.auth().signInAnonymously(); }catch(e){} }
+  const f = await procurarEspaco(nome);
+  if(!f) throw 'naoexiste';
+  if(f.protegido || (Array.isArray(f.data.members) && f.data.members.length)) throw 'senha';
+  if(!senhaConfere(f.data.pinHash, senha)) throw 'senha';
+  const email = await emailDe(nome);
+  let uid = null;
+  try{ uid = (await firebase.auth().createUserWithEmailAndPassword(email, senhaAuth(senha))).user.uid; }
+  catch(e){
+    if(e.code === 'auth/email-already-in-use'){ try{ uid = (await firebase.auth().signInWithEmailAndPassword(email, senhaAuth(senha))).user.uid; }catch(e2){} }
+    else console.warn('migração indisponível:', e.code);
+  }
+  if(uid){
+    try{
+      await doc(db, 'financas', f.slug).update({ members: [uid], claimProof: f.data.pinHash || null, pinHash: null, updatedAt: new Date().toISOString() });
+      await gravarLogin(nome, f.slug, email);
+      window._docMembers = [uid];
+    }catch(e){ console.warn('não consegui proteger o espaço agora', e); }
+  } else {
+    try{ localStorage.setItem('pj_auth_off', String(Date.now())); }catch(e){}
+  }
+  return { slug: f.slug, uid };
+}
+// Criar conta: devolve { slug } ou lança 'emuso'
+async function criarContaSegura(nome, senha){
+  await _authReady;
+  if(await lerLogin(nome)) throw 'emuso';
+  if(await procurarEspaco(nome)) throw 'emuso';
+  const email = await emailDe(nome);
+  try{
+    const u = (await firebase.auth().createUserWithEmailAndPassword(email, senhaAuth(senha))).user;
+    window._docMembers = [u.uid];
+    await gravarLogin(nome, toSlug(nome), email);
+    return { slug: toSlug(nome), seguro: true };
+  }catch(e){
+    if(e.code === 'auth/email-already-in-use') throw 'emuso';
+    console.warn('criação segura indisponível:', e.code);
+    return { slug: toSlug(nome), seguro: false };
+  }
+}
 
 // ── CONSTANTS ────────────────────────────────────────────────────────────────
 const MN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
@@ -2889,25 +2974,26 @@ window.confirmSetupDirect = async function() {
   if(!nome){ errEl.textContent='⚠️ Digite o nome de usuário.'; return; }
   if(!senha){ errEl.textContent='⚠️ A senha é obrigatória.'; return; }
   errEl.textContent='⏳ Verificando…';
-  let f;
-  try { f = await findPlanilha(nome); }
-  catch(e){ console.error(e); errEl.textContent='⚠️ Sem conexão com o banco. Tente novamente.'; return; }
-  const h = hashSenha(senha);
-  if(_loginMode === 'entrar'){
-    if(!f){ errEl.innerHTML = '⚠️ Usuário não encontrado. Confira o nome ou toque em <b>Criar conta</b>.'; return; }
-    if(!senhaConfere(f.data.pinHash, senha)){ errEl.textContent = '⚠️ Senha incorreta.'; senhaEl.value=''; senhaEl.focus(); return; }
-    // Senha antiga (sem codificação) ou planilha sem senha: grava no formato atual
-    if(f.data.pinHash !== h){ try{ await doc(db,'financas',f.slug).update({pinHash:h, updatedAt:new Date().toISOString()}); }catch(e){} }
-    window._pinHash = h;
-    errEl.textContent='';
-    enterPlanilha(f.slug);
-  } else {
-    if(f){ document.getElementById('setup-hint').textContent=''; errEl.innerHTML = `⚠️ O nome de usuário <strong>${esc(f.nome)}</strong> já está em uso. Escolha outro ou toque em <b>Entrar</b>.`; return; }
-    if(senha.length < 4){ errEl.textContent='⚠️ A senha precisa ter pelo menos 4 caracteres.'; return; }
-    window._pinHash = h;
-    window._newPlanilha = { nome, pinHash: h };
-    errEl.textContent='';
-    enterPlanilha(toSlug(nome));
+  try{
+    if(_loginMode === 'entrar'){
+      const r = await loginSeguro(nome, senha);
+      window._pinHash = null;
+      errEl.textContent='';
+      enterPlanilha(r.slug);
+    } else {
+      if(senha.length < 4){ errEl.textContent='⚠️ A senha precisa ter pelo menos 4 caracteres.'; return; }
+      const r = await criarContaSegura(nome, senha);
+      window._pinHash = r.seguro ? null : hashSenha(senha);
+      window._newPlanilha = { nome, pinHash: window._pinHash };
+      errEl.textContent='';
+      enterPlanilha(r.slug);
+    }
+  }catch(e){
+    if(e === 'naoexiste') errEl.innerHTML = '⚠️ Usuário não encontrado. Confira o nome ou toque em <b>Criar conta</b>.';
+    else if(e === 'senha'){ errEl.textContent = '⚠️ Senha incorreta.'; senhaEl.value=''; senhaEl.focus(); }
+    else if(e === 'emuso'){ document.getElementById('setup-hint').textContent=''; errEl.innerHTML = '⚠️ Esse nome de usuário já está em uso. Escolha outro ou toque em <b>Entrar</b>.'; }
+    else if(e === 'muitas') errEl.textContent = '⚠️ Muitas tentativas. Aguarde alguns minutos e tente de novo.';
+    else { console.error(e); errEl.textContent = '⚠️ Sem conexão com o banco. Tente novamente.'; }
   }
 };
 function enterPlanilha(slug){
@@ -2998,23 +3084,21 @@ function applyPrefs(prefs) {
   if (typeof updateAutoTab === 'function') updateAutoTab();
 }
 
+function docPayload(){
+  const membros = Array.isArray(window._docMembers) && window._docMembers.length ? window._docMembers : null;
+  const o = { planTitle, users, DB, prefs: getPrefs(), pinHash: membros ? null : (window._pinHash || null),
+    invites: window._invites || [], invitesMap: window._invitesMap || {}, acessos: window._docAcessos || [], foto: window._docFoto || null,
+    updatedAt: new Date().toISOString() };
+  if(membros) o.members = membros;
+  return o;
+}
 function saveToFirebase() {
   if (saveTimeout) clearTimeout(saveTimeout);
   saveTimeout = setTimeout(async () => {
     if(!DOC_REF)return;
     setSyncStatus('syncing', 'Salvando…');
     try {
-      await setDoc(DOC_REF, {
-        planTitle,
-        users,
-        DB,
-        prefs: getPrefs(),
-        pinHash: window._pinHash || null,
-        invites: window._invites || [],
-        acessos: window._docAcessos || [],
-        foto: window._docFoto || null,
-        updatedAt: new Date().toISOString()
-      });
+      await setDoc(DOC_REF, docPayload());
       setSyncStatus('online', 'Sincronizado ✓');
     } catch(e) {
       console.error('Save error:', e);
@@ -3065,6 +3149,16 @@ async function startFirebase(workspaceName) {
     }
     if (snap.exists) {
       const snapData = snap.data();
+      const semProtecao = !Array.isArray(snapData.members) || !snapData.members.length;
+      let authOff = 0; try{ authOff = +localStorage.getItem('pj_auth_off') || 0; }catch(e){}
+      const ehMeu = !localStorage.getItem('financas_minha') || localStorage.getItem('financas_minha') === slug;
+      if (semProtecao && !usuarioReal() && ehMeu && Date.now() - authOff > 864e5) {
+        DOC_REF = null;
+        showLoginScreen(snapData.planTitle || workspaceName);
+        const h = document.getElementById('setup-hint');
+        if(h){ h.textContent = '🔒 Atualizamos a segurança do Planeje-se. Confirme sua senha uma vez para continuar.'; h.style.color = '#86efac'; }
+        return;
+      }
       // Load PIN hash into memory (used for settings only — not shown as lock screen)
       // Password was already validated in confirmSetup, so skip lock screen entirely
       if (snapData.pinHash) {
@@ -3083,7 +3177,8 @@ async function startFirebase(workspaceName) {
       document.getElementById('logo-name').textContent = planTitle;
       window._pinHash = np ? np.pinHash : (window._pinHash || null);
       window._newPlanilha = null;
-      await setDoc(DOC_REF, { planTitle, users, DB, prefs: getPrefs(), pinHash: window._pinHash, updatedAt: new Date().toISOString() });
+      if(!window._docMembers && usuarioReal()) window._docMembers = [usuarioReal().uid];
+      await setDoc(DOC_REF, docPayload());
     }
     subscribeFirebase();
     const overlay = document.getElementById('loading-overlay');
@@ -3092,6 +3187,13 @@ async function startFirebase(workspaceName) {
     renderUserPills();
     renderAll();
   } catch(e) {
+    if (e && e.code === 'permission-denied') {
+      DOC_REF = null;
+      const ov = document.getElementById('loading-overlay'); if(ov){ ov.style.display=''; ov.classList.remove('hidden'); }
+      showLoginScreen(workspaceName);
+      const h = document.getElementById('setup-hint'); if(h){ h.textContent = '🔒 Entre com seu usuário e senha para acessar este espaço.'; h.style.color = '#86efac'; }
+      return;
+    }
     console.error('Firebase init error:', e);
     const msg = e && e.code === 'permission-denied'
       ? 'Sem permissão no banco (verifique as regras do Firestore)'
@@ -3129,6 +3231,18 @@ async function initFirebase() {
     const slug = toSlug(decodeURIComponent(wsParam));
     const ref = doc(db, 'financas', slug);
     try {
+      await _authReady;
+      const eu = firebase.auth().currentUser;
+      if(eu){
+        try{
+          await ref.update({ members: firebase.firestore.FieldValue.arrayUnion(eu.uid), joinToken: token });
+          localStorage.setItem('financas_invite_token', token);
+          setWorkspaceName(decodeURIComponent(wsParam));
+          history.replaceState({}, '', location.pathname);
+          startFirebase(decodeURIComponent(wsParam));
+          return;
+        }catch(e){ if(e && e.code !== 'permission-denied') console.warn('convite', e); }
+      }
       const snap = await ref.get();
       if(snap.exists) {
         const data = snap.data();
@@ -3186,6 +3300,8 @@ function loadFromSnapshot(data) {
   window._pinHash = data.pinHash || null;
   // Load invites
   window._invites = data.invites || [];
+  window._invitesMap = data.invitesMap || {};
+  window._docMembers = Array.isArray(data.members) ? data.members : null;
   window._docAcessos = Array.isArray(data.acessos) ? data.acessos : [];
   window._docFoto = data.foto || null;
   if(typeof onPlanilhaLoaded === 'function') onPlanilhaLoaded(data);
@@ -5416,15 +5532,18 @@ async function renamePlanilha(novo){
   }
   if(!DOC_REF){ alert('Sem conexão com o banco. Tente novamente.'); return false; }
   try{
-    const existe = await getDoc(doc(db, 'financas', newSlug));
-    if(existe.exists){ alert(`O nome de usuário "${novo}" já está em uso. Escolha outro.`); return false; }
+    let existe;
+    try{ existe = await getDoc(doc(db, 'financas', newSlug)); }catch(e){ existe = { exists: e && e.code === 'permission-denied' }; }
+    if(existe.exists || await lerLogin(novo)){ alert(`O nome de usuário "${novo}" já está em uso. Escolha outro.`); return false; }
     if(!confirm(`Mudar o nome de usuário para "${novo}"?\n\nA partir de agora o acesso será pelo nome "${novo}" com a mesma senha.`)) return false;
     window._renaming = true;
     setSyncStatus('syncing', 'Renomeando…');
     const newRef = doc(db, 'financas', newSlug);
     const oldData = (await getDoc(DOC_REF)).data() || {};
-    await setDoc(newRef, { ...oldData, planTitle: novo, users, DB, prefs: getPrefs(), pinHash: window._pinHash || null, renamedFrom: oldSlug, updatedAt: new Date().toISOString() });
-    await setDoc(DOC_REF, { movedTo: newSlug, planTitle: novo, pinHash: window._pinHash || null, updatedAt: new Date().toISOString() });
+    const membros = window._docMembers && window._docMembers.length ? { members: window._docMembers } : {};
+    await setDoc(newRef, { ...oldData, ...docPayload(), planTitle: novo, renamedFrom: oldSlug, ...membros });
+    await setDoc(DOC_REF, { movedTo: newSlug, planTitle: novo, pinHash: membros.members ? null : (window._pinHash || null), updatedAt: new Date().toISOString(), ...membros });
+    if(usuarioReal()){ const antigo = await lerLogin(planTitle); await gravarLogin(novo, newSlug, (antigo && antigo.email) || usuarioReal().email); }
     planTitle = novo; currentWorkspace = newSlug; DOC_REF = newRef;
     setWorkspaceName(newSlug);
     document.getElementById('logo-name').textContent = novo;
@@ -5461,7 +5580,19 @@ window._saveSettingsTitleOld = async function() {
 window.savePin = async function() {
   const val=document.getElementById('settings-pin').value.trim();
   if(val.length < 4){ document.getElementById('pin-status').textContent='⚠️ A senha precisa ter pelo menos 4 caracteres.'; return; }
-  window._pinHash = hashSenha(val);
+  const u = usuarioReal();
+  if(u){
+    try{ await u.updatePassword(senhaAuth(val)); }
+    catch(e){
+      if(e.code === 'auth/requires-recent-login'){
+        const atual = prompt('Por segurança, digite sua senha atual:');
+        if(!atual) return;
+        try{ await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, senhaAuth(atual))); await u.updatePassword(senhaAuth(val)); }
+        catch(e2){ document.getElementById('pin-status').textContent='⚠️ Senha atual incorreta.'; return; }
+      } else { document.getElementById('pin-status').textContent='⚠️ Não consegui alterar a senha agora.'; return; }
+    }
+    window._pinHash = null;
+  } else window._pinHash = hashSenha(val);
   await saveToFirebaseNow();
   document.getElementById('settings-pin').value='';
   document.getElementById('pin-status').textContent='🔒 Senha alterada! Vale em qualquer aparelho.';
@@ -5469,7 +5600,7 @@ window.savePin = async function() {
 
 async function saveToFirebaseNow() {
   if(!DOC_REF) return;
-  await setDoc(DOC_REF, { planTitle, users, DB, prefs: getPrefs(), pinHash: window._pinHash || null, updatedAt: new Date().toISOString() });
+  await setDoc(DOC_REF, docPayload());
 }
 
 // ── LOCK SCREEN ───────────────────────────────────────────────────────────────
@@ -5509,7 +5640,7 @@ window.checkPin=function(){
   }
 };
 document.addEventListener('keydown',e=>{ const ls=document.getElementById('lock-screen'); if(e.key==='Enter'&&ls&&!ls.classList.contains('hidden'))checkPin(); });
-window.logoutWorkspace=function(){ if(!confirm('Deseja sair?'))return; localStorage.removeItem('financas_workspace'); location.reload(); };
+window.logoutWorkspace=async function(){ if(!confirm('Deseja sair da conta?'))return; ['financas_workspace','financas_minha','financas_minha_nome','financas_acessos','financas_foto','financas_entrou_por_convite'].forEach(k=>localStorage.removeItem(k)); try{ await firebase.auth().signOut(); }catch(e){} location.reload(); };
 
 // Hook into startFirebase to show lock after connection
 const _origRenderAll = renderAll;
@@ -5618,7 +5749,7 @@ window.showSummary=function(type){
         <button class="nx-btn sec" onclick="enviarWhats()">WhatsApp</button>
         <button class="nx-btn sec" id="pp-share" onclick="compartilharNativo()" hidden>Enviar…</button>
       </div>
-      <small class="nx-help">Cada link vale para uma pessoa. Para convidar outra, gere um novo.</small>
+      <small class="nx-help">O link vale por 7 dias. Quem abrir passa a ter acesso a este espaço.</small>
     </div>
 
     </div>
@@ -6558,7 +6689,7 @@ window.trocarPlanilha = async function(slug){
   // Termina de salvar a planilha atual antes de trocar
   if(typeof saveTimeout !== 'undefined' && saveTimeout && DOC_REF){
     clearTimeout(saveTimeout);
-    try{ await setDoc(DOC_REF, { planTitle, users, DB, prefs: getPrefs(), pinHash: window._pinHash || null, invites: window._invites || [], acessos: window._docAcessos || [], foto: window._docFoto || null, updatedAt: new Date().toISOString() }); }catch(e){}
+    try{ await setDoc(DOC_REF, docPayload()); }catch(e){}
   }
   window._unsubscribe && window._unsubscribe();
   ['ganhos','fixas','variaveis','economias','veiculos','autoGastos','responsaveis'].forEach(k => { DB[k] = []; });
@@ -6602,6 +6733,10 @@ window.gerarLinkConvite = function(){
   const token = (crypto.getRandomValues ? Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('') : uid() + uid());
   window._invites = (window._invites || []).filter(i => !i.used || (Date.now() - new Date(i.createdAt || 0)) < 90 * 864e5);
   window._invites.push({ token, role: 'editor', createdAt: new Date().toISOString(), used: false, por: meuNome() });
+  const agora = Date.now(), mapa = window._invitesMap || {};
+  Object.keys(mapa).forEach(k => { const ex = mapa[k] && mapa[k].exp; const t = ex && (ex.toMillis ? ex.toMillis() : +new Date(ex)); if(!t || t < agora) delete mapa[k]; });
+  mapa[token] = { exp: firebase.firestore.Timestamp.fromMillis(agora + 7 * 864e5), por: meuNome() };
+  window._invitesMap = mapa;
   save();
   _ultimoLink = location.origin + location.pathname + '?ws=' + encodeURIComponent(currentWorkspace) + '&token=' + token + '&role=editor';
   document.getElementById('pp-link-input').value = _ultimoLink;
