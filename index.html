@@ -2249,7 +2249,7 @@ html:not(.light) .pag-tag.pag-pix{background:rgba(20,184,166,.15);color:#5eead4;
   <div class="tab" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'fixas')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Despesas Fixas</span></div>
   <div class="tab" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'variaveis')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/></svg><span>Variáveis</span></div>
   <div class="tab" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'economias')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Investimentos</span></div>
-  <div class="tab" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'cartoes')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Cartões</span></div>
+  <div class="tab" id="tab-cartoes" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'cartoes')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Cartões</span></div>
   <div class="tab" id="tab-automovel" style="display:none" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'automovel')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/><path d="M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/></svg><span>Automóvel</span></div>
   <div class="tab" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'anual')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Visão Anual</span></div>
   <div class="tab" role="tab" tabindex="0" aria-selected="false" onclick="switchTab(this,'panorama')"><svg class="tab-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span>Panorama</span></div>
@@ -3245,6 +3245,7 @@ function getPrefs() {
     iconNeg: window.SELECTED_NEG || 'svg_neg',
     heroSet: window.HERO_SELECTED || null,
     autoEnabled: !!window.AUTO_ENABLED,
+    cartoesEnabled: window.CC_ENABLED !== false,
     capi: !!window.CAPI_ON,
     moodChar: window.MOOD_CHAR || 'capi',
   };
@@ -3271,7 +3272,9 @@ function applyPrefs(prefs) {
   if (prefs.moodChar) { window.MOOD_CHAR = prefs.moodChar; try{localStorage.setItem('financas_mood_char', prefs.moodChar);}catch(e){} }
   if (typeof prefs.capi === 'boolean') { window.CAPI_ON = prefs.capi; try{localStorage.setItem('financas_capi', prefs.capi?'1':'0');}catch(e){} }
   if (typeof prefs.autoEnabled === 'boolean') { window.AUTO_ENABLED = prefs.autoEnabled; localStorage.setItem('financas_auto', prefs.autoEnabled ? '1' : '0'); }
+  if (typeof prefs.cartoesEnabled === 'boolean') { window.CC_ENABLED = prefs.cartoesEnabled; try{ localStorage.setItem('financas_cartoes', prefs.cartoesEnabled ? '1' : '0'); }catch(e){} }
   if (typeof updateAutoTab === 'function') updateAutoTab();
+  if (typeof updateCartoesTab === 'function') updateCartoesTab();
 }
 
 function docPayload(){
@@ -3890,7 +3893,7 @@ window.openMais = function(){
   document.getElementById('mais-list').innerHTML = `<div class="mais-lista">` +
     it(I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'), 'Visão Anual', 'Resumo do ano', "navTo('anual')") +
     it(I('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'), 'Panorama', 'Despesas mês a mês', "navTo('panorama')") +
-    it(I('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'), 'Cartões de crédito', 'Limite e faturas', "navTo('cartoes')") +
+    (window.CC_ENABLED !== false ? it(I('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'), 'Cartões de crédito', 'Limite e faturas', "navTo('cartoes')") : '') +
     (window.AUTO_ENABLED ? it(I('<path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0"/><path d="M3 17v-4l2-5h14l2 5v4"/><path d="M3 13h18"/>'), 'Automóvel', 'Gastos do veículo', "navTo('automovel')") : '') +
     `</div>`;
   openModal('mais');
@@ -5981,6 +5984,10 @@ window.showSummary=function(type){
         <div class="settings-row-body"><div class="settings-row-title">Aba Automóvel</div><div class="settings-row-sub">Controle de gastos com veículos</div></div>
         <span class="sw" title="Ativar/desativar aba Automóvel"><input type="checkbox" id="set-auto" onchange="setAutoEnabled(this.checked)"><span></span></span>
       </label>
+      <label class="settings-row clickable">
+        <div class="settings-row-body"><div class="settings-row-title">Aba Cartões de crédito</div><div class="settings-row-sub">Limite, faturas e compras no cartão</div></div>
+        <span class="sw" title="Ativar/desativar aba Cartões"><input type="checkbox" id="set-cartoes" onchange="setCartoesEnabled(this.checked)"><span></span></span>
+      </label>
     </div></div></details>
       <details class="acc" data-acc="dados"><summary>Dados<svg class="acc-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary><div class="acc-body"><div class="set-group">
       <div class="settings-row clickable" onclick="closeModal('settings');openExportar()" role="button" tabindex="0">
@@ -7905,6 +7912,27 @@ window.excluirCartao = function(){
   window.renderAll = function(){ const r = _ra.apply(this, arguments); try{ renderCartoes(); etiquetasPagamento(); }catch(e){ console.warn(e); } return r; };
 })();
 
+</script>
+<script>
+// ── Ativar/desativar a aba Cartões ──
+window.CC_ENABLED = (function(){ try{ return localStorage.getItem('financas_cartoes') !== '0'; }catch(e){ return true; } })();
+function updateCartoesTab(){
+  const on = window.CC_ENABLED !== false;
+  const tab = document.getElementById('tab-cartoes');
+  if(tab){ tab.style.display = on ? '' : 'none';
+    if(!on && tab.classList.contains('active')){ const g = document.querySelector(".tab[onclick*=\"'gerais'\"]"); if(g) switchTab(g, 'gerais'); } }
+  // a opção "Cartão de crédito" só aparece com a aba ativada (lançamentos antigos continuam salvos)
+  document.querySelectorAll('select[id$="-pag"] option[value="credito"]').forEach(o => { o.hidden = !on; o.disabled = !on; });
+  const sw = document.getElementById('set-cartoes'); if(sw) sw.checked = on;
+}
+window.setCartoesEnabled = function(on){
+  window.CC_ENABLED = !!on;
+  try{ localStorage.setItem('financas_cartoes', on ? '1' : '0'); }catch(e){}
+  updateCartoesTab(); renderAll(); save();
+  showToast(on ? 'Aba Cartões ativada' : 'Aba Cartões desativada', 'ok');
+};
+updateCartoesTab();
+(function(){ const _oc = window.openConta; if(_oc) window.openConta = function(){ const r = _oc.apply(this, arguments); updateCartoesTab(); return r; }; })();
 </script>
 </body>
 </html>
