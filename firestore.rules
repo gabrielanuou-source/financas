@@ -1,0 +1,61 @@
+rules_version = '2';
+// Regras de segurança do Planeje-se
+// - Cada espaço (coleção "financas") só pode ser lido e alterado pelos seus membros.
+// - Espaços antigos (sem lista de membros) continuam funcionando até o dono entrar
+//   com a senha uma vez; nesse momento o app grava os membros e o espaço fica protegido.
+// - Convite: quem tem um link válido (não vencido) pode se adicionar como membro.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() { return request.auth != null; }
+    function contaReal() { return logado() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function temMembros(d) { return 'members' in d && d.members is list && d.members.size() > 0; }
+    function ehMembro() { return logado() && temMembros(resource.data) && request.auth.uid in resource.data.members; }
+    function antigo() { return logado() && !temMembros(resource.data); }
+
+    // Dono de espaço antigo assumindo o espaço (prova: conhece a senha antiga)
+    function assumindo() {
+      return antigo()
+        && request.resource.data.members == [request.auth.uid]
+        && request.resource.data.claimProof == resource.data.get('pinHash', null);
+    }
+    // Entrar por convite: só acrescenta o próprio usuário, com link válido
+    function entrandoPorConvite() {
+      let antes = resource.data.members.toSet();
+      let depois = request.resource.data.members.toSet();
+      let convite = request.resource.data.joinToken;
+      return logado() && temMembros(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'joinToken'])
+        && depois.difference(antes) == [request.auth.uid].toSet()
+        && antes.difference(depois).size() == 0
+        && convite is string
+        && convite in resource.data.get('invitesMap', {})
+        && resource.data.invitesMap[convite].exp > request.time;
+    }
+
+    match /financas/{espaco} {
+      allow get: if resource == null || ehMembro() || antigo();
+      allow list: if false;
+      allow create: if logado()
+        && (!('members' in request.resource.data) || request.auth.uid in request.resource.data.members);
+      allow update: if (ehMembro() && temMembros(request.resource.data) && request.auth.uid in request.resource.data.members)
+        || (antigo() && !('members' in request.resource.data))
+        || assumindo()
+        || entrandoPorConvite();
+      allow delete: if false;
+    }
+
+    // Nome de usuário → conta (sem senha nem dados financeiros)
+    match /logins/{nome} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if contaReal() && request.resource.data.uid == request.auth.uid;
+      allow update: if contaReal() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid;
+      allow delete: if contaReal() && resource.data.uid == request.auth.uid;
+    }
+
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}
